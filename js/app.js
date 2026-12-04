@@ -31,20 +31,20 @@
 
   const HERO_WIPE_CASES = [
     {
-      id: "fan",
-      label: { zh: "实拍 01 · 压铸铝风机框 (JG-206)", en: "Case 01 · ADC12 Fan Frame (JG-206)" },
-      before: "assets/images/cases/hero-fan-before.jpg",
-      after: "assets/images/cases/hero-fan-after.jpg",
-      beforeTag: { zh: "清洗前 · 氧化暗沉油灰", en: "Before · Dark Oxide" },
-      afterTag: { zh: "JG-206 清洗后 · 银白洁净", en: "After JG-206 · Bright" }
+      id: "adc12-housing",
+      label: { zh: "实拍 01 · ADC12 压铸铝壳体 (JG-206)", en: "Scene 01 · ADC12 Housing (JG-206)" },
+      before: "assets/images/hero-wipe/adc12-before.jpg",
+      after: "assets/images/hero-wipe/adc12-after.jpg",
+      beforeTag: { zh: "BEFORE · 压铸脱模油污与氧化发黑", en: "BEFORE · Die-Cast Oil & Oxide" },
+      afterTag: { zh: "AFTER · JG-206 三合一清洗后银亮", en: "AFTER · JG-206 Spotless Silver" }
     },
     {
-      id: "bracket",
-      label: { zh: "实拍 02 · 压铸精密支架 (JG-206)", en: "Case 02 · Precision Bracket (JG-206)" },
-      before: "assets/images/cases/hero-bracket-before.jpg",
-      after: "assets/images/cases/hero-bracket-after.jpg",
-      beforeTag: { zh: "清洗前 · 油污黑灰", en: "Before · Oily Smut" },
-      afterTag: { zh: "JG-206 清洗后 · 光亮无灰", en: "After JG-206 · Clean" }
+      id: "steel-flange",
+      label: { zh: "实拍 02 · 精密不锈钢法兰齿轮 (JG-861/105)", en: "Scene 02 · Steel Flange & Gear (JG-861/105)" },
+      before: "assets/images/hero-wipe/steel-before.jpg",
+      after: "assets/images/hero-wipe/steel-after.jpg",
+      beforeTag: { zh: "BEFORE · 切削重油与热处理发黄", en: "BEFORE · Cutting Oil & Smut" },
+      afterTag: { zh: "AFTER · JG-861 / JG-105 洁净如初", en: "AFTER · JG-861/105 Mirror Clean" }
     }
   ];
 
@@ -1597,15 +1597,20 @@
     stopHeroWipe();
     const vp = document.getElementById("heroWipeViewport");
     if (!vp) return;
-    let phase = 0;
-    function loop() {
+    let elapsed = 0;
+    let lastTs = performance.now();
+    function loop(now) {
       if (!document.body.contains(vp) || state.route !== "home") {
         state.wipeRaf = null;
         return;
       }
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
       if (!state.wipePaused) {
-        phase += 0.022;
-        state.wipePos = 50 + Math.sin(phase) * 38;
+        elapsed += dt;
+        const wave = 0.5 - 0.5 * Math.cos(elapsed * 1.35);
+        const eased = wave * wave * (3 - 2 * wave);
+        state.wipePos = 12 + eased * 76;
         vp.style.setProperty("--wipe", state.wipePos.toFixed(2) + "%");
       }
       state.wipeRaf = requestAnimationFrame(loop);

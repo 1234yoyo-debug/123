@@ -868,13 +868,17 @@ button, input, select, textarea {
 }
 
 .hero-wipe-card {
-  background: rgba(11, 20, 42, 0.88);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
-  padding: 14px;
+  position: relative;
+  border-radius: 22px;
+  padding: 13px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(76, 134, 156, 0.12) 52%, rgba(201, 123, 158, 0.12));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
-  box-shadow: 0 24px 48px rgba(4, 12, 32, 0.24);
+  box-shadow:
+    0 28px 60px -20px rgba(4, 12, 32, 0.55),
+    0 0 60px -26px rgba(127, 212, 230, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .hero-wipe-head {
@@ -883,17 +887,19 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 10px;
+  padding: 0 4px;
   font-size: 12px;
   font-weight: 700;
+  color: #e2f1f8;
 }
 
 .wipe-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.84;
-  border-radius: 10px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
   overflow: hidden;
-  background: #0f172a;
+  background: #0c131d;
   cursor: ew-resize;
   user-select: none;
   touch-action: none;
@@ -911,6 +917,7 @@ button, input, select, textarea {
 
 .wipe-layer-after {
   clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
+  will-change: clip-path;
 }
 
 .wipe-beam {
@@ -918,12 +925,26 @@ button, input, select, textarea {
   top: 0;
   bottom: 0;
   left: var(--wipe);
-  width: 2.5px;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(255,255,255,0.25), #7dd3fc 24%, #ffffff 50%, #7dd3fc 76%, rgba(255,255,255,0.25));
-  box-shadow: 0 0 18px 4px rgba(96, 165, 250, 0.55);
+  width: 2px;
+  transform: translateX(-1px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, #9ee7f5 50%, rgba(255, 255, 255, 0.95) 100%);
+  box-shadow:
+    0 0 14px rgba(158, 231, 245, 0.95),
+    0 0 34px rgba(76, 134, 156, 0.82),
+    0 0 58px rgba(76, 134, 156, 0.44);
   z-index: 4;
   pointer-events: none;
+  will-change: left;
+}
+
+.wipe-beam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 2px;
+  width: 56px;
+  background: linear-gradient(90deg, transparent 0%, rgba(127, 212, 230, 0.22) 100%);
 }
 
 .wipe-handle {
@@ -934,39 +955,43 @@ button, input, select, textarea {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #ffffff;
-  color: #162642;
-  border: 2px solid #4c869c;
+  background: rgba(15, 33, 54, 0.84);
+  color: #dff7fc;
+  border: 1.5px solid rgba(158, 231, 245, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
-  font-weight: 900;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
 }
 
 .wipe-corner-tag {
   position: absolute;
-  top: 10px;
+  top: 12px;
   z-index: 5;
-  padding: 3px 9px;
-  border-radius: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   pointer-events: none;
 }
 
 .wipe-corner-tag.is-after {
-  left: 10px;
-  background: rgba(36, 64, 107, 0.88);
-  color: #ffffff;
+  left: 12px;
+  background: rgba(22, 38, 66, 0.78);
+  color: #bfeef7;
+  border-color: rgba(127, 212, 230, 0.45);
 }
 
 .wipe-corner-tag.is-before {
-  right: 10px;
-  background: rgba(15, 23, 42, 0.78);
-  color: #e2e8f0;
+  right: 12px;
+  background: rgba(18, 22, 29, 0.78);
+  color: #e2cfb6;
+  border-color: rgba(214, 173, 124, 0.35);
 }
 
 .wipe-switcher {
