@@ -186,8 +186,8 @@ window.YOUJIE_DATA = {
     businessContact: {
       role: { zh: "整体业务 / 商务合作", en: "Business & Account Inquiries" },
       name: { zh: "刘小姐", en: "Ms. Liu" },
-      phone: "13929236803",
-      phoneDisplay: "139-2923-6803"
+      phone: "13929218579",
+      phoneDisplay: "139-2921-8579"
     },
     contactPerson: {
       zh: "范先生（技术售后）/ 刘小姐（业务合作）",
@@ -790,15 +790,15 @@ window.YOUJIE_DATA = {
         {
           image: "assets/images/cases/jg-206-fan-frame.jpg",
           caption: {
-            zh: "JG-206 压铸铝风机框实拍对比（上：清洗前灰暗氧化；下：清洗后银白洁净）",
-            en: "JG-206 ADC12 Fan Frame (Top: Before · Dark Oxidized | Bottom: After · Clean & Bright)"
+            zh: "JG-206 压铸铝风机框实拍对比（左：清洗前灰暗氧化；右：清洗后银白洁净）",
+            en: "JG-206 ADC12 Fan Frame (Left: Before · Dark Oxidized | Right: After · Clean & Bright)"
           }
         },
         {
           image: "assets/images/cases/jg-206-bracket.jpg",
           caption: {
-            zh: "JG-206 压铸铝精密支架实拍对比（下：清洗前油污暗沉；上：清洗后光亮无灰）",
-            en: "JG-206 Die-Cast Bracket (Bottom: Before · Oily | Top: After · Spot-Free)"
+            zh: "JG-206 压铸铝精密支架实拍对比（左：清洗后光亮无灰；右：清洗前油污暗沉）",
+            en: "JG-206 Die-Cast Bracket (Left: After · Spot-Free | Right: Before · Oily)"
           }
         }
       ],
@@ -1864,8 +1864,8 @@ window.YOUJIE_DATA = {
       badge: { zh: "JG-206 三合一清洗剂", en: "JG-206 3-in-1 Cleaner" },
       title: { zh: "压铸铝 ADC12 风机框清洗前后对比", en: "ADC12 Die-Cast Fan Frame Cleaning Comparison" },
       desc: {
-        zh: "实拍对照（上：清洗前表面发灰氧化油污；下：JG-206 三合一处理后通体银白洁净，压铸硅灰彻底清除、表面均匀无发暗）。",
-        en: "Top: Before cleaning (dark silica smut & oil); Bottom: After JG-206 3-in-1 treatment (uniform clean metallic finish)."
+        zh: "实拍对照（左：清洗前表面发灰氧化油污；右：JG-206 三合一处理后通体银白洁净，压铸硅灰彻底清除、表面均匀无发暗）。",
+        en: "Left: Before cleaning (dark silica smut & oil); Right: After JG-206 3-in-1 treatment (uniform clean metallic finish)."
       }
     },
     {
@@ -1876,8 +1876,8 @@ window.YOUJIE_DATA = {
       badge: { zh: "JG-206 三合一清洗剂", en: "JG-206 3-in-1 Cleaner" },
       title: { zh: "压铸铝精密结构支架清洗前后对比", en: "Die-Cast Precision Bracket Cleaning Comparison" },
       desc: {
-        zh: "实拍对照（下：清洗前表面暗沉油渍；上：JG-206 处理后孔位与筋位洁净发亮，直接满足后续钝化及涂装要求）。",
-        en: "Bottom: Before cleaning (dull surface residues); Top: After JG-206 treatment (clean recesses & uniform brightness)."
+        zh: "实拍对照（左：JG-206 处理后孔位与筋位洁净发亮；右：清洗前表面暗沉油渍，直接满足后续钝化及涂装要求）。",
+        en: "Right: Before cleaning (dull surface residues); Left: After JG-206 treatment (clean recesses & uniform brightness)."
       }
     },
     {
@@ -1987,7 +1987,7 @@ window.YOUJIE_DATA = {
       showingPrefix: "共匹配到",
       showingSuffix: "款产品",
       emptyTitle: "未找到完全符合条件的产品",
-      emptyDesc: "您可以尝试清空关键词或重置筛选条件，或直接致电 15899949515（范先生，技术选型）/ 13929236803（刘小姐，业务咨询）。",
+      emptyDesc: "您可以尝试清空关键词或重置筛选条件，或直接致电 15899949515（范先生，技术选型）/ 13929218579（刘小姐，业务咨询）。",
       formLiquid: "液体助剂（25kg蓝桶）",
       formPowder: "固体粉剂（袋装）",
       scopeLabel: "适用范围：",
@@ -2009,7 +2009,7 @@ window.YOUJIE_DATA = {
       sgsSwitchCn: "中文报告摘要",
       sgsSwitchEn: "English Official Report",
       modalCallBtn: "致电范先生咨询技术试样",
-      modalBizTip: "整体商务报价与订单对接：刘小姐 13929236803",
+      modalBizTip: "整体商务报价与订单对接：刘小姐 13929218579",
       modalInquiryBtn: "携带此型号去联系咨询",
       // Solutions & Effect Cases
       solutionsPageTitle: "行业与工艺解决方案",
@@ -2028,7 +2028,7 @@ window.YOUJIE_DATA = {
       aboutGalleryTitle: "公司实景形象",
       // Contact
       contactPageTitle: "联系我们",
-      contactPageDesc: "产品技术与售后问题请随时致电范先生（15899949515），整体业务合作请联系刘小姐（13929236803）",
+      contactPageDesc: "产品技术与售后问题请随时致电范先生（15899949515），整体业务合作请联系刘小姐（13929218579）",
       contactInfoTitle: "官方联络与工厂定位",
       contactPersonTitle: "技术 / 业务专线",
       techContactTitle: "产品技术 / 售后支持",
@@ -2041,7 +2041,7 @@ window.YOUJIE_DATA = {
       mapLocatorTitle: "常平生产与服务基地一键定位",
       mapAmapBtn: "高德导航",
       mapBaiduBtn: "百度导航",
-      contactPlaceholderNote: "邮箱及微信二维码正在完善中，欢迎直接致电或复制手机号码：技术问题找范先生（15899949515，随叫随到），商务洽谈找刘小姐（13929236803）。",
+      contactPlaceholderNote: "邮箱及微信二维码正在完善中，欢迎直接致电或复制手机号码：技术问题找范先生（15899949515，随叫随到），商务洽谈找刘小姐（13929218579）。",
       copyBtn: "复制",
       copiedTip: "已复制",
       callNowBtn: "立即拨打",
@@ -2054,7 +2054,7 @@ window.YOUJIE_DATA = {
       fieldMessage: "补充说明（如油污/漆膜类型、产线方式等）",
       submitFormBtn: "生成并复制咨询单",
       formSuccessTitle: "已生成标准技术咨询单",
-      formSuccessDesc: "以下内容已自动整理（若浏览器允许已复制到剪贴板），技术选型请发给范先生（15899949515），商务报价请发给刘小姐（13929236803）：",
+      formSuccessDesc: "以下内容已自动整理（若浏览器允许已复制到剪贴板），技术选型请发给范先生（15899949515），商务报价请发给刘小姐（13929218579）：",
       // Footer
       footerSeriesTitle: "产品中心",
       footerNavTitle: "快速导航",
@@ -2105,7 +2105,7 @@ window.YOUJIE_DATA = {
       showingPrefix: "Showing",
       showingSuffix: "products",
       emptyTitle: "No matching products found",
-      emptyDesc: "Try clearing your keywords or filters, or call Mr. Fan at 15899949515 (Tech Support) or Ms. Liu at 13929236803 (Business).",
+      emptyDesc: "Try clearing your keywords or filters, or call Mr. Fan at 15899949515 (Tech Support) or Ms. Liu at 13929218579 (Business).",
       formLiquid: "Liquid (25 kg Blue Drum)",
       formPowder: "Powder (Bagged)",
       scopeLabel: "Application: ",
@@ -2127,7 +2127,7 @@ window.YOUJIE_DATA = {
       sgsSwitchCn: "中文报告摘要",
       sgsSwitchEn: "English Official Report",
       modalCallBtn: "Call Mr. Fan for Technical Samples",
-      modalBizTip: "Business & Account Quotes: Ms. Liu 13929236803",
+      modalBizTip: "Business & Account Quotes: Ms. Liu 13929218579",
       modalInquiryBtn: "Inquire About This Model",
       // Solutions & Effect Cases
       solutionsPageTitle: "Process & Industry Solutions",
@@ -2146,7 +2146,7 @@ window.YOUJIE_DATA = {
       aboutGalleryTitle: "Company Presence",
       // Contact
       contactPageTitle: "Contact Us",
-      contactPageDesc: "Call Mr. Fan (15899949515) for technical selection & after-sales support, or Ms. Liu (13929236803) for business & quotes",
+      contactPageDesc: "Call Mr. Fan (15899949515) for technical selection & after-sales support, or Ms. Liu (13929218579) for business & quotes",
       contactInfoTitle: "Official Contacts & Factory Locator",
       contactPersonTitle: "Contacts",
       techContactTitle: "Tech & After-Sales Support",
@@ -2159,7 +2159,7 @@ window.YOUJIE_DATA = {
       mapLocatorTitle: "Changping Facility Map Navigation",
       mapAmapBtn: "Amap Nav",
       mapBaiduBtn: "Baidu Nav",
-      contactPlaceholderNote: "Corporate email and WeChat QR code are coming soon. Call Mr. Fan (15899949515) for on-call technical & after-sales support, or Ms. Liu (13929236803) for general business.",
+      contactPlaceholderNote: "Corporate email and WeChat QR code are coming soon. Call Mr. Fan (15899949515) for on-call technical & after-sales support, or Ms. Liu (13929218579) for general business.",
       copyBtn: "Copy",
       copiedTip: "Copied",
       callNowBtn: "Call Now",
@@ -2172,7 +2172,7 @@ window.YOUJIE_DATA = {
       fieldMessage: "Additional Notes (soil/coating type, line method, etc.)",
       submitFormBtn: "Generate & Copy Inquiry",
       formSuccessTitle: "Inquiry Summary Ready",
-      formSuccessDesc: "Copied to clipboard if permitted. Share with Mr. Fan (15899949515, Tech) or Ms. Liu (13929236803, Business):",
+      formSuccessDesc: "Copied to clipboard if permitted. Share with Mr. Fan (15899949515, Tech) or Ms. Liu (13929218579, Business):",
       // Footer
       footerSeriesTitle: "Product Series",
       footerNavTitle: "Quick Links",

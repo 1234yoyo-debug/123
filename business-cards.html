@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="is-halftone">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>优洁新材 · 企业名片印刷工坊（90×54mm 标准双面版）</title>
+  <title>优洁新材 · 企业名片印刷工坊（90×54mm 瑞士极简高定双面版）</title>
   <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
   <style>
     :root {
-      --p-deep: #040d21;
-      --p-primary: #00306e;
-      --p-accent: #2563eb;
-      --p-glow: #93c5fd;
-      --p-tint: #eff6ff;
+      --p-deep: #162642;
+      --p-primary: #24406b;
+      --p-accent: #4c869c;
+      --p-glow: #c97b9e;
+      --p-tint: #eef5fa;
       --line: #dbe3ee;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #f4f6fa;
+      background: #f2f5f9;
       color: #0f172a;
       font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -43,53 +43,19 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand img {
-      width: 36px;
-      height: 36px;
-      object-fit: contain;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      padding: 2px;
-      background: #fff;
-    }
-
-    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 24px; object-fit: contain; }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; color: #162642; }
     .brand p { margin: 1px 0 0; font-size: 12px; color: #64748b; }
 
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: #0f172a;
-      padding: 8px 14px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line); background: #fff; color: #162642;
+      padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-decoration: none; font-family: inherit;
     }
-
-    .btn.is-primary {
-      background: var(--p-primary);
-      border-color: var(--p-primary);
-      color: #fff;
-    }
+    .btn.is-primary { background: var(--p-primary); border-color: var(--p-primary); color: #fff; }
 
     .workspace {
       max-width: 1240px;
@@ -102,268 +68,134 @@
     }
 
     .panel {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
     .panel h2 {
-      margin: 0 0 12px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 8px;
+      margin: 0 0 12px; font-size: 15px; font-weight: 800; color: #162642;
+      border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;
     }
 
-    .preset-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .chip-btn {
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      color: #334155;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: left;
+      border: 1px solid var(--line); background: #f8fafc; color: #334155;
+      padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; text-align: left;
     }
+    .chip-btn.is-active { background: var(--p-primary); border-color: var(--p-primary); color: #fff; }
 
-    .chip-btn.is-active {
-      background: var(--p-primary);
-      border-color: var(--p-primary);
-      color: #fff;
-    }
-
-    .palette-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .palette-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
     .pal-btn {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--line);
-      background: #fff;
-      padding: 7px 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
+      display: flex; align-items: center; gap: 7px; border: 1px solid var(--line);
+      background: #fff; padding: 7px 9px; border-radius: 8px; font-size: 12px;
+      font-weight: 700; cursor: pointer; font-family: inherit; color: #334155;
     }
+    .pal-btn.is-active { border-color: var(--p-accent); background: var(--p-tint); color: var(--p-primary); }
+    .pal-swatch { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
 
-    .pal-btn.is-active {
-      border-color: var(--p-accent);
-      background: var(--p-tint);
-      color: var(--p-primary);
-    }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 11px; }
+    .field label { font-size: 12px; font-weight: 700; color: #475569; }
+    .field input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; font-size: 13px; font-family: inherit; }
 
-    .pal-swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 11px;
-    }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .field input {
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-family: inherit;
-    }
-
-    .style-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
+    .style-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .style-tab {
-      border: 1px solid var(--line);
-      background: #fff;
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #475569;
-      cursor: pointer;
-      font-family: inherit;
+      border: 1px solid var(--line); background: #fff; padding: 8px 16px; border-radius: 99px;
+      font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; font-family: inherit;
     }
-
-    .style-tab.is-active {
-      background: var(--p-primary);
-      border-color: var(--p-primary);
-      color: #fff;
-    }
+    .style-tab.is-active { background: var(--p-primary); border-color: var(--p-primary); color: #fff; }
 
     .preview-stage {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(290px, 430px));
-      gap: 24px;
-      justify-content: center;
-      padding: 28px 20px;
-      background: #e9eef5;
-      border-radius: 14px;
-      border: 1px solid #d5deea;
+      display: grid; grid-template-columns: repeat(2, minmax(290px, 430px));
+      gap: 24px; justify-content: center; padding: 32px 22px;
+      background: linear-gradient(135deg, #e5ebf3 0%, #dde5ef 100%);
+      border-radius: 14px; border: 1px solid #d5deea;
     }
 
-    .card-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-side-lbl {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #475569;
-      letter-spacing: 0.08em;
-    }
+    .card-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .card-side-lbl { font-size: 11.5px; font-weight: 800; color: #475569; letter-spacing: 0.08em; }
 
     .biz-card {
-      width: 100%;
-      aspect-ratio: 90 / 54;
-      border-radius: 8px;
-      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: #fff;
+      width: 100%; aspect-ratio: 90 / 54; border-radius: 6px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+      position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      background: #ffffff;
     }
 
-    /* Style 1: Shader Dark + Porcelain Grid */
+    /* Style 1: Swiss Negative Space Front (NO white box sticker) + Porcelain Architectural Back */
     .st1-front {
-      background: radial-gradient(circle at 82% 24%, var(--p-accent) 0%, var(--p-primary) 46%, var(--p-deep) 100%);
-      color: #fff;
-      padding: 20px 22px;
+      background: radial-gradient(circle at 82% 24%, var(--p-accent) 0%, var(--p-primary) 48%, var(--p-deep) 100%);
+      color: #ffffff;
+      padding: 22px 24px;
     }
-
     .st1-front::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-      background-size: 5px 5px;
-      opacity: 0.35;
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 6px 6px; opacity: 0.35;
     }
+    html.is-halftone .st1-front {
+      background: radial-gradient(circle at 88% 12%, rgba(201,123,158,0.16) 0%, transparent 42%),
+                  linear-gradient(135deg, #ffffff 0%, #f2f7fb 52%, #ddebf6 100%);
+      color: #162642;
+      border: 1px solid #cbd5e1;
+    }
+    html.is-halftone .st1-front::before {
+      background-image: radial-gradient(rgba(76, 134, 156, 0.28) 1.4px, transparent 1.4px);
+      background-size: 10px 10px;
+      opacity: 0.5;
+    }
+    html.is-halftone .st1-front .st1-muted { color: #386e82 !important; }
+    html.is-halftone .st1-front .st1-rule { border-color: rgba(36, 64, 107, 0.22) !important; }
+    html.is-halftone .st1-front .logo-on-dark { filter: none; }
+    .logo-on-dark { filter: brightness(0) invert(1); opacity: 0.94; }
 
     .st1-back {
-      background: #ffffff;
-      padding: 18px 22px;
-      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-      background-size: 13px 13px;
-    }
-
-    /* Style 2: Minimal Editorial White + Series Strip Back */
-    .st2-front {
-      background: #fff;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
       padding: 20px 24px;
+      color: #162642;
+      border: 1px solid #dbe3ee;
+    }
+    .st1-back::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
+      background: linear-gradient(90deg, var(--p-primary) 0%, var(--p-accent) 78%, var(--p-glow) 100%);
     }
 
+    /* Style 2: Minimal Pearl Drafting Front + Monogram Back */
+    .st2-front {
+      background: #fbfcfe;
+      padding: 22px 24px;
+      border: 1px solid #dbe3ee;
+    }
     .st2-bar {
-      position: absolute;
-      left: 0; top: 0; bottom: 0; width: 6px;
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
       background: linear-gradient(180deg, var(--p-primary), var(--p-accent));
     }
-
     .st2-back {
-      background: linear-gradient(145deg, var(--p-deep) 0%, var(--p-primary) 72%, var(--p-accent) 100%);
+      background: linear-gradient(145deg, var(--p-deep) 0%, var(--p-primary) 75%, var(--p-accent) 100%);
       color: #fff;
-      padding: 20px 22px;
+      padding: 22px 24px;
     }
 
-    /* Style 3: Architectural Split Band */
-    .st3-front {
-      display: grid;
-      grid-template-columns: 35% 65%;
-      padding: 0;
-    }
-
+    /* Style 3: Split Metallic Foil Architectural Pillar */
+    .st3-front { display: grid; grid-template-columns: 34% 66%; padding: 0; border: 1px solid #dbe3ee; }
     .st3-left {
-      background: linear-gradient(165deg, var(--p-deep) 0%, var(--p-primary) 72%, var(--p-accent) 100%);
-      color: #fff;
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: linear-gradient(165deg, var(--p-deep) 0%, var(--p-primary) 74%, var(--p-accent) 100%);
+      color: #fff; padding: 20px 16px; display: flex; flex-direction: column; justify-content: space-between;
     }
-
-    .st3-right {
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: #fff;
-    }
-
-    .st3-back {
-      background: var(--p-deep);
-      color: #fff;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 0;
-    }
+    .st3-right { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+    .st3-back { background: var(--p-deep); color: #fff; justify-content: center; align-items: center; text-align: center; padding: 0; }
 
     .downloads-box {
-      margin-top: 24px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
+      margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px;
     }
-
-    .downloads-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
-
+    .downloads-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
     .dl-card {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #f8fafc;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s;
+      border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #f8fafc;
+      text-decoration: none; color: inherit; transition: transform 0.2s;
     }
-
     .dl-card:hover { transform: translateY(-2px); }
     .dl-card img { width: 100%; aspect-ratio: 90 / 54; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
-    .dl-card span { display: block; padding: 7px 9px; font-size: 11.5px; font-weight: 700; text-align: center; color: #0f172a; }
+    .dl-card span { display: block; padding: 7px 9px; font-size: 11.5px; font-weight: 700; text-align: center; color: #162642; }
 
     @media (max-width: 960px) {
       .workspace { grid-template-columns: 1fr; }
@@ -387,10 +219,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img src="assets/images/logo.jpg" alt="Logo" />
+        <img src="assets/images/logo-mark-transparent.png" alt="Logo" />
         <div>
-          <h1>优洁新材 · 企业名片印刷工坊</h1>
-          <p>90 × 54 mm 标准印刷尺寸 · 支持自定义编辑、配色切换与 300 DPI 高清打印导出</p>
+          <h1>优洁新材 · 瑞士极简高定企业名片工坊</h1>
+          <p>90 × 54 mm 标准印刷比例 · 去框透底标识 · 300 DPI 高清印刷级 PNG 直出</p>
         </div>
       </div>
       <div class="top-actions">
@@ -409,7 +241,7 @@
           <strong>范先生</strong><br/><span style="font-size:11px;opacity:0.85;">技术/售后 · 15899949515</span>
         </button>
         <button type="button" class="chip-btn" data-preset="liu">
-          <strong>刘小姐</strong><br/><span style="font-size:11px;opacity:0.85;">整体业务 · 13929236803</span>
+          <strong>刘小姐</strong><br/><span style="font-size:11px;opacity:0.85;">整体业务 · 13929218579</span>
         </button>
       </div>
 
@@ -423,17 +255,20 @@
       </div>
       <div class="field">
         <label for="inpPhone">直连手机号</label>
-        <input type="text" id="inpPhone" value="158-9994-9515" />
+        <input type="text" id="inpPhone" value="158 9994 9515" />
       </div>
       <div class="field">
         <label for="inpAlt">协同专线备注</label>
-        <input type="text" id="inpAlt" value="整体业务：13929236803（刘小姐）" />
+        <input type="text" id="inpAlt" value="整体业务：139 2921 8579（刘小姐）" />
       </div>
 
-      <h2 style="margin-top:18px;">2. Scrolltide 品牌配色</h2>
+      <h2 style="margin-top:18px;">2. 材质与色彩主题</h2>
       <div class="palette-list">
-        <button type="button" class="pal-btn is-active" data-pal="cobalt-flow">
-          <span class="pal-swatch" style="background:linear-gradient(135deg,#040d21,#2563eb)"></span>Cobalt Flow
+        <button type="button" class="pal-btn is-active" data-pal="halftone-cyan" style="grid-column:span 2;">
+          <span class="pal-swatch" style="background:linear-gradient(135deg,#24406B 0%,#4C869C 62%,#C97B9E 100%)"></span>Halftone Cyan（低饱和青蓝）
+        </button>
+        <button type="button" class="pal-btn" data-pal="cobalt-flow">
+          <span class="pal-swatch" style="background:linear-gradient(135deg,#040d21,#1e3a8a)"></span>Cobalt Flow
         </button>
         <button type="button" class="pal-btn" data-pal="lagoon-mesh">
           <span class="pal-swatch" style="background:linear-gradient(135deg,#005963,#00a39b)"></span>Lagoon Mesh
@@ -449,48 +284,64 @@
 
     <section>
       <div class="style-tabs">
-        <button type="button" class="style-tab is-active" data-style="1">款式 01 · 流体光影深底旗舰款</button>
-        <button type="button" class="style-tab" data-style="2">款式 02 · 极简留白工程格栅款</button>
-        <button type="button" class="style-tab" data-style="3">款式 03 · 建筑拼色金属铭牌风</button>
+        <button type="button" class="style-tab is-active" data-style="1">款式 01 · 瑞士极简高定（透底大留白 + 工程白背）</button>
+        <button type="button" class="style-tab" data-style="2">款式 02 · 纯白细线极简（正面通讯矩阵 + 系列索引背）</button>
+        <button type="button" class="style-tab" data-style="3">款式 03 · 建筑拼色金属铭牌（左栏标尺 + 暗纹背）</button>
       </div>
 
       <div class="preview-stage" id="previewStage"></div>
 
       <div class="downloads-box">
-        <h2 style="margin:0;font-size:16px;font-weight:800;">300 DPI 高清印刷级 PNG 文件直出（1063 × 638 px · 可直接发印厂制作）</h2>
-        <p style="margin:4px 0 0;font-size:12.5px;color:#64748b;">点击图片或标题即可在新窗口查看或保存印刷原图（范先生与刘小姐各自配备款式 01 与款式 02 全套正反面）。</p>
+        <h2 style="margin:0;font-size:16px;font-weight:800;color:#162642;">300 DPI 高清印刷级 PNG 文件直出（1063 × 638 px · 去框透明标识版）</h2>
+        <p style="margin:4px 0 0;font-size:12.5px;color:#64748b;">全部采用透明镂空 Logo 与修正后的正确号码（范先生 15899949515 / 刘小姐 13929218579），点击即可查看保存印刷原图。</p>
         <div class="downloads-grid">
+          <a class="dl-card" href="assets/business-cards/fan-halftone-front.png" target="_blank">
+            <img src="assets/business-cards/fan-halftone-front.png" alt="范先生 Halftone 正面" />
+            <span>范先生 · 浅青半调正面</span>
+          </a>
+          <a class="dl-card" href="assets/business-cards/fan-halftone-back.png" target="_blank">
+            <img src="assets/business-cards/fan-halftone-back.png" alt="范先生 Halftone 背面" />
+            <span>范先生 · 瑞士工程白背</span>
+          </a>
+          <a class="dl-card" href="assets/business-cards/liu-halftone-front.png" target="_blank">
+            <img src="assets/business-cards/liu-halftone-front.png" alt="刘小姐 Halftone 正面" />
+            <span>刘小姐 · 浅青半调正面</span>
+          </a>
+          <a class="dl-card" href="assets/business-cards/liu-halftone-back.png" target="_blank">
+            <img src="assets/business-cards/liu-halftone-back.png" alt="刘小姐 Halftone 背面" />
+            <span>刘小姐 · 瑞士工程白背</span>
+          </a>
           <a class="dl-card" href="assets/business-cards/fan-style1-front.png" target="_blank">
-            <img src="assets/business-cards/fan-style1-front.png" alt="范先生 款式1 正面" />
-            <span>范先生 · 款式01 正面</span>
+            <img src="assets/business-cards/fan-style1-front.png" alt="范先生 深海钴蓝正面" />
+            <span>范先生 · 深蓝流体正面</span>
           </a>
           <a class="dl-card" href="assets/business-cards/fan-style1-back.png" target="_blank">
-            <img src="assets/business-cards/fan-style1-back.png" alt="范先生 款式1 背面" />
-            <span>范先生 · 款式01 背面</span>
-          </a>
-          <a class="dl-card" href="assets/business-cards/fan-style2-front.png" target="_blank">
-            <img src="assets/business-cards/fan-style2-front.png" alt="范先生 款式2 正面" />
-            <span>范先生 · 款式02 正面</span>
-          </a>
-          <a class="dl-card" href="assets/business-cards/fan-style2-back.png" target="_blank">
-            <img src="assets/business-cards/fan-style2-back.png" alt="范先生 款式2 背面" />
-            <span>范先生 · 款式02 背面</span>
+            <img src="assets/business-cards/fan-style1-back.png" alt="范先生 深海钴蓝背面" />
+            <span>范先生 · 深蓝搭配白背</span>
           </a>
           <a class="dl-card" href="assets/business-cards/liu-style1-front.png" target="_blank">
-            <img src="assets/business-cards/liu-style1-front.png" alt="刘小姐 款式1 正面" />
-            <span>刘小姐 · 款式01 正面</span>
+            <img src="assets/business-cards/liu-style1-front.png" alt="刘小姐 深海钴蓝正面" />
+            <span>刘小姐 · 深蓝流体正面</span>
           </a>
           <a class="dl-card" href="assets/business-cards/liu-style1-back.png" target="_blank">
-            <img src="assets/business-cards/liu-style1-back.png" alt="刘小姐 款式1 背面" />
-            <span>刘小姐 · 款式01 背面</span>
+            <img src="assets/business-cards/liu-style1-back.png" alt="刘小姐 深海钴蓝背面" />
+            <span>刘小姐 · 深蓝搭配白背</span>
+          </a>
+          <a class="dl-card" href="assets/business-cards/fan-style2-front.png" target="_blank">
+            <img src="assets/business-cards/fan-style2-front.png" alt="范先生 极简白底正面" />
+            <span>范先生 · 极简留白正面</span>
+          </a>
+          <a class="dl-card" href="assets/business-cards/fan-style2-back.png" target="_blank">
+            <img src="assets/business-cards/fan-style2-back.png" alt="范先生 极简白底背面" />
+            <span>范先生 · 泻湖六系列背</span>
           </a>
           <a class="dl-card" href="assets/business-cards/liu-style2-front.png" target="_blank">
-            <img src="assets/business-cards/liu-style2-front.png" alt="刘小姐 款式2 正面" />
-            <span>刘小姐 · 款式02 正面</span>
+            <img src="assets/business-cards/liu-style2-front.png" alt="刘小姐 极简白底正面" />
+            <span>刘小姐 · 极简留白正面</span>
           </a>
           <a class="dl-card" href="assets/business-cards/liu-style2-back.png" target="_blank">
-            <img src="assets/business-cards/liu-style2-back.png" alt="刘小姐 款式2 背面" />
-            <span>刘小姐 · 款式02 背面</span>
+            <img src="assets/business-cards/liu-style2-back.png" alt="刘小姐 极简白底背面" />
+            <span>刘小姐 · 泻湖六系列背</span>
           </a>
         </div>
       </div>
@@ -500,15 +351,16 @@
   <script>
     (function () {
       const PALETTES = {
-        "cobalt-flow": { deep: "#040d21", primary: "#00306e", accent: "#2563eb", glow: "#93c5fd", tint: "#eff6ff" },
+        "halftone-cyan": { deep: "#162642", primary: "#24406b", accent: "#4c869c", glow: "#c97b9e", tint: "#eef5fa", halftone: true },
+        "cobalt-flow": { deep: "#040d21", primary: "#0f2c63", accent: "#2563eb", glow: "#93c5fd", tint: "#eff6ff" },
         "lagoon-mesh": { deep: "#03191e", primary: "#005963", accent: "#00a39b", glow: "#5eead4", tint: "#f0fdfa" },
         "cobalt-chrome": { deep: "#061430", primary: "#0b46b5", accent: "#0284c7", glow: "#38bdf8", tint: "#f0f9ff" },
         "brushed-steel": { deep: "#0b0f17", primary: "#1e293b", accent: "#475569", glow: "#cbd5e1", tint: "#f1f5f9" }
       };
 
       const PRESETS = {
-        fan: { name: "范先生", role: "产品技术 / 售后支持（客户问题随叫随到）", phone: "158-9994-9515", alt: "整体业务：13929236803（刘小姐）" },
-        liu: { name: "刘小姐", role: "整体业务 / 商务合作（报价 · 合同 · 物流）", phone: "139-2923-6803", alt: "技术售后：15899949515（范先生）" }
+        fan: { name: "范先生", role: "产品技术 / 售后支持 · 随叫随到", phone: "158 9994 9515", alt: "整体业务：139 2921 8579（刘小姐）" },
+        liu: { name: "刘小姐", role: "整体业务 / 商务合作 · 报价与对接", phone: "139 2921 8579", alt: "技术售后：158 9994 9515（范先生）" }
       };
 
       let activeStyle = "1";
@@ -524,87 +376,83 @@
         if (activeStyle === "1") {
           stage.innerHTML = `
             <div class="card-wrap">
-              <div class="card-side-lbl">FRONT · 正面（90 × 54 mm）</div>
+              <div class="card-side-lbl">FRONT · 瑞士高定正面（去白框透底 Logo）</div>
               <div class="biz-card st1-front">
-                <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;">
-                  <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.96);padding:5px 10px 5px 6px;border-radius:6px;color:#0f172a;font-size:13px;font-weight:900;">
-                    <img src="assets/images/logo.jpg" alt="Logo" style="width:24px;height:24px;object-fit:contain;" />
-                    <span>优洁新材</span>
-                  </div>
-                  <span style="font-size:10px;letter-spacing:0.14em;opacity:0.82;font-weight:700;">EST. 2007</span>
+                <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;">
+                  <img src="assets/images/logo-mark-transparent.png" alt="YJ Logo" class="logo-on-dark" style="height:28px;width:auto;object-fit:contain;" />
+                  <span class="st1-muted" style="font-family:ui-monospace,Consolas,monospace;font-size:9px;letter-spacing:0.14em;opacity:0.75;font-weight:700;">DONGGUAN · 22.98°N 114.00°E</span>
                 </div>
-                <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;">
-                  <div>
-                    <div style="font-size:15px;font-weight:800;">优洁（东莞）新材料技术有限公司</div>
-                    <div style="font-size:9.5px;opacity:0.82;margin-top:3px;">Youjie (Dongguan) New Materials Technology Co., LTD</div>
+                <div style="position:relative;z-index:2;">
+                  <div class="st1-rule" style="border-top:1px solid rgba(255,255,255,0.22);padding-top:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
+                    <div>
+                      <div style="font-size:14.5px;font-weight:800;letter-spacing:0.06em;">优洁（东莞）新材料技术有限公司</div>
+                      <div class="st1-muted" style="font-size:8.8px;letter-spacing:0.08em;opacity:0.76;margin-top:3px;text-transform:uppercase;">Youjie (Dongguan) New Materials Technology Co., Ltd</div>
+                    </div>
+                    <div class="st1-muted" style="font-family:ui-monospace,Consolas,monospace;font-size:9px;font-weight:700;opacity:0.78;white-space:nowrap;">EST. 2007</div>
                   </div>
-                  <div style="font-size:10px;opacity:0.9;font-weight:700;white-space:nowrap;">科技洁净 · 绿色发展</div>
                 </div>
               </div>
             </div>
             <div class="card-wrap">
-              <div class="card-side-lbl">BACK · 背面（90 × 54 mm）</div>
+              <div class="card-side-lbl">BACK · 瑞士工程白背（纯排版矩阵）</div>
               <div class="biz-card st1-back">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid var(--p-primary);padding-bottom:9px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
                   <div>
-                    <div style="font-size:21px;font-weight:900;color:var(--p-deep);line-height:1.1;">${name}</div>
-                    <div style="font-size:11px;font-weight:700;color:var(--p-accent);margin-top:3px;">${role}</div>
+                    <div style="font-size:21px;font-weight:900;color:#162642;letter-spacing:0.02em;line-height:1.1;">${name}</div>
+                    <div style="font-size:10.2px;font-weight:700;color:var(--p-accent);letter-spacing:0.04em;margin-top:4px;">${role}</div>
                   </div>
-                  <div style="text-align:right;">
-                    <div style="font-size:15.5px;font-weight:900;color:var(--p-primary);">${phone}</div>
-                    <div style="font-size:10px;color:#64748b;">${alt}</div>
-                  </div>
+                  <div style="font-family:ui-monospace,Consolas,monospace;font-size:8.5px;color:#64748b;letter-spacing:0.1em;text-align:right;">YJ-DG // 2007—PRESENT</div>
                 </div>
-                <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;">
-                  <div style="font-size:11px;line-height:1.7;color:#334155;">
-                    <div><strong>主营：</strong>金属除油 / 抛光钝化 / 环保脱漆 / 皮膜助剂</div>
-                    <div><strong>认证：</strong>SGS EU RoHS 2.0 检测合规（JG-502）</div>
-                    <div><strong>地址：</strong>广东省东莞市常平镇司马环保工业路5号厂房10栋403</div>
+                <div style="border-top:1px solid rgba(36,64,107,0.18);padding-top:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
+                  <div style="font-family:ui-monospace,Consolas,'Microsoft YaHei',sans-serif;font-size:10.2px;line-height:1.72;color:#334155;">
+                    <div><strong style="color:#162642;font-size:13.5px;letter-spacing:0.04em;">T. ${phone}</strong> <span style="color:#64748b;font-size:9.8px;margin-left:6px;">${alt}</span></div>
+                    <div><strong style="color:#475569;">A.</strong> 广东省东莞市常平镇司马环保工业路5号厂房10栋403</div>
+                    <div><strong style="color:#475569;">S.</strong> 除油清洗 · 抛光钝化 · 脱漆助剂 · SGS RoHS 2.0</div>
                   </div>
-                  <div style="width:48px;height:48px;border:1px dashed #94a3b8;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#64748b;text-align:center;flex-shrink:0;">微信<br/>二维码</div>
+                  <div style="width:44px;height:44px;border:1px solid #cbd5e1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#64748b;text-align:center;flex-shrink:0;background:#fff;">QR<br/>微信</div>
                 </div>
               </div>
             </div>`;
         } else if (activeStyle === "2") {
           stage.innerHTML = `
             <div class="card-wrap">
-              <div class="card-side-lbl">FRONT · 正面（90 × 54 mm）</div>
+              <div class="card-side-lbl">FRONT · 极简纯白（90 × 54 mm）</div>
               <div class="biz-card st2-front">
                 <div class="st2-bar"></div>
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;padding-left:6px;">
                   <div>
                     <div style="font-size:21px;font-weight:900;color:var(--p-deep);line-height:1.1;">${name}</div>
-                    <div style="font-size:11px;font-weight:700;color:var(--p-accent);margin-top:3px;">${role}</div>
+                    <div style="font-size:10.5px;font-weight:700;color:var(--p-accent);margin-top:4px;">${role}</div>
                   </div>
-                  <img src="assets/images/logo.jpg" alt="Logo" style="width:42px;height:42px;object-fit:contain;" />
+                  <img src="assets/images/logo-mark-transparent.png" alt="YJ" style="height:26px;width:auto;object-fit:contain;" />
                 </div>
                 <div style="padding-left:6px;display:flex;justify-content:space-between;align-items:flex-end;">
-                  <div style="font-size:11px;line-height:1.62;color:#334155;">
-                    <div style="font-size:14.5px;font-weight:900;color:var(--p-primary);">${phone}</div>
-                    <div style="font-size:10px;color:#64748b;">${alt}</div>
-                    <div>广东省东莞市常平镇司马环保工业路5号厂房10栋403</div>
+                  <div style="font-size:10.5px;line-height:1.68;color:#334155;">
+                    <div style="font-size:14.5px;font-weight:900;color:var(--p-primary);letter-spacing:0.03em;">T. ${phone}</div>
+                    <div style="font-size:9.8px;color:#64748b;">${alt}</div>
+                    <div>A. 广东省东莞市常平镇司马环保工业路5号厂房10栋403</div>
                   </div>
-                  <div style="width:48px;height:48px;border:1px dashed #94a3b8;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#64748b;text-align:center;flex-shrink:0;">扫码<br/>试样</div>
+                  <div style="width:44px;height:44px;border:1px solid #cbd5e1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#64748b;text-align:center;flex-shrink:0;">扫码<br/>试样</div>
                 </div>
               </div>
             </div>
             <div class="card-wrap">
-              <div class="card-side-lbl">BACK · 背面（90 × 54 mm）</div>
+              <div class="card-side-lbl">BACK · 六大产品矩阵背面</div>
               <div class="biz-card st2-back">
                 <div>
-                  <div style="font-size:15px;font-weight:900;">优洁（东莞）新材料技术有限公司</div>
-                  <div style="font-size:9.5px;opacity:0.8;margin-top:2px;">YOUJIE (DONGGUAN) NEW MATERIALS TECHNOLOGY CO., LTD</div>
+                  <div style="font-size:15px;font-weight:900;letter-spacing:0.04em;">优洁（东莞）新材料技术有限公司</div>
+                  <div style="font-size:9px;opacity:0.78;margin-top:3px;letter-spacing:0.06em;">YOUJIE (DONGGUAN) NEW MATERIALS TECHNOLOGY CO., LTD</div>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:10.5px;">
-                  <div style="padding:4px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;text-align:center;font-weight:700;">01 除油粉</div>
-                  <div style="padding:4px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;text-align:center;font-weight:700;">02 除油剂</div>
-                  <div style="padding:4px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;text-align:center;font-weight:700;">03 抛光脱膜</div>
-                  <div style="padding:4px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;text-align:center;font-weight:700;">04 钝化保护</div>
-                  <div style="padding:4px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;text-align:center;font-weight:700;">05 脱漆剂</div>
-                  <div style="padding:4px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;text-align:center;font-weight:700;">06 配套助剂</div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:10px;">
+                  <div style="padding:5px;border:1px solid rgba(255,255,255,0.28);border-radius:3px;text-align:center;font-weight:700;">01 除油粉</div>
+                  <div style="padding:5px;border:1px solid rgba(255,255,255,0.28);border-radius:3px;text-align:center;font-weight:700;">02 除油剂</div>
+                  <div style="padding:5px;border:1px solid rgba(255,255,255,0.28);border-radius:3px;text-align:center;font-weight:700;">03 抛光脱膜</div>
+                  <div style="padding:5px;border:1px solid rgba(255,255,255,0.28);border-radius:3px;text-align:center;font-weight:700;">04 钝化保护</div>
+                  <div style="padding:5px;border:1px solid rgba(255,255,255,0.28);border-radius:3px;text-align:center;font-weight:700;">05 脱漆剂</div>
+                  <div style="padding:5px;border:1px solid rgba(255,255,255,0.28);border-radius:3px;text-align:center;font-weight:700;">06 配套助剂</div>
                 </div>
-                <div style="display:flex;justify-content:space-between;font-size:10px;opacity:0.86;border-top:1px solid rgba(255,255,255,0.22);padding-top:8px;">
-                  <span>47 款 JG 系列成熟工艺配方</span>
+                <div style="display:flex;justify-content:space-between;font-size:9.5px;opacity:0.84;border-top:1px solid rgba(255,255,255,0.2);padding-top:8px;">
+                  <span>47 款 JG 系列工业助剂</span>
                   <span>2007 — 至今 · 随叫随到</span>
                 </div>
               </div>
@@ -612,40 +460,38 @@
         } else {
           stage.innerHTML = `
             <div class="card-wrap">
-              <div class="card-side-lbl">FRONT · 正面（90 × 54 mm）</div>
+              <div class="card-side-lbl">FRONT · 建筑分栏铭牌（透底标识）</div>
               <div class="biz-card st3-front">
                 <div class="st3-left">
-                  <div style="background:#fff;border-radius:6px;padding:6px;width:54px;height:40px;display:flex;align-items:center;justify-content:center;">
-                    <img src="assets/images/logo.jpg" alt="Logo" style="width:100%;height:100%;object-fit:contain;" />
-                  </div>
+                  <img src="assets/images/logo-mark-transparent.png" alt="Logo" class="logo-on-dark" style="height:26px;width:auto;object-fit:contain;align-self:flex-start;" />
                   <div>
-                    <div style="font-size:13px;font-weight:900;">优洁新材</div>
-                    <div style="font-size:9px;opacity:0.82;line-height:1.4;margin-top:3px;">始于2007<br/>47款表面处理助剂</div>
+                    <div style="font-size:13px;font-weight:900;letter-spacing:0.06em;">优洁新材</div>
+                    <div style="font-size:8.8px;opacity:0.78;line-height:1.45;margin-top:4px;">EST. 2007<br/>SURFACE CHEMISTRY</div>
                   </div>
                 </div>
                 <div class="st3-right">
                   <div>
                     <div style="font-size:20px;font-weight:900;color:var(--p-deep);">${name}</div>
-                    <div style="font-size:10.5px;font-weight:700;color:var(--p-accent);margin-top:2px;">${role}</div>
+                    <div style="font-size:10px;font-weight:700;color:var(--p-accent);margin-top:3px;">${role}</div>
                   </div>
-                  <div style="font-size:11px;line-height:1.6;color:#334155;">
+                  <div style="font-size:10.5px;line-height:1.65;color:#334155;">
                     <div><strong style="color:var(--p-primary);font-size:14px;">${phone}</strong></div>
-                    <div style="color:#64748b;">${alt}</div>
-                    <div><strong>公司：</strong>优洁（东莞）新材料技术有限公司</div>
+                    <div style="color:#64748b;font-size:9.8px;">${alt}</div>
+                    <div style="margin-top:3px;"><strong>公司：</strong>优洁（东莞）新材料技术有限公司</div>
                     <div><strong>地址：</strong>常平镇司马环保工业路5号厂房10栋403</div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="card-wrap">
-              <div class="card-side-lbl">BACK · 背面（90 × 54 mm）</div>
+              <div class="card-side-lbl">BACK · 金属铭牌背面</div>
               <div class="biz-card st3-back">
-                <div style="width:100%;padding:18px 22px;background:linear-gradient(90deg,rgba(255,255,255,0.06),rgba(255,255,255,0.16),rgba(255,255,255,0.06));border-top:1px solid rgba(255,255,255,0.2);border-bottom:1px solid rgba(255,255,255,0.2);">
-                  <div style="font-size:16.5px;font-weight:900;letter-spacing:0.1em;">优洁（东莞）新材料技术有限公司</div>
-                  <div style="font-size:9.5px;letter-spacing:0.12em;opacity:0.78;margin-top:4px;">CLEAN TECHNOLOGY · EFFICIENT PURIFICATION · GREEN DEVELOPMENT</div>
+                <div style="width:100%;padding:18px 22px;background:linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.14),rgba(255,255,255,0.04));border-top:1px solid rgba(255,255,255,0.2);border-bottom:1px solid rgba(255,255,255,0.2);">
+                  <div style="font-size:16px;font-weight:900;letter-spacing:0.12em;">优洁（东莞）新材料技术有限公司</div>
+                  <div style="font-size:9px;letter-spacing:0.14em;opacity:0.78;margin-top:5px;">CLEAN TECHNOLOGY · EFFICIENT PURIFICATION · GREEN DEVELOPMENT</div>
                 </div>
-                <div style="margin-top:12px;font-size:10px;opacity:0.72;letter-spacing:0.08em;">
-                  DONGGUAN CHANGPING · 1V1 免费试样 · SGS RoHS 2.0
+                <div style="margin-top:12px;font-family:ui-monospace,Consolas,monospace;font-size:9.5px;opacity:0.7;letter-spacing:0.1em;">
+                  22.98°N 114.00°E · DONGGUAN · SGS ROHS 2.0
                 </div>
               </div>
             </div>`;
@@ -674,6 +520,7 @@
           s.setProperty("--p-accent", c.accent);
           s.setProperty("--p-glow", c.glow);
           s.setProperty("--p-tint", c.tint);
+          document.documentElement.classList.toggle("is-halftone", Boolean(c.halftone));
         });
       });
 

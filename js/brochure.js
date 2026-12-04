@@ -251,7 +251,7 @@
         items: [
           { idx: 15, label: "SGS RoHS 2.0 权威检测报告（中英双语）", detail: "JG-502 三价铬钝化剂通过欧盟 (EU) 2015/863 合规检测", page: "P16" },
           { idx: 16, label: "随叫随到售后服务 · 五步流程与八大行业", detail: "极速售后响应 · 五金卫浴 / 汽配 / 3C / 压铸新能源等", page: "P17" },
-          { idx: 17, label: "联系我们（品牌封底）", detail: "技术范先生 15899949515 · 业务刘小姐 13929236803 · 常平地址", page: "P18" }
+          { idx: 17, label: "联系我们（品牌封底）", detail: "技术范先生 15899949515 · 业务刘小姐 13929218579 · 常平地址", page: "P18" }
         ]
       }
     ];
@@ -306,7 +306,7 @@
         </div>
         <div style="text-align:right;white-space:nowrap;">
           <span style="font-size:9.5px;color:var(--teal-600);font-weight:800;display:block;">技术/售后(范先生) · 业务(刘小姐)</span>
-          <strong style="font-size:13.5px;color:var(--navy-800);">15899949515 · 13929236803</strong>
+          <strong style="font-size:13.5px;color:var(--navy-800);">15899949515 · 13929218579</strong>
         </div>
       </div>
     `;
@@ -467,7 +467,7 @@
 
       <div class="matrix-legend">
         <span><strong>注：</strong>琥珀标星 <strong style="color:#92400e;">★ 型号</strong> 为 5 款核心明星主力产品；<strong>JG-705</strong> 为多场景协同配方（压铸铝拉白 &amp; 银保护）。</span>
-        <strong style="white-space:nowrap;">技术 15899949515(范先生) · 业务 13929236803(刘小姐)</strong>
+        <strong style="white-space:nowrap;">技术 15899949515(范先生) · 业务 13929218579(刘小姐)</strong>
       </div>
     `;
     return wrapInnerPage(4, "SUBSTRATE QUICK SELECTION", content);

@@ -10,10 +10,14 @@
   const state = {
     lang: localStorage.getItem("youjie_lang") === "en" ? "en" : "zh",
     sgsLang: localStorage.getItem("youjie_lang") === "en" ? "en" : "zh",
-    theme: localStorage.getItem("youjie_theme") || "default",
+    theme: localStorage.getItem("youjie_theme_v3") || "halftone-cyan",
     route: "home",
     slideIndex: 0,
     slideTimer: null,
+    wipeIndex: 0,
+    wipeRaf: null,
+    wipePaused: false,
+    wipePos: 52,
     shaderRaf: null,
     filter: {
       series: "all",
@@ -25,7 +29,27 @@
     preselectedProductText: ""
   };
 
+  const HERO_WIPE_CASES = [
+    {
+      id: "fan",
+      label: { zh: "实拍 01 · 压铸铝风机框 (JG-206)", en: "Case 01 · ADC12 Fan Frame (JG-206)" },
+      before: "assets/images/cases/hero-fan-before.jpg",
+      after: "assets/images/cases/hero-fan-after.jpg",
+      beforeTag: { zh: "清洗前 · 氧化暗沉油灰", en: "Before · Dark Oxide" },
+      afterTag: { zh: "JG-206 清洗后 · 银白洁净", en: "After JG-206 · Bright" }
+    },
+    {
+      id: "bracket",
+      label: { zh: "实拍 02 · 压铸精密支架 (JG-206)", en: "Case 02 · Precision Bracket (JG-206)" },
+      before: "assets/images/cases/hero-bracket-before.jpg",
+      after: "assets/images/cases/hero-bracket-after.jpg",
+      beforeTag: { zh: "清洗前 · 油污黑灰", en: "Before · Oily Smut" },
+      afterTag: { zh: "JG-206 清洗后 · 光亮无灰", en: "After JG-206 · Clean" }
+    }
+  ];
+
   const SHADER_THEMES = {
+    "halftone-cyan": { light: true, deep: "#EEF6FF", c1: "#0B3D91", c2: "#00A3D9", c3: "#FF5CAE" },
     default: { deep: "#001d44", c1: "#00306e", c2: "#00a39b", c3: "#7ef2eb", dither: false },
     "cobalt-flow": { deep: "#040d21", c1: "#00306e", c2: "#2563eb", c3: "#dbeafe", dither: true },
     "lagoon-mesh": { deep: "#03191e", c1: "#005963", c2: "#00a39b", c3: "#99f6e4", dither: false },
@@ -34,9 +58,9 @@
   };
 
   function applyTheme(themeKey) {
-    const key = SHADER_THEMES[themeKey] ? themeKey : "default";
+    const key = SHADER_THEMES[themeKey] ? themeKey : "halftone-cyan";
     state.theme = key;
-    localStorage.setItem("youjie_theme", key);
+    localStorage.setItem("youjie_theme_v3", key);
     if (key === "default") {
       document.documentElement.removeAttribute("data-theme");
     } else {
@@ -372,7 +396,7 @@
       .filter(Boolean);
 
     return `
-      <!-- Hero Carousel + Scrolltide Ambient Shader + Telemetry -->
+      <!-- Hero Real Before/After Wipe Stage + Scrolltide Ambient Shader + Telemetry -->
       <section class="hero-section">
         <div class="hero-telemetry-bar">
           <div class="container hero-telemetry-inner">
@@ -382,36 +406,54 @@
           </div>
         </div>
         <canvas id="heroShaderCanvas" class="hero-shader-canvas" width="960" height="510" aria-hidden="true"></canvas>
-        <div class="hero-slider" id="heroSlider">
-          ${DATA.heroSlides.map((slide, idx) => `
-            <div class="hero-slide ${idx === state.slideIndex ? "is-active" : ""}" data-slide="${idx}">
-              <img src="${escapeHtml(slide.image)}" alt="${escapeHtml(t(slide.title))}" class="hero-bg" />
-              <div class="hero-scrim"></div>
-              <div class="container hero-content-wrap">
-                <div class="hero-text-box">
-                  <div class="hero-badge">${escapeHtml(t(slide.badge))}</div>
-                  <h1 class="hero-title">${escapeHtml(t(slide.title))}</h1>
-                  <p class="hero-subtitle">${escapeHtml(t(slide.subtitle))}</p>
-                  <div class="hero-actions">
-                    <a href="${escapeHtml(slide.ctaPrimary.hash)}" class="btn btn-primary">${escapeHtml(t(slide.ctaPrimary))}</a>
-                    <a href="${escapeHtml(slide.ctaSecondary.hash)}" class="btn btn-outline-light">${escapeHtml(t(slide.ctaSecondary))}</a>
-                  </div>
-                </div>
-              </div>
+        <div class="container hero-stage-grid">
+          <div class="hero-text-box" id="heroCopyBox">
+            <div class="hero-copy-pills">
+              ${DATA.heroSlides.map((s, idx) => `
+                <button type="button" class="hero-copy-pill ${idx === state.slideIndex ? "is-active" : ""}" data-hero-copy="${idx}">
+                  0${idx + 1} · ${idx === 0 ? (state.lang === "zh" ? "核心优势" : "Overview") : (idx === 1 ? (state.lang === "zh" ? "多基材方案" : "Substrates") : (state.lang === "zh" ? "明星主力" : "Flagships"))}
+                </button>
+              `).join("")}
             </div>
-          `).join("")}
+            ${(() => {
+              const s = DATA.heroSlides[state.slideIndex] || DATA.heroSlides[0];
+              return `
+                <div class="hero-badge">${escapeHtml(t(s.badge))}</div>
+                <h1 class="hero-title">${escapeHtml(t(s.title))}</h1>
+                <p class="hero-subtitle">${escapeHtml(t(s.subtitle))}</p>
+                <div class="hero-actions">
+                  <a href="${escapeHtml(s.ctaPrimary.hash)}" class="btn btn-primary">${escapeHtml(t(s.ctaPrimary))}</a>
+                  <a href="${escapeHtml(s.ctaSecondary.hash)}" class="btn btn-outline-light">${escapeHtml(t(s.ctaSecondary))}</a>
+                </div>
+              `;
+            })()}
+          </div>
 
-          <button type="button" class="hero-arrow hero-prev" id="heroPrevBtn" aria-label="Previous Slide">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button type="button" class="hero-arrow hero-next" id="heroNextBtn" aria-label="Next Slide">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-
-          <div class="hero-dots" id="heroDots">
-            ${DATA.heroSlides.map((_, idx) => `
-              <button type="button" class="hero-dot ${idx === state.slideIndex ? "is-active" : ""}" data-slide-dot="${idx}" aria-label="Slide ${idx + 1}"></button>
-            `).join("")}
+          <div class="hero-wipe-card">
+            ${(() => {
+              const wc = HERO_WIPE_CASES[state.wipeIndex] || HERO_WIPE_CASES[0];
+              return `
+                <div class="hero-wipe-head">
+                  <span>${state.lang === "zh" ? "产线实拍前后对比动效 · 光束扫描实时检验" : "Live Before & After Cleaning Comparison"}</span>
+                  <span style="opacity:0.75;font-size:11px;">${state.lang === "zh" ? "⇄ 自动演示 / 可拖动" : "⇄ Auto / Drag"}</span>
+                </div>
+                <div class="wipe-viewport" id="heroWipeViewport" style="--wipe:${state.wipePos}%">
+                  <img src="${escapeHtml(wc.before)}" alt="${escapeHtml(t(wc.beforeTag))}" class="wipe-layer" id="wipeBeforeImg" />
+                  <img src="${escapeHtml(wc.after)}" alt="${escapeHtml(t(wc.afterTag))}" class="wipe-layer wipe-layer-after" id="wipeAfterImg" />
+                  <div class="wipe-beam" id="wipeBeam"><div class="wipe-handle">⇄</div></div>
+                  <span class="wipe-corner-tag is-after" id="wipeAfterLbl">${escapeHtml(t(wc.afterTag))}</span>
+                  <span class="wipe-corner-tag is-before" id="wipeBeforeLbl">${escapeHtml(t(wc.beforeTag))}</span>
+                </div>
+                <div class="wipe-switcher">
+                  <div class="wipe-tab-group">
+                    ${HERO_WIPE_CASES.map((item, idx) => `
+                      <button type="button" class="wipe-tab ${idx === state.wipeIndex ? "is-active" : ""}" data-wipe-case="${idx}">${escapeHtml(t(item.label))}</button>
+                    `).join("")}
+                  </div>
+                  <a href="#products?q=JG-206" style="font-size:11.5px;font-weight:700;text-decoration:underline;opacity:0.85;">${state.lang === "zh" ? "查看 JG-206 参数 →" : "JG-206 Specs →"}</a>
+                </div>
+              `;
+            })()}
           </div>
         </div>
       </section>
@@ -1454,9 +1496,49 @@
         state.shaderRaf = null;
         return;
       }
-      t += 0.015;
+      t += 0.016;
       const th = SHADER_THEMES[state.theme] || SHADER_THEMES.default;
       const w = cv.width, h = cv.height;
+
+      if (state.theme === "halftone-cyan") {
+        // Halftone Cyan Shader — Desaturated Calm Editorial Edition
+        const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+        baseGrad.addColorStop(0, "#FFFFFF");
+        baseGrad.addColorStop(0.55, "#F2F7FB");
+        baseGrad.addColorStop(1, "#E6F0F8");
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Muted dusty-rose blush in top-right quadrant
+        const pinkGlow = ctx.createRadialGradient(w * 0.88, h * 0.14, 12, w * 0.88, h * 0.14, w * 0.34);
+        pinkGlow.addColorStop(0, "rgba(201, 123, 158, 0.18)");
+        pinkGlow.addColorStop(1, "rgba(201, 123, 158, 0)");
+        ctx.fillStyle = pinkGlow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Desaturated halftone wave field
+        const step = 11;
+        for (let y = 5; y < h; y += step) {
+          for (let x = 5; x < w; x += step) {
+            const nx = x / w;
+            const ny = y / h;
+            const wave = Math.sin(nx * 4.8 + ny * 3.6 - t * 1.1) * 0.5 +
+                         Math.cos(nx * 2.5 - ny * 4.0 + t * 0.7) * 0.5;
+            const streak = Math.exp(-Math.pow((ny - (0.36 + nx * 0.32)) * 4.5, 2));
+            const density = Math.max(0, (wave * 0.45 + 0.55) * (0.28 + nx * 0.72) - streak * 0.75);
+            if (density > 0.14) {
+              const rad = Math.min(3.5, density * 3.6);
+              ctx.fillStyle = density > 0.68 ? "rgba(36, 64, 107, 0.36)" : "rgba(76, 134, 156, 0.34)";
+              ctx.beginPath();
+              ctx.arc(x, y, rad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        state.shaderRaf = requestAnimationFrame(tick);
+        return;
+      }
+
       ctx.fillStyle = th.deep;
       ctx.fillRect(0, 0, w, h);
 
@@ -1478,34 +1560,113 @@
     state.shaderRaf = requestAnimationFrame(tick);
   }
 
+  function stopHeroWipe() {
+    if (state.wipeRaf) {
+      cancelAnimationFrame(state.wipeRaf);
+      state.wipeRaf = null;
+    }
+  }
+
+  function startHeroWipe() {
+    stopHeroWipe();
+    const vp = document.getElementById("heroWipeViewport");
+    if (!vp) return;
+    let phase = 0;
+    function loop() {
+      if (!document.body.contains(vp) || state.route !== "home") {
+        state.wipeRaf = null;
+        return;
+      }
+      if (!state.wipePaused) {
+        phase += 0.022;
+        state.wipePos = 50 + Math.sin(phase) * 38;
+        vp.style.setProperty("--wipe", state.wipePos.toFixed(2) + "%");
+      }
+      state.wipeRaf = requestAnimationFrame(loop);
+    }
+    state.wipeRaf = requestAnimationFrame(loop);
+  }
+
   function render() {
     updateChrome();
     const main = document.getElementById("appMain");
     if (state.route === "home") {
       main.innerHTML = renderHome();
-      startSlideTimer();
       startHeroShader();
+      startHeroWipe();
     } else if (state.route === "products") {
       clearInterval(state.slideTimer);
       stopHeroShader();
+      stopHeroWipe();
       main.innerHTML = renderProductsPage();
     } else if (state.route === "solutions") {
       clearInterval(state.slideTimer);
       stopHeroShader();
+      stopHeroWipe();
       main.innerHTML = renderSolutionsPage();
     } else if (state.route === "about") {
       clearInterval(state.slideTimer);
       stopHeroShader();
+      stopHeroWipe();
       main.innerHTML = renderAboutPage();
     } else if (state.route === "contact") {
       clearInterval(state.slideTimer);
       stopHeroShader();
+      stopHeroWipe();
       main.innerHTML = renderContactPage();
     }
     bindViewEvents();
   }
 
   function bindViewEvents() {
+    // Hero Copy Switcher & Before/After Wipe Interactive Drag
+    document.querySelectorAll("[data-hero-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.slideIndex = Number(btn.dataset.heroCopy);
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-wipe-case]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.wipeIndex = Number(btn.dataset.wipeCase);
+        const wc = HERO_WIPE_CASES[state.wipeIndex] || HERO_WIPE_CASES[0];
+        const bImg = document.getElementById("wipeBeforeImg");
+        const aImg = document.getElementById("wipeAfterImg");
+        const bLbl = document.getElementById("wipeBeforeLbl");
+        const aLbl = document.getElementById("wipeAfterLbl");
+        if (bImg) bImg.src = wc.before;
+        if (aImg) aImg.src = wc.after;
+        if (bLbl) bLbl.textContent = t(wc.beforeTag);
+        if (aLbl) aLbl.textContent = t(wc.afterTag);
+        document.querySelectorAll("[data-wipe-case]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+    });
+
+    const vp = document.getElementById("heroWipeViewport");
+    if (vp) {
+      let dragging = false;
+      const setFromClientX = (clientX) => {
+        const rect = vp.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = Math.max(6, Math.min(94, ((clientX - rect.left) / rect.width) * 100));
+        state.wipePos = pct;
+        vp.style.setProperty("--wipe", pct.toFixed(2) + "%");
+      };
+      vp.addEventListener("mouseenter", () => { state.wipePaused = true; });
+      vp.addEventListener("mouseleave", () => { dragging = false; state.wipePaused = false; });
+      vp.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        state.wipePaused = true;
+        setFromClientX(e.clientX);
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (dragging) setFromClientX(e.clientX);
+      });
+      window.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+    }
     // SGS report inline CN/EN switcher
     document.querySelectorAll("[data-sgs-lang]").forEach((btn) => {
       btn.addEventListener("click", () => {
