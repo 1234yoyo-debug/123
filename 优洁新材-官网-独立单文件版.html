@@ -44,6 +44,43 @@
   --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Scrolltide Shaders Theme Presets */
+html[data-theme="cobalt-flow"] {
+  --navy-900: #040d21;
+  --navy-800: #00306e;
+  --navy-700: #1d4ed8;
+  --teal-600: #1d4ed8;
+  --teal-500: #2563eb;
+  --teal-100: #eff6ff;
+}
+
+html[data-theme="lagoon-mesh"] {
+  --navy-900: #03191e;
+  --navy-800: #005963;
+  --navy-700: #0d7480;
+  --teal-600: #00897b;
+  --teal-500: #00a39b;
+  --teal-100: #f0fdfa;
+}
+
+html[data-theme="cobalt-chrome"] {
+  --navy-900: #061430;
+  --navy-800: #0b46b5;
+  --navy-700: #1d63dc;
+  --teal-600: #0284c7;
+  --teal-500: #0ea5e9;
+  --teal-100: #f0f9ff;
+}
+
+html[data-theme="brushed-steel"] {
+  --navy-900: #0b0f17;
+  --navy-800: #1e293b;
+  --navy-700: #334155;
+  --teal-600: #475569;
+  --teal-500: #64748b;
+  --teal-100: #f1f5f9;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -204,6 +241,34 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
+.utility-theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.theme-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.theme-dot:hover {
+  transform: scale(1.16);
+}
+
+.theme-dot.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  transform: scale(1.14);
+}
+
 .lang-switch-btn {
   border-left: 1px solid rgba(255, 255, 255, 0.15);
   padding-left: 14px;
@@ -212,16 +277,16 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Sticky Main Header & Navigation
+   Sticky Main Header & Inspora Auracore-Style Frosted Capsule Nav
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--slate-200);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 4px 20px rgba(0, 29, 68, 0.04);
 }
 
 .header-inner {
@@ -274,8 +339,12 @@ button, input, select, textarea {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 100%;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 99px;
+  background: rgba(241, 245, 249, 0.85);
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  flex-shrink: 0;
 }
 
 .nav-item {
@@ -283,41 +352,44 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 74px;
+  height: 36px;
   padding: 0 14px;
-  font-size: 15px;
-  font-weight: 600;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--slate-700);
-  transition: color var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--transition), background var(--transition), box-shadow var(--transition);
 }
 
-.nav-item:hover,
-.nav-item.is-active {
+.nav-item:hover {
   color: var(--navy-800);
+  background: rgba(255, 255, 255, 0.75);
 }
 
-.nav-item.is-active::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 0;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(90deg, var(--navy-800), var(--teal-500));
+.nav-item.is-active {
+  color: var(--white);
+  background: var(--navy-800);
+  box-shadow: 0 4px 12px rgba(0, 48, 110, 0.22);
 }
 
 .chevron-svg {
   width: 14px;
   height: 14px;
+  flex-shrink: 0;
   transition: transform var(--transition);
 }
 
 .nav-dropdown {
   position: relative;
-  height: 100%;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-dropdown .dropdown-menu {
+  top: calc(100% + 10px);
 }
 
 .nav-dropdown:hover .chevron-svg {
@@ -578,7 +650,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Hero Carousel (Home)
+   Hero Carousel + Scrolltide Ambient Shader + Eclipse Telemetry Bar
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -586,9 +658,41 @@ button, input, select, textarea {
   overflow: hidden;
 }
 
+.hero-shader-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.hero-telemetry-bar {
+  position: relative;
+  z-index: 5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(2, 10, 26, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.hero-telemetry-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 34px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.86);
+}
+
 .hero-slider {
   position: relative;
-  height: 540px;
+  height: 510px;
 }
 
 .hero-slide {
@@ -612,6 +716,8 @@ button, input, select, textarea {
   height: 100%;
   object-fit: cover;
   object-position: center right;
+  opacity: 0.34;
+  mix-blend-mode: luminosity;
 }
 
 .hero-scrim {
@@ -619,11 +725,23 @@ button, input, select, textarea {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(0, 22, 54, 0.94) 0%,
-    rgba(0, 34, 80, 0.84) 42%,
-    rgba(0, 48, 110, 0.35) 72%,
-    rgba(0, 48, 110, 0.12) 100%
+    rgba(2, 12, 32, 0.78) 0%,
+    rgba(2, 18, 44, 0.56) 46%,
+    rgba(2, 18, 44, 0.25) 100%
   );
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.section-white {
+  background-color: var(--white);
+  background-image: linear-gradient(to right, rgba(226, 232, 240, 0.42) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(226, 232, 240, 0.42) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (max-width: 640px) {
+  .hero-telemetry-inner span:nth-child(2) { display: none; }
 }
 
 .hero-content-wrap {
@@ -2857,6 +2975,14 @@ button, input, select, textarea {
         </a>
 
         <a href="mailto:" class="utility-link utility-email is-hidden" id="utilityEmailLink"></a>
+
+        <div class="utility-theme-switcher" id="themeSwitcher" title="切换 Scrolltide Shader 配色主题">
+          <button type="button" class="theme-dot is-active" data-set-theme="default" style="background:linear-gradient(135deg,#00306e,#00a39b)" aria-label="优洁经典配色" title="优洁经典（深蓝青绿）"></button>
+          <button type="button" class="theme-dot" data-set-theme="cobalt-flow" style="background:linear-gradient(135deg,#040d21,#2563eb)" aria-label="Cobalt Flow 配色" title="Cobalt Flow（钴蓝版画流体）"></button>
+          <button type="button" class="theme-dot" data-set-theme="lagoon-mesh" style="background:linear-gradient(135deg,#005963,#5eead4)" aria-label="Lagoon Mesh 配色" title="Lagoon Mesh（泻湖海玻璃）"></button>
+          <button type="button" class="theme-dot" data-set-theme="cobalt-chrome" style="background:linear-gradient(135deg,#0b46b5,#38bdf8)" aria-label="Cobalt Chrome 配色" title="Cobalt Chrome（钴蓝阳极金属）"></button>
+          <button type="button" class="theme-dot" data-set-theme="brushed-steel" style="background:linear-gradient(135deg,#1e293b,#94a3b8)" aria-label="Brushed Steel 配色" title="Brushed Steel（极简拉丝银灰）"></button>
+        </div>
 
         <button type="button" class="lang-switch-btn" id="langSwitchBtn" aria-label="Switch Language">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -5133,9 +5259,11 @@ window.YOUJIE_DATA = {
   const state = {
     lang: localStorage.getItem("youjie_lang") === "en" ? "en" : "zh",
     sgsLang: localStorage.getItem("youjie_lang") === "en" ? "en" : "zh",
+    theme: localStorage.getItem("youjie_theme") || "default",
     route: "home",
     slideIndex: 0,
     slideTimer: null,
+    shaderRaf: null,
     filter: {
       series: "all",
       subSeries: "all",
@@ -5145,6 +5273,28 @@ window.YOUJIE_DATA = {
     },
     preselectedProductText: ""
   };
+
+  const SHADER_THEMES = {
+    default: { deep: "#001d44", c1: "#00306e", c2: "#00a39b", c3: "#7ef2eb", dither: false },
+    "cobalt-flow": { deep: "#040d21", c1: "#00306e", c2: "#2563eb", c3: "#dbeafe", dither: true },
+    "lagoon-mesh": { deep: "#03191e", c1: "#005963", c2: "#00a39b", c3: "#99f6e4", dither: false },
+    "cobalt-chrome": { deep: "#061430", c1: "#0b46b5", c2: "#38bdf8", c3: "#ffffff", dither: false },
+    "brushed-steel": { deep: "#0b0f17", c1: "#1e293b", c2: "#64748b", c3: "#e2e8f0", dither: false }
+  };
+
+  function applyTheme(themeKey) {
+    const key = SHADER_THEMES[themeKey] ? themeKey : "default";
+    state.theme = key;
+    localStorage.setItem("youjie_theme", key);
+    if (key === "default") {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", key);
+    }
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.setTheme === key);
+    });
+  }
 
   const SERIES_ACCENT = {
     "degreasing-powder": { main: "#00306E", accent: "#00A39B" },
@@ -5364,6 +5514,10 @@ window.YOUJIE_DATA = {
        <a href="wechat-poster.html" class="dropdown-item">
          <span>${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</span>
          <span class="dropdown-count">750px</span>
+       </a>
+       <a href="business-cards.html" class="dropdown-item">
+         <span>${state.lang === "zh" ? "企业名片印刷工坊 (正反面)" : "Business Card Studio"}</span>
+         <span class="dropdown-count">90×54</span>
        </a>`;
 
     // Mobile drawer
@@ -5376,6 +5530,7 @@ window.YOUJIE_DATA = {
       <a href="#contact" class="mobile-nav-link ${state.route === "contact" ? "is-active" : ""}">${escapeHtml(ui("navContact"))}</a>
       <a href="catalog-brochure.html" class="mobile-nav-link">${state.lang === "zh" ? "2026 电子翻页画册 (18P)" : "2026 E-Brochure (18P)"}</a>
       <a href="wechat-poster.html" class="mobile-nav-link">${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</a>
+      <a href="business-cards.html" class="mobile-nav-link">${state.lang === "zh" ? "企业名片印刷工坊 (90×54mm)" : "Business Card Studio"}</a>
     `;
 
     renderFooter();
@@ -5418,6 +5573,7 @@ window.YOUJIE_DATA = {
               <li><a href="#contact">${escapeHtml(ui("navContact"))}</a></li>
               <li><a href="catalog-brochure.html">${state.lang === "zh" ? "2026 电子画册 (18P)" : "2026 E-Brochure (18P)"}</a></li>
               <li><a href="wechat-poster.html">${state.lang === "zh" ? "公众号精华长图" : "WeChat Poster"}</a></li>
+              <li><a href="business-cards.html">${state.lang === "zh" ? "企业名片印刷工坊" : "Business Cards"}</a></li>
             </ul>
           </div>
 
@@ -5465,8 +5621,16 @@ window.YOUJIE_DATA = {
       .filter(Boolean);
 
     return `
-      <!-- Hero Carousel -->
+      <!-- Hero Carousel + Scrolltide Ambient Shader + Telemetry -->
       <section class="hero-section">
+        <div class="hero-telemetry-bar">
+          <div class="container hero-telemetry-inner">
+            <span>YOUJIE // SURFACE CHEMISTRY</span>
+            <span>DONGGUAN CHANGPING · 22.98°N 114.00°E · 47 JG FORMULAS</span>
+            <span>${state.lang === "zh" ? "2007 — 至今 · 持续稳健运营" : "EST. 2007 — IN CONTINUOUS OPERATION"}</span>
+          </div>
+        </div>
+        <canvas id="heroShaderCanvas" class="hero-shader-canvas" width="960" height="510" aria-hidden="true"></canvas>
         <div class="hero-slider" id="heroSlider">
           ${DATA.heroSlides.map((slide, idx) => `
             <div class="hero-slide ${idx === state.slideIndex ? "is-active" : ""}" data-slide="${idx}">
@@ -6521,23 +6685,70 @@ window.YOUJIE_DATA = {
     history.replaceState(null, "", nextHash);
   }
 
+  function stopHeroShader() {
+    if (state.shaderRaf) {
+      cancelAnimationFrame(state.shaderRaf);
+      state.shaderRaf = null;
+    }
+  }
+
+  function startHeroShader() {
+    stopHeroShader();
+    const cv = document.getElementById("heroShaderCanvas");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    let t = 0;
+    function tick() {
+      if (!document.body.contains(cv) || state.route !== "home") {
+        state.shaderRaf = null;
+        return;
+      }
+      t += 0.015;
+      const th = SHADER_THEMES[state.theme] || SHADER_THEMES.default;
+      const w = cv.width, h = cv.height;
+      ctx.fillStyle = th.deep;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalCompositeOperation = "screen";
+      for (let i = 0; i < 3; i++) {
+        const cx = w * (0.28 + 0.28 * i + 0.12 * Math.sin(t + i * 1.9));
+        const cy = h * (0.35 + 0.22 * Math.cos(t * 0.85 + i * 2.3));
+        const r = w * (0.36 + 0.07 * Math.sin(t * 0.7 + i));
+        const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, r);
+        g.addColorStop(0, i === 2 ? th.c3 : th.c2);
+        g.addColorStop(0.42, th.c1);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.globalCompositeOperation = "source-over";
+      state.shaderRaf = requestAnimationFrame(tick);
+    }
+    state.shaderRaf = requestAnimationFrame(tick);
+  }
+
   function render() {
     updateChrome();
     const main = document.getElementById("appMain");
     if (state.route === "home") {
       main.innerHTML = renderHome();
       startSlideTimer();
+      startHeroShader();
     } else if (state.route === "products") {
       clearInterval(state.slideTimer);
+      stopHeroShader();
       main.innerHTML = renderProductsPage();
     } else if (state.route === "solutions") {
       clearInterval(state.slideTimer);
+      stopHeroShader();
       main.innerHTML = renderSolutionsPage();
     } else if (state.route === "about") {
       clearInterval(state.slideTimer);
+      stopHeroShader();
       main.innerHTML = renderAboutPage();
     } else if (state.route === "contact") {
       clearInterval(state.slideTimer);
+      stopHeroShader();
       main.innerHTML = renderContactPage();
     }
     bindViewEvents();
@@ -6709,6 +6920,15 @@ window.YOUJIE_DATA = {
      Global Listeners Initialization
      ======================================================================== */
   function initGlobalEvents() {
+    applyTheme(state.theme);
+
+    // Scrolltide Theme Switcher
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.setTheme);
+      });
+    });
+
     // Language toggle
     document.getElementById("langSwitchBtn").addEventListener("click", () => {
       state.lang = state.lang === "zh" ? "en" : "zh";

@@ -10,9 +10,11 @@
   const state = {
     lang: localStorage.getItem("youjie_lang") === "en" ? "en" : "zh",
     sgsLang: localStorage.getItem("youjie_lang") === "en" ? "en" : "zh",
+    theme: localStorage.getItem("youjie_theme") || "default",
     route: "home",
     slideIndex: 0,
     slideTimer: null,
+    shaderRaf: null,
     filter: {
       series: "all",
       subSeries: "all",
@@ -22,6 +24,28 @@
     },
     preselectedProductText: ""
   };
+
+  const SHADER_THEMES = {
+    default: { deep: "#001d44", c1: "#00306e", c2: "#00a39b", c3: "#7ef2eb", dither: false },
+    "cobalt-flow": { deep: "#040d21", c1: "#00306e", c2: "#2563eb", c3: "#dbeafe", dither: true },
+    "lagoon-mesh": { deep: "#03191e", c1: "#005963", c2: "#00a39b", c3: "#99f6e4", dither: false },
+    "cobalt-chrome": { deep: "#061430", c1: "#0b46b5", c2: "#38bdf8", c3: "#ffffff", dither: false },
+    "brushed-steel": { deep: "#0b0f17", c1: "#1e293b", c2: "#64748b", c3: "#e2e8f0", dither: false }
+  };
+
+  function applyTheme(themeKey) {
+    const key = SHADER_THEMES[themeKey] ? themeKey : "default";
+    state.theme = key;
+    localStorage.setItem("youjie_theme", key);
+    if (key === "default") {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", key);
+    }
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.setTheme === key);
+    });
+  }
 
   const SERIES_ACCENT = {
     "degreasing-powder": { main: "#00306E", accent: "#00A39B" },
@@ -241,6 +265,10 @@
        <a href="wechat-poster.html" class="dropdown-item">
          <span>${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</span>
          <span class="dropdown-count">750px</span>
+       </a>
+       <a href="business-cards.html" class="dropdown-item">
+         <span>${state.lang === "zh" ? "企业名片印刷工坊 (正反面)" : "Business Card Studio"}</span>
+         <span class="dropdown-count">90×54</span>
        </a>`;
 
     // Mobile drawer
@@ -253,6 +281,7 @@
       <a href="#contact" class="mobile-nav-link ${state.route === "contact" ? "is-active" : ""}">${escapeHtml(ui("navContact"))}</a>
       <a href="catalog-brochure.html" class="mobile-nav-link">${state.lang === "zh" ? "2026 电子翻页画册 (18P)" : "2026 E-Brochure (18P)"}</a>
       <a href="wechat-poster.html" class="mobile-nav-link">${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</a>
+      <a href="business-cards.html" class="mobile-nav-link">${state.lang === "zh" ? "企业名片印刷工坊 (90×54mm)" : "Business Card Studio"}</a>
     `;
 
     renderFooter();
@@ -295,6 +324,7 @@
               <li><a href="#contact">${escapeHtml(ui("navContact"))}</a></li>
               <li><a href="catalog-brochure.html">${state.lang === "zh" ? "2026 电子画册 (18P)" : "2026 E-Brochure (18P)"}</a></li>
               <li><a href="wechat-poster.html">${state.lang === "zh" ? "公众号精华长图" : "WeChat Poster"}</a></li>
+              <li><a href="business-cards.html">${state.lang === "zh" ? "企业名片印刷工坊" : "Business Cards"}</a></li>
             </ul>
           </div>
 
@@ -342,8 +372,16 @@
       .filter(Boolean);
 
     return `
-      <!-- Hero Carousel -->
+      <!-- Hero Carousel + Scrolltide Ambient Shader + Telemetry -->
       <section class="hero-section">
+        <div class="hero-telemetry-bar">
+          <div class="container hero-telemetry-inner">
+            <span>YOUJIE // SURFACE CHEMISTRY</span>
+            <span>DONGGUAN CHANGPING · 22.98°N 114.00°E · 47 JG FORMULAS</span>
+            <span>${state.lang === "zh" ? "2007 — 至今 · 持续稳健运营" : "EST. 2007 — IN CONTINUOUS OPERATION"}</span>
+          </div>
+        </div>
+        <canvas id="heroShaderCanvas" class="hero-shader-canvas" width="960" height="510" aria-hidden="true"></canvas>
         <div class="hero-slider" id="heroSlider">
           ${DATA.heroSlides.map((slide, idx) => `
             <div class="hero-slide ${idx === state.slideIndex ? "is-active" : ""}" data-slide="${idx}">
@@ -1398,23 +1436,70 @@
     history.replaceState(null, "", nextHash);
   }
 
+  function stopHeroShader() {
+    if (state.shaderRaf) {
+      cancelAnimationFrame(state.shaderRaf);
+      state.shaderRaf = null;
+    }
+  }
+
+  function startHeroShader() {
+    stopHeroShader();
+    const cv = document.getElementById("heroShaderCanvas");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    let t = 0;
+    function tick() {
+      if (!document.body.contains(cv) || state.route !== "home") {
+        state.shaderRaf = null;
+        return;
+      }
+      t += 0.015;
+      const th = SHADER_THEMES[state.theme] || SHADER_THEMES.default;
+      const w = cv.width, h = cv.height;
+      ctx.fillStyle = th.deep;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalCompositeOperation = "screen";
+      for (let i = 0; i < 3; i++) {
+        const cx = w * (0.28 + 0.28 * i + 0.12 * Math.sin(t + i * 1.9));
+        const cy = h * (0.35 + 0.22 * Math.cos(t * 0.85 + i * 2.3));
+        const r = w * (0.36 + 0.07 * Math.sin(t * 0.7 + i));
+        const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, r);
+        g.addColorStop(0, i === 2 ? th.c3 : th.c2);
+        g.addColorStop(0.42, th.c1);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.globalCompositeOperation = "source-over";
+      state.shaderRaf = requestAnimationFrame(tick);
+    }
+    state.shaderRaf = requestAnimationFrame(tick);
+  }
+
   function render() {
     updateChrome();
     const main = document.getElementById("appMain");
     if (state.route === "home") {
       main.innerHTML = renderHome();
       startSlideTimer();
+      startHeroShader();
     } else if (state.route === "products") {
       clearInterval(state.slideTimer);
+      stopHeroShader();
       main.innerHTML = renderProductsPage();
     } else if (state.route === "solutions") {
       clearInterval(state.slideTimer);
+      stopHeroShader();
       main.innerHTML = renderSolutionsPage();
     } else if (state.route === "about") {
       clearInterval(state.slideTimer);
+      stopHeroShader();
       main.innerHTML = renderAboutPage();
     } else if (state.route === "contact") {
       clearInterval(state.slideTimer);
+      stopHeroShader();
       main.innerHTML = renderContactPage();
     }
     bindViewEvents();
@@ -1586,6 +1671,15 @@
      Global Listeners Initialization
      ======================================================================== */
   function initGlobalEvents() {
+    applyTheme(state.theme);
+
+    // Scrolltide Theme Switcher
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.setTheme);
+      });
+    });
+
     // Language toggle
     document.getElementById("langSwitchBtn").addEventListener("click", () => {
       state.lang = state.lang === "zh" ? "en" : "zh";
