@@ -227,6 +227,7 @@
       </div>
       <div class="top-actions">
         <a href="index.html" class="btn">← 返回官网首页</a>
+        <a href="ecard.html" class="btn">📱 手机电子名片版</a>
         <a href="catalog-brochure.html" class="btn">18 页电子画册</a>
         <button type="button" class="btn is-primary" onclick="window.print()">打印 / 导出 90×54mm PDF</button>
       </div>
@@ -279,6 +280,20 @@
         <button type="button" class="pal-btn" data-pal="brushed-steel">
           <span class="pal-swatch" style="background:linear-gradient(135deg,#1e293b,#64748b)"></span>Brushed Steel
         </button>
+      </div>
+
+      <h2 style="margin-top:18px;">3. 微信二维码上传 &amp; 高清导出</h2>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label class="btn" style="justify-content:center;border-radius:8px;">
+          <span>📷 上传当前联系人微信二维码</span>
+          <input type="file" id="qrUploadInput" accept="image/*" hidden />
+        </label>
+        <button type="button" class="btn is-primary" id="exportBack300Btn" style="justify-content:center;border-radius:8px;">
+          ⬇ 导出 300 DPI 含码背面 PNG
+        </button>
+        <a href="ecard.html" id="openEcardLink" class="btn" style="justify-content:center;border-radius:8px;background:#f0f7fa;">
+          📱 打开对应手机电子名片 →
+        </a>
       </div>
     </aside>
 
@@ -364,7 +379,16 @@
       };
 
       let activeStyle = "1";
+      let activePreset = "fan";
+      let uploadedQrUrl = "";
       const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+      function getQrBoxHtml(sizePx) {
+        if (uploadedQrUrl) {
+          return `<img src="${uploadedQrUrl}" alt="微信二维码" style="width:${sizePx}px;height:${sizePx}px;object-fit:cover;border-radius:4px;border:1px solid #cbd5e1;" />`;
+        }
+        return `<div style="width:${sizePx}px;height:${sizePx}px;border:1.5px solid #cbd5e1;border-radius:4px;position:relative;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#64748b;text-align:center;background:#fff;line-height:1.35;">微信二维码<br/>专属预留位<span style="position:absolute;top:-1px;left:-1px;width:8px;height:8px;border-top:2px solid var(--p-accent);border-left:2px solid var(--p-accent);"></span><span style="position:absolute;top:-1px;right:-1px;width:8px;height:8px;border-top:2px solid var(--p-accent);border-right:2px solid var(--p-accent);"></span><span style="position:absolute;bottom:-1px;left:-1px;width:8px;height:8px;border-bottom:2px solid var(--p-accent);border-left:2px solid var(--p-accent);"></span><span style="position:absolute;bottom:-1px;right:-1px;width:8px;height:8px;border-bottom:2px solid var(--p-accent);border-right:2px solid var(--p-accent);"></span></div>`;
+      }
 
       function renderCards() {
         const name = esc(document.getElementById("inpName").value);
@@ -394,22 +418,28 @@
               </div>
             </div>
             <div class="card-wrap">
-              <div class="card-side-lbl">BACK · 瑞士工程白背（纯排版矩阵）</div>
+              <div class="card-side-lbl">BACK · 两栏瑞士排版 + 微信二维码专属区</div>
               <div class="biz-card st1-back">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-                  <div>
-                    <div style="font-size:21px;font-weight:900;color:#162642;letter-spacing:0.02em;line-height:1.1;">${name}</div>
-                    <div style="font-size:10.2px;font-weight:700;color:var(--p-accent);letter-spacing:0.04em;margin-top:4px;">${role}</div>
+                <div style="display:grid;grid-template-columns:1.85fr 1fr;gap:16px;height:100%;align-items:center;">
+                  <div style="border-right:1px solid #d5e1ea;padding-right:14px;display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+                    <div>
+                      <div style="font-size:21px;font-weight:900;color:#162642;letter-spacing:0.02em;line-height:1.15;">${name}</div>
+                      <div style="font-size:10.2px;font-weight:700;color:var(--p-accent);letter-spacing:0.03em;margin-top:4px;">${role}</div>
+                    </div>
+                    <div style="border-top:1px solid rgba(36,64,107,0.16);padding-top:10px;font-family:ui-monospace,Consolas,'Microsoft YaHei',sans-serif;font-size:9.6px;line-height:1.72;color:#334155;">
+                      <div style="display:flex;gap:8px;align-items:baseline;"><strong style="color:var(--p-accent);font-size:8.5px;width:24px;">TEL</strong><strong style="color:#162642;font-size:14px;letter-spacing:0.04em;">${phone}</strong></div>
+                      <div style="display:flex;gap:8px;align-items:baseline;"><strong style="color:#64748b;font-size:8.5px;width:24px;">ALT</strong><span style="color:#64748b;">${alt}</span></div>
+                      <div style="display:flex;gap:8px;align-items:baseline;"><strong style="color:#64748b;font-size:8.5px;width:24px;">ADD</strong><span>东莞市常平镇司马环保工业路5号厂房10栋403</span></div>
+                      <div style="display:flex;gap:8px;align-items:baseline;"><strong style="color:#64748b;font-size:8.5px;width:24px;">BIZ</strong><span style="color:var(--p-accent);">金属除油 · 抛光钝化 · 脱漆 · RoHS 2.0</span></div>
+                    </div>
                   </div>
-                  <div style="font-family:ui-monospace,Consolas,monospace;font-size:8.5px;color:#64748b;letter-spacing:0.1em;text-align:right;">YJ-DG // 2007—PRESENT</div>
-                </div>
-                <div style="border-top:1px solid rgba(36,64,107,0.18);padding-top:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
-                  <div style="font-family:ui-monospace,Consolas,'Microsoft YaHei',sans-serif;font-size:10.2px;line-height:1.72;color:#334155;">
-                    <div><strong style="color:#162642;font-size:13.5px;letter-spacing:0.04em;">T. ${phone}</strong> <span style="color:#64748b;font-size:9.8px;margin-left:6px;">${alt}</span></div>
-                    <div><strong style="color:#475569;">A.</strong> 广东省东莞市常平镇司马环保工业路5号厂房10栋403</div>
-                    <div><strong style="color:#475569;">S.</strong> 除油清洗 · 抛光钝化 · 脱漆助剂 · SGS RoHS 2.0</div>
+                  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;">
+                    ${getQrBoxHtml(84)}
+                    <div style="text-align:center;">
+                      <div style="font-size:10.2px;font-weight:800;color:#162642;">扫码添加微信</div>
+                      <div style="font-size:8.8px;color:#64748b;margin-top:1px;">${name} · 免费试样</div>
+                    </div>
                   </div>
-                  <div style="width:44px;height:44px;border:1px solid #cbd5e1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#64748b;text-align:center;flex-shrink:0;background:#fff;">QR<br/>微信</div>
                 </div>
               </div>
             </div>`;
@@ -501,7 +531,10 @@
       document.querySelectorAll("[data-preset]").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("is-active", b === btn));
-          const p = PRESETS[btn.dataset.preset];
+          activePreset = btn.dataset.preset;
+          const ecardLink = document.getElementById("openEcardLink");
+          if (ecardLink) ecardLink.href = "ecard.html?person=" + activePreset;
+          const p = PRESETS[activePreset];
           document.getElementById("inpName").value = p.name;
           document.getElementById("inpRole").value = p.role;
           document.getElementById("inpPhone").value = p.phone;
@@ -509,6 +542,75 @@
           renderCards();
         });
       });
+
+      const qrInput = document.getElementById("qrUploadInput");
+      if (qrInput) {
+        qrInput.addEventListener("change", (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { uploadedQrUrl = r.result; renderCards(); };
+          r.readAsDataURL(f);
+        });
+      }
+
+      const expBtn = document.getElementById("exportBack300Btn");
+      if (expBtn) {
+        expBtn.addEventListener("click", () => {
+          const name = document.getElementById("inpName").value;
+          const role = document.getElementById("inpRole").value;
+          const phone = document.getElementById("inpPhone").value;
+          const alt = document.getElementById("inpAlt").value;
+          const cvs = document.createElement("canvas");
+          cvs.width = 1063; cvs.height = 638;
+          const ctx = cvs.getContext("2d");
+          const g = ctx.createLinearGradient(0, 0, 0, 638);
+          g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#f5f9fd");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 1063, 638);
+          ctx.fillStyle = "#4c869c"; ctx.fillRect(0, 0, 1063, 8);
+          ctx.fillStyle = "#c97b9e"; ctx.fillRect(0, 0, 210, 8);
+          ctx.fillStyle = "#162642"; ctx.font = "bold 54px Microsoft YaHei, sans-serif";
+          ctx.fillText(name, 64, 122);
+          ctx.fillStyle = "#3a688a"; ctx.font = "bold 23px Microsoft YaHei, sans-serif";
+          ctx.fillText(role, 64, 174);
+          ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(64, 218); ctx.lineTo(670, 218); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(706, 72); ctx.lineTo(706, 566); ctx.stroke();
+
+          ctx.font = "bold 18px Consolas, monospace"; ctx.fillStyle = "#3a688a"; ctx.fillText("TEL", 64, 294);
+          ctx.font = "bold 38px Segoe UI, sans-serif"; ctx.fillStyle = "#162642"; ctx.fillText(phone, 136, 298);
+          ctx.font = "bold 18px Consolas, monospace"; ctx.fillStyle = "#64748b";
+          ctx.fillText("ALT", 64, 368); ctx.fillText("ADD", 64, 436); ctx.fillText("BIZ", 64, 504);
+          ctx.font = "21px Microsoft YaHei, sans-serif"; ctx.fillStyle = "#475569";
+          ctx.fillText(alt, 136, 368);
+          ctx.fillStyle = "#1e3148"; ctx.fillText("东莞市常平镇司马环保工业路5号厂房10栋403", 136, 436);
+          ctx.fillStyle = "#3a688a"; ctx.fillText("金属除油 · 抛光钝化 · 环保脱漆 · RoHS 2.0", 136, 504);
+
+          const save = () => {
+            ctx.fillStyle = "#162642"; ctx.font = "bold 22px Microsoft YaHei, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("扫码添加微信", 867, 396);
+            ctx.fillStyle = "#64748b"; ctx.font = "19px Microsoft YaHei, sans-serif";
+            ctx.fillText(name + " · 免费试样咨询", 867, 434);
+            const a = document.createElement("a");
+            a.download = `优洁新材-${name}-300DPI印刷背面.png`;
+            a.href = cvs.toDataURL("image/png");
+            a.click();
+          };
+
+          ctx.strokeStyle = "#c6d4e0"; ctx.strokeRect(754, 112, 226, 226);
+          if (uploadedQrUrl) {
+            const img = new Image();
+            img.onload = () => { ctx.drawImage(img, 760, 118, 214, 214); save(); };
+            img.src = uploadedQrUrl;
+          } else {
+            ctx.fillStyle = "#64748b"; ctx.font = "bold 22px Microsoft YaHei, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("微信二维码预留位", 867, 232);
+            save();
+          }
+        });
+      }
 
       document.querySelectorAll("[data-pal]").forEach((btn) => {
         btn.addEventListener("click", () => {

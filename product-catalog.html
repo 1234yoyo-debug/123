@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>优洁新材 · 网页同款可翻页产品目录（6大系列 · 47款 JG 配方）</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="stylesheet" href="css/catalog.css" />
+</head>
+<body>
+  <!-- Sticky Flipbook Control Bar -->
+  <header class="cat-topbar">
+    <div class="cat-top-row">
+      <div class="cat-brand">
+        <a href="index.html" class="cat-back">← 官网首页</a>
+        <span class="cat-sep"></span>
+        <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" class="cat-logo" />
+        <strong>2026 可翻页产品目录（47款全系列）</strong>
+      </div>
+
+      <div class="cat-search-group">
+        <form id="catSearchForm" class="cat-search-form">
+          <input type="text" id="catSearchInput" placeholder="输入型号/关键词跳转 (如 JG-206 / 脱漆)" autocomplete="off" />
+          <button type="submit">直达</button>
+        </form>
+        <a href="ecard.html" class="cat-util-link">📱 电子名片</a>
+        <a href="catalog-brochure.html" class="cat-util-link">18P 画册</a>
+        <button type="button" class="cat-print-btn" id="catPrintBtn">打印</button>
+      </div>
+    </div>
+
+    <nav class="cat-series-tabs" id="catSeriesTabs" aria-label="产品系列快速跳转"></nav>
+  </header>
+
+  <!-- Main Open-Book Flipbook Stage -->
+  <main class="book-stage-wrap">
+    <button type="button" class="side-turn-btn is-prev" id="sidePrevBtn" aria-label="上一页">‹</button>
+
+    <div class="book-viewport" id="bookViewport">
+      <div class="book-spread" id="bookSpread">
+        <article class="book-leaf leaf-left" id="leafLeft"></article>
+        <div class="book-spine" aria-hidden="true"></div>
+        <article class="book-leaf leaf-right" id="leafRight"></article>
+      </div>
+      <div class="flip-overlay" id="flipOverlay" aria-hidden="true"></div>
+    </div>
+
+    <button type="button" class="side-turn-btn is-next" id="sideNextBtn" aria-label="下一页">›</button>
+  </main>
+
+  <!-- Bottom Scrubber Controls -->
+  <footer class="cat-scrubber">
+    <button type="button" id="btnPrev" class="scrub-btn">‹ 上一页</button>
+    <div class="scrub-track-wrap">
+      <input type="range" id="pageScrubber" min="0" max="1" value="0" aria-label="翻页进度滑块" />
+      <span id="pageCounterLabel" class="scrub-label">第 1 / 1 页</span>
+    </div>
+    <button type="button" id="btnNext" class="scrub-btn">下一页 ›</button>
+  </footer>
+
+  <!-- Product Detail Modal (Matching Website Details) -->
+  <div class="cat-modal-backdrop" id="catModalBackdrop" hidden>
+    <div class="cat-modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="cat-modal-close" id="catModalClose" aria-label="关闭">✕</button>
+      <div id="catModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

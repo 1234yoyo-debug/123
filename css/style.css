@@ -1536,54 +1536,176 @@ button, input, select, textarea {
 .industries-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  border-top: 1px solid var(--slate-200);
-  border-left: 1px solid var(--slate-200);
-  background: var(--white);
+  gap: 16px;
 }
 
 .industry-card {
+  --ind-accent: #24406b;
+  --ind-tint: rgba(36, 64, 107, 0.24);
+  position: relative;
+  overflow: hidden;
   background: var(--white);
-  border: 0;
-  border-right: 1px solid var(--slate-200);
-  border-bottom: 1px solid var(--slate-200);
-  border-radius: 0;
-  padding: 24px 22px;
-  transition: background var(--transition);
+  border: 1px solid var(--slate-200);
+  border-top: 3px solid var(--ind-accent);
+  border-radius: 16px;
+  padding: 24px 22px 22px;
+  min-height: 218px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 26px -18px rgba(15, 33, 54, 0.25);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.industry-card[data-accent="1"] { --ind-accent: #1f6f8b; --ind-tint: rgba(31, 111, 139, 0.28); }
+.industry-card[data-accent="2"] { --ind-accent: #2b548a; --ind-tint: rgba(43, 84, 138, 0.28); }
+.industry-card[data-accent="3"] { --ind-accent: #4a5899; --ind-tint: rgba(74, 88, 153, 0.28); }
+.industry-card[data-accent="4"] { --ind-accent: #1f7a6e; --ind-tint: rgba(31, 122, 110, 0.28); }
+.industry-card[data-accent="5"] { --ind-accent: #a36a2d; --ind-tint: rgba(163, 106, 45, 0.25); }
+.industry-card[data-accent="6"] { --ind-accent: #2f7696; --ind-tint: rgba(47, 118, 150, 0.28); }
+.industry-card[data-accent="7"] { --ind-accent: #26637a; --ind-tint: rgba(38, 99, 122, 0.28); }
+.industry-card[data-accent="8"] { --ind-accent: #9c5678; --ind-tint: rgba(156, 86, 120, 0.25); }
+
+.industry-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  filter: saturate(1.25) contrast(1.06);
+  transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.industry-card-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 50%, var(--ind-tint) 100%);
+}
+
+.industry-card-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.industry-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.industry-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ind-accent);
+  opacity: 0.85;
+  letter-spacing: 0.08em;
 }
 
 .industry-card:hover {
-  background: #f8fbfe;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -18px var(--ind-tint);
+}
+
+.industry-card:hover .industry-card-bg {
+  opacity: 0.42;
+  transform: scale(1.06);
 }
 
 .industry-icon {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: var(--teal-100);
-  color: var(--navy-800);
+  background: var(--ind-accent);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
+  box-shadow: 0 6px 14px -6px var(--ind-accent);
 }
 
 .industry-icon svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .industry-card h3 {
   margin: 0 0 6px;
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--navy-900);
 }
 
 .industry-card p {
   margin: 0;
-  font-size: 13px;
-  color: var(--slate-600);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--slate-700);
+}
+
+/* ==========================================================================
+   Inspora Dynamic Motion Effects (Scroll Hairline, Reveal, Spotlight, Dither)
+   ========================================================================== */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--navy-800), var(--teal-500), #c97b9e);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+}
+
+.reveal-up.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card,
+.series-card,
+.industry-card {
+  background-image: radial-gradient(220px circle at var(--mx, -200px) var(--my, -200px), rgba(76, 134, 156, 0.10), transparent 72%);
+}
+
+.metrics-band,
+.sgs-meta-strip {
+  position: relative;
+}
+
+.metrics-band::after,
+.sgs-meta-strip::after {
+  content: "+";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: rgba(127, 212, 230, 0.45);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -3183,6 +3305,7 @@ button, input, select, textarea {
   .series-grid,
   .showcase-grid,
   .product-grid,
+  .industries-grid,
   .culture-grid,
   .footer-grid {
     grid-template-columns: 1fr;

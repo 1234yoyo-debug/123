@@ -1545,54 +1545,176 @@ button, input, select, textarea {
 .industries-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  border-top: 1px solid var(--slate-200);
-  border-left: 1px solid var(--slate-200);
-  background: var(--white);
+  gap: 16px;
 }
 
 .industry-card {
+  --ind-accent: #24406b;
+  --ind-tint: rgba(36, 64, 107, 0.24);
+  position: relative;
+  overflow: hidden;
   background: var(--white);
-  border: 0;
-  border-right: 1px solid var(--slate-200);
-  border-bottom: 1px solid var(--slate-200);
-  border-radius: 0;
-  padding: 24px 22px;
-  transition: background var(--transition);
+  border: 1px solid var(--slate-200);
+  border-top: 3px solid var(--ind-accent);
+  border-radius: 16px;
+  padding: 24px 22px 22px;
+  min-height: 218px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 26px -18px rgba(15, 33, 54, 0.25);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.industry-card[data-accent="1"] { --ind-accent: #1f6f8b; --ind-tint: rgba(31, 111, 139, 0.28); }
+.industry-card[data-accent="2"] { --ind-accent: #2b548a; --ind-tint: rgba(43, 84, 138, 0.28); }
+.industry-card[data-accent="3"] { --ind-accent: #4a5899; --ind-tint: rgba(74, 88, 153, 0.28); }
+.industry-card[data-accent="4"] { --ind-accent: #1f7a6e; --ind-tint: rgba(31, 122, 110, 0.28); }
+.industry-card[data-accent="5"] { --ind-accent: #a36a2d; --ind-tint: rgba(163, 106, 45, 0.25); }
+.industry-card[data-accent="6"] { --ind-accent: #2f7696; --ind-tint: rgba(47, 118, 150, 0.28); }
+.industry-card[data-accent="7"] { --ind-accent: #26637a; --ind-tint: rgba(38, 99, 122, 0.28); }
+.industry-card[data-accent="8"] { --ind-accent: #9c5678; --ind-tint: rgba(156, 86, 120, 0.25); }
+
+.industry-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  filter: saturate(1.25) contrast(1.06);
+  transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.industry-card-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 50%, var(--ind-tint) 100%);
+}
+
+.industry-card-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.industry-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.industry-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ind-accent);
+  opacity: 0.85;
+  letter-spacing: 0.08em;
 }
 
 .industry-card:hover {
-  background: #f8fbfe;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -18px var(--ind-tint);
+}
+
+.industry-card:hover .industry-card-bg {
+  opacity: 0.42;
+  transform: scale(1.06);
 }
 
 .industry-icon {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: var(--teal-100);
-  color: var(--navy-800);
+  background: var(--ind-accent);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
+  box-shadow: 0 6px 14px -6px var(--ind-accent);
 }
 
 .industry-icon svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .industry-card h3 {
   margin: 0 0 6px;
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--navy-900);
 }
 
 .industry-card p {
   margin: 0;
-  font-size: 13px;
-  color: var(--slate-600);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--slate-700);
+}
+
+/* ==========================================================================
+   Inspora Dynamic Motion Effects (Scroll Hairline, Reveal, Spotlight, Dither)
+   ========================================================================== */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--navy-800), var(--teal-500), #c97b9e);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+}
+
+.reveal-up.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card,
+.series-card,
+.industry-card {
+  background-image: radial-gradient(220px circle at var(--mx, -200px) var(--my, -200px), rgba(76, 134, 156, 0.10), transparent 72%);
+}
+
+.metrics-band,
+.sgs-meta-strip {
+  position: relative;
+}
+
+.metrics-band::after,
+.sgs-meta-strip::after {
+  content: "+";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: rgba(127, 212, 230, 0.45);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -3192,6 +3314,7 @@ button, input, select, textarea {
   .series-grid,
   .showcase-grid,
   .product-grid,
+  .industries-grid,
   .culture-grid,
   .footer-grid {
     grid-template-columns: 1fr;
@@ -3225,6 +3348,7 @@ button, input, select, textarea {
 </style>
 </head>
 <body>
+  <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
   <!-- Top Dark Utility Bar (Inspired by hycfind.com) -->
   <div class="utility-bar">
     <div class="container utility-inner">
@@ -5816,19 +5940,27 @@ window.YOUJIE_DATA = {
          <span>${escapeHtml(ui("allProducts"))}</span>
          <span class="dropdown-count">47</span>
        </a>
-       <div class="dropdown-divider"></div>
-       <a href="catalog-brochure.html" class="dropdown-item">
-         <span>${state.lang === "zh" ? "2026 电子翻页画册 (18P)" : "2026 E-Brochure (18P)"}</span>
-         <span class="dropdown-count">PDF</span>
-       </a>
-       <a href="wechat-poster.html" class="dropdown-item">
-         <span>${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</span>
-         <span class="dropdown-count">750px</span>
-       </a>
-       <a href="business-cards.html" class="dropdown-item">
-         <span>${state.lang === "zh" ? "企业名片印刷工坊 (正反面)" : "Business Card Studio"}</span>
-         <span class="dropdown-count">90×54</span>
-       </a>`;
+        <div class="dropdown-divider"></div>
+        <a href="product-catalog.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "网页同款可翻页产品目录 (47款)" : "Interactive Flipbook Catalog"}</span>
+          <span class="dropdown-count">BOOK</span>
+        </a>
+        <a href="catalog-brochure.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "2026 电子翻页画册 (18P)" : "2026 E-Brochure (18P)"}</span>
+          <span class="dropdown-count">PDF</span>
+        </a>
+        <a href="wechat-poster.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</span>
+          <span class="dropdown-count">750px</span>
+        </a>
+        <a href="business-cards.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "企业名片印刷工坊 (正反面)" : "Business Card Studio"}</span>
+          <span class="dropdown-count">90×54</span>
+        </a>
+        <a href="ecard.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "手机电子名片 (一键存号/分享)" : "Mobile E-Card"}</span>
+          <span class="dropdown-count">H5</span>
+        </a>`;
 
     // Mobile drawer
     const drawer = document.getElementById("mobileDrawerInner");
@@ -5838,9 +5970,11 @@ window.YOUJIE_DATA = {
       <a href="#solutions" class="mobile-nav-link ${state.route === "solutions" ? "is-active" : ""}">${escapeHtml(ui("navSolutions"))}</a>
       <a href="#about" class="mobile-nav-link ${state.route === "about" ? "is-active" : ""}">${escapeHtml(ui("navAbout"))}</a>
       <a href="#contact" class="mobile-nav-link ${state.route === "contact" ? "is-active" : ""}">${escapeHtml(ui("navContact"))}</a>
-      <a href="catalog-brochure.html" class="mobile-nav-link">${state.lang === "zh" ? "2026 电子翻页画册 (18P)" : "2026 E-Brochure (18P)"}</a>
+      <a href="product-catalog.html" class="mobile-nav-link">${state.lang === "zh" ? "网页同款可翻页产品目录" : "Interactive Product Catalog"}</a>
+      <a href="catalog-brochure.html" class="mobile-nav-link">${state.lang === "zh" ? "2026 电子画册 (18P)" : "2026 E-Brochure (18P)"}</a>
       <a href="wechat-poster.html" class="mobile-nav-link">${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</a>
       <a href="business-cards.html" class="mobile-nav-link">${state.lang === "zh" ? "企业名片印刷工坊 (90×54mm)" : "Business Card Studio"}</a>
+      <a href="ecard.html" class="mobile-nav-link">${state.lang === "zh" ? "手机电子名片 (H5)" : "Mobile E-Card"}</a>
     `;
 
     renderFooter();
@@ -5881,9 +6015,11 @@ window.YOUJIE_DATA = {
               <li><a href="#solutions">${escapeHtml(ui("navSolutions"))}</a></li>
               <li><a href="#about">${escapeHtml(ui("navAbout"))}</a></li>
               <li><a href="#contact">${escapeHtml(ui("navContact"))}</a></li>
+              <li><a href="product-catalog.html">${state.lang === "zh" ? "可翻页产品目录 (47款)" : "Flipbook Catalog"}</a></li>
               <li><a href="catalog-brochure.html">${state.lang === "zh" ? "2026 电子画册 (18P)" : "2026 E-Brochure (18P)"}</a></li>
               <li><a href="wechat-poster.html">${state.lang === "zh" ? "公众号精华长图" : "WeChat Poster"}</a></li>
               <li><a href="business-cards.html">${state.lang === "zh" ? "企业名片印刷工坊" : "Business Cards"}</a></li>
+              <li><a href="ecard.html">${state.lang === "zh" ? "手机电子名片 (H5)" : "Mobile E-Card"}</a></li>
             </ul>
           </div>
 
@@ -6148,11 +6284,18 @@ window.YOUJIE_DATA = {
             <p class="section-desc">${escapeHtml(ui("industriesSub"))}</p>
           </div>
           <div class="industries-grid">
-            ${DATA.industries.map((ind) => `
-              <div class="industry-card">
-                <div class="industry-icon">${renderIconSvg(ind.icon)}</div>
-                <h3>${escapeHtml(t(ind.name))}</h3>
-                <p>${escapeHtml(t(ind.desc))}</p>
+            ${DATA.industries.map((ind, idx) => `
+              <div class="industry-card" data-accent="${idx + 1}">
+                <img class="industry-card-bg" src="assets/images/industries/ind-${idx + 1}.jpg" alt="" aria-hidden="true" loading="lazy" />
+                <div class="industry-card-tint" aria-hidden="true"></div>
+                <div class="industry-card-inner">
+                  <div class="industry-card-head">
+                    <div class="industry-icon">${renderIconSvg(ind.icon)}</div>
+                    <span class="industry-num">0${idx + 1}</span>
+                  </div>
+                  <h3>${escapeHtml(t(ind.name))}</h3>
+                  <p>${escapeHtml(t(ind.desc))}</p>
+                </div>
               </div>
             `).join("")}
           </div>
@@ -6550,11 +6693,18 @@ window.YOUJIE_DATA = {
             <p class="section-desc">${escapeHtml(ui("industriesSub"))}</p>
           </div>
           <div class="industries-grid">
-            ${DATA.industries.map((ind) => `
-              <div class="industry-card">
-                <div class="industry-icon">${renderIconSvg(ind.icon)}</div>
-                <h3>${escapeHtml(t(ind.name))}</h3>
-                <p>${escapeHtml(t(ind.desc))}</p>
+            ${DATA.industries.map((ind, idx) => `
+              <div class="industry-card" data-accent="${idx + 1}">
+                <img class="industry-card-bg" src="assets/images/industries/ind-${idx + 1}.jpg" alt="" aria-hidden="true" loading="lazy" />
+                <div class="industry-card-tint" aria-hidden="true"></div>
+                <div class="industry-card-inner">
+                  <div class="industry-card-head">
+                    <div class="industry-icon">${renderIconSvg(ind.icon)}</div>
+                    <span class="industry-num">0${idx + 1}</span>
+                  </div>
+                  <h3>${escapeHtml(t(ind.name))}</h3>
+                  <p>${escapeHtml(t(ind.desc))}</p>
+                </div>
               </div>
             `).join("")}
           </div>
@@ -7151,6 +7301,63 @@ window.YOUJIE_DATA = {
       main.innerHTML = renderContactPage();
     }
     bindViewEvents();
+    initMotionEffects();
+  }
+
+  function initMotionEffects() {
+    const targets = document.querySelectorAll(".product-card, .series-card, .industry-card, .case-card, .process-step, .star-card, .metric-item");
+    targets.forEach((el, idx) => {
+      el.classList.add("reveal-up");
+      el.style.setProperty("--stagger", ((idx % 4) * 55) + "ms");
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            if (entry.target.classList.contains("metric-item") && !entry.target.dataset.counted) {
+              entry.target.dataset.counted = "1";
+              const numEl = entry.target.querySelector(".metric-num");
+              const raw = numEl ? numEl.textContent.trim() : "";
+              const targetNum = parseInt(raw, 10);
+              if (numEl && !isNaN(targetNum) && /^\d+$/.test(raw) && targetNum > 0) {
+                const startVal = targetNum > 1000 ? targetNum - 40 : 0;
+                const duration = 680;
+                const t0 = performance.now();
+                function step(now) {
+                  const p = Math.min(1, (now - t0) / duration);
+                  const eased = 1 - Math.pow(1 - p, 3);
+                  numEl.textContent = String(Math.round(startVal + (targetNum - startVal) * eased));
+                  if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+              }
+            }
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+      targets.forEach((el) => obs.observe(el));
+    } else {
+      targets.forEach((el) => el.classList.add("is-revealed"));
+    }
+
+    // Subtle pointer-follow specular spotlight
+    let rafPending = false;
+    document.querySelectorAll(".product-card, .series-card, .industry-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+          rafPending = false;
+        });
+      });
+    });
   }
 
   function bindViewEvents() {
@@ -7429,6 +7636,22 @@ window.YOUJIE_DATA = {
 
     // Hash routing
     window.addEventListener("hashchange", syncFromHash);
+
+    // Inspora scroll progress hairline
+    const progressEl = document.getElementById("scrollProgressBar");
+    if (progressEl) {
+      let scrollTicking = false;
+      window.addEventListener("scroll", () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          progressEl.style.width = pct.toFixed(1) + "%";
+          scrollTicking = false;
+        });
+      }, { passive: true });
+    }
   }
 
   initGlobalEvents();

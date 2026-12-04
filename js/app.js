@@ -281,19 +281,27 @@
          <span>${escapeHtml(ui("allProducts"))}</span>
          <span class="dropdown-count">47</span>
        </a>
-       <div class="dropdown-divider"></div>
-       <a href="catalog-brochure.html" class="dropdown-item">
-         <span>${state.lang === "zh" ? "2026 电子翻页画册 (18P)" : "2026 E-Brochure (18P)"}</span>
-         <span class="dropdown-count">PDF</span>
-       </a>
-       <a href="wechat-poster.html" class="dropdown-item">
-         <span>${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</span>
-         <span class="dropdown-count">750px</span>
-       </a>
-       <a href="business-cards.html" class="dropdown-item">
-         <span>${state.lang === "zh" ? "企业名片印刷工坊 (正反面)" : "Business Card Studio"}</span>
-         <span class="dropdown-count">90×54</span>
-       </a>`;
+        <div class="dropdown-divider"></div>
+        <a href="product-catalog.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "网页同款可翻页产品目录 (47款)" : "Interactive Flipbook Catalog"}</span>
+          <span class="dropdown-count">BOOK</span>
+        </a>
+        <a href="catalog-brochure.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "2026 电子翻页画册 (18P)" : "2026 E-Brochure (18P)"}</span>
+          <span class="dropdown-count">PDF</span>
+        </a>
+        <a href="wechat-poster.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</span>
+          <span class="dropdown-count">750px</span>
+        </a>
+        <a href="business-cards.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "企业名片印刷工坊 (正反面)" : "Business Card Studio"}</span>
+          <span class="dropdown-count">90×54</span>
+        </a>
+        <a href="ecard.html" class="dropdown-item">
+          <span>${state.lang === "zh" ? "手机电子名片 (一键存号/分享)" : "Mobile E-Card"}</span>
+          <span class="dropdown-count">H5</span>
+        </a>`;
 
     // Mobile drawer
     const drawer = document.getElementById("mobileDrawerInner");
@@ -303,9 +311,11 @@
       <a href="#solutions" class="mobile-nav-link ${state.route === "solutions" ? "is-active" : ""}">${escapeHtml(ui("navSolutions"))}</a>
       <a href="#about" class="mobile-nav-link ${state.route === "about" ? "is-active" : ""}">${escapeHtml(ui("navAbout"))}</a>
       <a href="#contact" class="mobile-nav-link ${state.route === "contact" ? "is-active" : ""}">${escapeHtml(ui("navContact"))}</a>
-      <a href="catalog-brochure.html" class="mobile-nav-link">${state.lang === "zh" ? "2026 电子翻页画册 (18P)" : "2026 E-Brochure (18P)"}</a>
+      <a href="product-catalog.html" class="mobile-nav-link">${state.lang === "zh" ? "网页同款可翻页产品目录" : "Interactive Product Catalog"}</a>
+      <a href="catalog-brochure.html" class="mobile-nav-link">${state.lang === "zh" ? "2026 电子画册 (18P)" : "2026 E-Brochure (18P)"}</a>
       <a href="wechat-poster.html" class="mobile-nav-link">${state.lang === "zh" ? "公众号推文精华长图" : "WeChat Long Poster"}</a>
       <a href="business-cards.html" class="mobile-nav-link">${state.lang === "zh" ? "企业名片印刷工坊 (90×54mm)" : "Business Card Studio"}</a>
+      <a href="ecard.html" class="mobile-nav-link">${state.lang === "zh" ? "手机电子名片 (H5)" : "Mobile E-Card"}</a>
     `;
 
     renderFooter();
@@ -346,9 +356,11 @@
               <li><a href="#solutions">${escapeHtml(ui("navSolutions"))}</a></li>
               <li><a href="#about">${escapeHtml(ui("navAbout"))}</a></li>
               <li><a href="#contact">${escapeHtml(ui("navContact"))}</a></li>
+              <li><a href="product-catalog.html">${state.lang === "zh" ? "可翻页产品目录 (47款)" : "Flipbook Catalog"}</a></li>
               <li><a href="catalog-brochure.html">${state.lang === "zh" ? "2026 电子画册 (18P)" : "2026 E-Brochure (18P)"}</a></li>
               <li><a href="wechat-poster.html">${state.lang === "zh" ? "公众号精华长图" : "WeChat Poster"}</a></li>
               <li><a href="business-cards.html">${state.lang === "zh" ? "企业名片印刷工坊" : "Business Cards"}</a></li>
+              <li><a href="ecard.html">${state.lang === "zh" ? "手机电子名片 (H5)" : "Mobile E-Card"}</a></li>
             </ul>
           </div>
 
@@ -613,11 +625,18 @@
             <p class="section-desc">${escapeHtml(ui("industriesSub"))}</p>
           </div>
           <div class="industries-grid">
-            ${DATA.industries.map((ind) => `
-              <div class="industry-card">
-                <div class="industry-icon">${renderIconSvg(ind.icon)}</div>
-                <h3>${escapeHtml(t(ind.name))}</h3>
-                <p>${escapeHtml(t(ind.desc))}</p>
+            ${DATA.industries.map((ind, idx) => `
+              <div class="industry-card" data-accent="${idx + 1}">
+                <img class="industry-card-bg" src="assets/images/industries/ind-${idx + 1}.jpg" alt="" aria-hidden="true" loading="lazy" />
+                <div class="industry-card-tint" aria-hidden="true"></div>
+                <div class="industry-card-inner">
+                  <div class="industry-card-head">
+                    <div class="industry-icon">${renderIconSvg(ind.icon)}</div>
+                    <span class="industry-num">0${idx + 1}</span>
+                  </div>
+                  <h3>${escapeHtml(t(ind.name))}</h3>
+                  <p>${escapeHtml(t(ind.desc))}</p>
+                </div>
               </div>
             `).join("")}
           </div>
@@ -1015,11 +1034,18 @@
             <p class="section-desc">${escapeHtml(ui("industriesSub"))}</p>
           </div>
           <div class="industries-grid">
-            ${DATA.industries.map((ind) => `
-              <div class="industry-card">
-                <div class="industry-icon">${renderIconSvg(ind.icon)}</div>
-                <h3>${escapeHtml(t(ind.name))}</h3>
-                <p>${escapeHtml(t(ind.desc))}</p>
+            ${DATA.industries.map((ind, idx) => `
+              <div class="industry-card" data-accent="${idx + 1}">
+                <img class="industry-card-bg" src="assets/images/industries/ind-${idx + 1}.jpg" alt="" aria-hidden="true" loading="lazy" />
+                <div class="industry-card-tint" aria-hidden="true"></div>
+                <div class="industry-card-inner">
+                  <div class="industry-card-head">
+                    <div class="industry-icon">${renderIconSvg(ind.icon)}</div>
+                    <span class="industry-num">0${idx + 1}</span>
+                  </div>
+                  <h3>${escapeHtml(t(ind.name))}</h3>
+                  <p>${escapeHtml(t(ind.desc))}</p>
+                </div>
               </div>
             `).join("")}
           </div>
@@ -1616,6 +1642,63 @@
       main.innerHTML = renderContactPage();
     }
     bindViewEvents();
+    initMotionEffects();
+  }
+
+  function initMotionEffects() {
+    const targets = document.querySelectorAll(".product-card, .series-card, .industry-card, .case-card, .process-step, .star-card, .metric-item");
+    targets.forEach((el, idx) => {
+      el.classList.add("reveal-up");
+      el.style.setProperty("--stagger", ((idx % 4) * 55) + "ms");
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            if (entry.target.classList.contains("metric-item") && !entry.target.dataset.counted) {
+              entry.target.dataset.counted = "1";
+              const numEl = entry.target.querySelector(".metric-num");
+              const raw = numEl ? numEl.textContent.trim() : "";
+              const targetNum = parseInt(raw, 10);
+              if (numEl && !isNaN(targetNum) && /^\d+$/.test(raw) && targetNum > 0) {
+                const startVal = targetNum > 1000 ? targetNum - 40 : 0;
+                const duration = 680;
+                const t0 = performance.now();
+                function step(now) {
+                  const p = Math.min(1, (now - t0) / duration);
+                  const eased = 1 - Math.pow(1 - p, 3);
+                  numEl.textContent = String(Math.round(startVal + (targetNum - startVal) * eased));
+                  if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+              }
+            }
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+      targets.forEach((el) => obs.observe(el));
+    } else {
+      targets.forEach((el) => el.classList.add("is-revealed"));
+    }
+
+    // Subtle pointer-follow specular spotlight
+    let rafPending = false;
+    document.querySelectorAll(".product-card, .series-card, .industry-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+          rafPending = false;
+        });
+      });
+    });
   }
 
   function bindViewEvents() {
@@ -1894,6 +1977,22 @@
 
     // Hash routing
     window.addEventListener("hashchange", syncFromHash);
+
+    // Inspora scroll progress hairline
+    const progressEl = document.getElementById("scrollProgressBar");
+    if (progressEl) {
+      let scrollTicking = false;
+      window.addEventListener("scroll", () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          progressEl.style.width = pct.toFixed(1) + "%";
+          scrollTicking = false;
+        });
+      }, { passive: true });
+    }
   }
 
   initGlobalEvents();

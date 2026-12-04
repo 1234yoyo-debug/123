@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>优洁新材 · 电子名片（一键拨号 · 存通讯录 · 微信转发）</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <style>
+    :root {
+      --bg: #edf3f8;
+      --deep: #162642;
+      --primary: #24406b;
+      --accent: #3a688a;
+      --cyan: #4c869c;
+      --rose: #c97b9e;
+      --muted: #526a82;
+      --line: rgba(36, 64, 107, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(76,134,156,0.16), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(201,123,158,0.12), transparent 36%),
+        var(--bg);
+      color: var(--deep);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+    }
+    .ecard-shell { max-width: 440px; margin: 0 auto; }
+    .ecard-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ecard-back-btn {
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      color: var(--primary); background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px;
+    }
+    .person-switch {
+      display: inline-flex; background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line); border-radius: 999px; padding: 3px;
+    }
+    .person-btn {
+      border: 0; background: transparent; padding: 6px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit;
+    }
+    .person-btn.is-active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 4px 12px -4px rgba(36, 64, 107, 0.45);
+    }
+
+    /* 3D Flip Card Stage */
+    .flip-scene { perspective: 1200px; margin-bottom: 10px; }
+    .flip-card {
+      position: relative; width: 100%; aspect-ratio: 90 / 54;
+      transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 18px 40px -18px rgba(22, 38, 66, 0.36);
+      border: 1px solid rgba(36, 64, 107, 0.16);
+    }
+    .face-back { transform: rotateY(180deg); background: linear-gradient(180deg, #fff 0%, #f6f9fc 100%); padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .face-back::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--rose) 0%, var(--primary) 35%, var(--cyan) 100%);
+    }
+    .face-front {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(201,123,158,0.16), transparent 42%),
+        radial-gradient(rgba(76, 134, 156, 0.22) 1.2px, transparent 1.2px),
+        linear-gradient(135deg, #ffffff 0%, #f0f6fb 56%, #ddeaf4 100%);
+      background-size: auto, 10px 10px, auto;
+      padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flip-hint {
+      text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 16px; font-weight: 600;
+    }
+
+    /* 4-Button Tactile Action Bar */
+    .action-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px;
+    }
+    .act-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 11px 6px; text-decoration: none; color: var(--deep);
+      font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+      box-shadow: 0 8px 18px -14px rgba(22, 38, 66, 0.25); transition: .18s ease;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-btn.is-primary { background: linear-gradient(135deg, var(--deep), var(--primary)); color: #fff; border-color: transparent; }
+    .act-icon { font-size: 16px; line-height: 1; }
+
+    /* Info Sheet & WeChat QR Card */
+    .info-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 10px 26px -18px rgba(22, 38, 66, 0.2);
+    }
+    .profile-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .profile-head h1 { font-size: 23px; font-weight: 900; color: var(--deep); }
+    .profile-head p { font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+    .sgs-badge {
+      font-size: 11px; font-weight: 800; color: #1f7a6e; background: #e8f5f3;
+      border: 1px solid rgba(31,122,110,0.22); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .spec-rows { border-top: 1px solid #eef2f6; padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .spec-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.55; }
+    .spec-tag {
+      font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800;
+      color: var(--accent); background: #eef4f8; padding: 2px 7px; border-radius: 5px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .spec-val a { color: var(--deep); font-weight: 800; text-decoration: none; }
+
+    .qr-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+      display: flex; align-items: center; gap: 16px; margin-bottom: 14px;
+    }
+    .qr-box {
+      width: 108px; height: 108px; flex-shrink: 0; border-radius: 12px;
+      border: 1.5px dashed rgba(58, 104, 138, 0.45); background: #f8fbfe;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      font-size: 11.5px; font-weight: 700; color: var(--muted); overflow: hidden; padding: 4px;
+    }
+    .qr-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+    .qr-meta h3 { font-size: 15px; font-weight: 800; color: var(--deep); margin-bottom: 4px; }
+    .qr-meta p { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+    .upload-lbl {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      color: var(--primary); background: #edf4f9; border: 1px solid rgba(36,64,107,0.2);
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    }
+
+    .quick-nav {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .qnav-link {
+      text-decoration: none; background: rgba(255,255,255,0.9); border: 1px solid var(--line);
+      border-radius: 12px; padding: 11px 8px; text-align: center;
+      font-size: 12.5px; font-weight: 700; color: var(--primary);
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+      background: rgba(22,38,66,0.94); color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: .22s ease; z-index: 99;
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <main class="ecard-shell">
+    <div class="ecard-topbar">
+      <a href="business-cards.html" class="ecard-back-btn">← 印刷工坊</a>
+      <div class="person-switch">
+        <button type="button" class="person-btn is-active" data-person="fan">范先生 · 技术</button>
+        <button type="button" class="person-btn" data-person="liu">刘小姐 · 商务</button>
+      </div>
+    </div>
+
+    <!-- 3D Flip Physical Card Showcase -->
+    <div class="flip-scene">
+      <div class="flip-card is-flipped" id="flipCard" title="点击翻转正反面">
+        <div class="card-face face-front">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" style="height:26px;width:auto;" />
+            <span style="font-family:ui-monospace,monospace;font-size:9px;color:#3a688a;font-weight:700;letter-spacing:0.12em;">DONGGUAN · EST.2007</span>
+          </div>
+          <div style="border-top:1px solid rgba(36,64,107,0.18);padding-top:10px;">
+            <div style="font-size:14.5px;font-weight:900;color:#162642;">优洁（东莞）新材料技术有限公司</div>
+            <div style="font-size:8.8px;color:#3a688a;letter-spacing:0.06em;margin-top:2px;">YOUJIE (DONGGUAN) NEW MATERIALS TECHNOLOGY CO., LTD</div>
+          </div>
+        </div>
+        <div class="card-face face-back" id="flipBackFace"></div>
+      </div>
+    </div>
+    <div class="flip-hint" id="flipToggleTip">点击上方名片卡片可 3D 翻转查看正/背面</div>
+
+    <!-- Tactile Action Bar -->
+    <div class="action-grid">
+      <a id="callBtn" href="tel:15899949515" class="act-btn is-primary"><span class="act-icon">📞</span><span>一键拨号</span></a>
+      <button type="button" id="copyPhoneBtn" class="act-btn"><span class="act-icon">📋</span><span>复制号码</span></button>
+      <button type="button" id="saveVcfBtn" class="act-btn"><span class="act-icon">👤</span><span>存通讯录</span></button>
+      <button type="button" id="exportPosterBtn" class="act-btn"><span class="act-icon">🖼️</span><span>存转发图</span></button>
+    </div>
+
+    <!-- Structured Contact Info -->
+    <section class="info-panel" id="infoPanel"></section>
+
+    <!-- WeChat QR Code Dock -->
+    <section class="qr-panel">
+      <div class="qr-box" id="qrDisplayBox">微信二维码<br/>点击右侧上传</div>
+      <div class="qr-meta">
+        <h3 id="qrHead">添加微信 · 免费试样</h3>
+        <p id="qrSub">支持上传范先生 / 刘小姐微信二维码图片，导出高清单页电子名片图直接发微信好友或朋友圈。</p>
+        <label class="upload-lbl">
+          上传微信二维码
+          <input type="file" id="qrFileInput" accept="image/*" hidden />
+        </label>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <nav class="quick-nav">
+      <a href="index.html" class="qnav-link">公司官网首页</a>
+      <a href="product-catalog.html" class="qnav-link">翻页产品目录</a>
+      <a href="catalog-brochure.html" class="qnav-link">18P 手机画册</a>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONTACTS = {
+      fan: {
+        key: "fan",
+        name: "范先生",
+        role: "产品技术 · 售后支持（随叫随到）",
+        phone: "15899949515",
+        phonePretty: "158 9994 9515",
+        alt: "整体业务：139 2921 8579（刘小姐）",
+        qrNote: "范先生 · 试样与技术对接"
+      },
+      liu: {
+        key: "liu",
+        name: "刘小姐",
+        role: "整体业务 · 商务合作（报价对接）",
+        phone: "13929218579",
+        phonePretty: "139 2921 8579",
+        alt: "技术售后：158 9994 9515（范先生）",
+        qrNote: "刘小姐 · 报价与产品目录"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    let currentKey = params.get("person") === "liu" ? "liu" : "fan";
+    let customQrData = { fan: "", liu: "" };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("is-show");
+      setTimeout(() => t.classList.remove("is-show"), 2000);
+    }
+
+    function renderPerson() {
+      const p = CONTACTS[currentKey];
+      document.querySelectorAll(".person-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.person === currentKey));
+      document.getElementById("callBtn").href = "tel:" + p.phone;
+
+      const qrImg = customQrData[currentKey];
+      const qrInner = qrImg ? `<img src="${qrImg}" alt="微信二维码" style="width:100%;height:100%;object-fit:cover;border-radius:4px;" />` : `<span style="font-size:8px;color:#526a82;text-align:center;line-height:1.3;">QR<br/>微信</span>`;
+      document.getElementById("qrDisplayBox").innerHTML = qrImg ? `<img src="${qrImg}" alt="微信二维码" />` : `微信二维码<br/>待上传`;
+      document.getElementById("qrHead").textContent = `长按或扫码添加 · ${p.name}`;
+
+      // Render Back of 3D Physical Card (Clean 2-Column + Right QR Dock)
+      document.getElementById("flipBackFace").innerHTML = `
+        <div style="display:grid;grid-template-columns:1.85fr 1fr;gap:12px;height:100%;align-items:center;">
+          <div style="border-right:1px solid #d5e1ea;padding-right:10px;display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+            <div>
+              <div style="font-size:20px;font-weight:900;color:#162642;line-height:1.15;">${p.name}</div>
+              <div style="font-size:9.8px;font-weight:700;color:#3a688a;margin-top:3px;">${p.role}</div>
+            </div>
+            <div style="border-top:1px solid rgba(36,64,107,0.14);padding-top:8px;font-size:9.2px;line-height:1.62;color:#334155;">
+              <div><strong style="color:#162642;font-size:13.5px;letter-spacing:0.03em;">T. ${p.phonePretty}</strong></div>
+              <div style="color:#526a82;">${p.alt}</div>
+              <div>东莞市常平镇司马环保工业路5号厂房10栋403</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+            <div style="width:66px;height:66px;border:1px solid #cbd5e1;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;padding:3px;">
+              ${qrInner}
+            </div>
+            <div style="font-size:9px;font-weight:800;color:#162642;">扫码添加微信</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("infoPanel").innerHTML = `
+        <div class="profile-head">
+          <div>
+            <h1>${p.name}</h1>
+            <p>${p.role}</p>
+          </div>
+          <span class="sgs-badge">SGS RoHS 2.0 ✓</span>
+        </div>
+        <div class="spec-rows">
+          <div class="spec-row">
+            <span class="spec-tag">TEL</span>
+            <span class="spec-val"><a href="tel:${p.phone}">${p.phonePretty}</a></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-tag">ALT</span>
+            <span class="spec-val" style="color:var(--muted);">${p.alt}</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-tag">ADD</span>
+            <span class="spec-val">广东省东莞市常平镇司马环保工业路5号厂房10栋403</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-tag">BIZ</span>
+            <span class="spec-val" style="color:var(--accent);">除油粉/除油剂 · 抛光钝化 · 脱漆剂 · 47款 JG 工业新材</span>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll(".person-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentKey = btn.dataset.person;
+        renderPerson();
+      });
+    });
+
+    document.getElementById("flipCard").addEventListener("click", (e) => {
+      e.currentTarget.classList.toggle("is-flipped");
+    });
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", () => {
+      const p = CONTACTS[currentKey];
+      navigator.clipboard?.writeText(p.phone).then(
+        () => showToast(`已复制 ${p.name} 手机号：${p.phone}`),
+        () => showToast(p.phone)
+      );
+    });
+
+    document.getElementById("saveVcfBtn").addEventListener("click", () => {
+      const p = CONTACTS[currentKey];
+      const vcf = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${p.name};;;`,
+        `FN:${p.name} - 优洁新材`,
+        "ORG:优洁（东莞）新材料技术有限公司",
+        `TITLE:${p.role}`,
+        `TEL;TYPE=CELL:${p.phone}`,
+        "ADR;TYPE=WORK:;;司马环保工业路5号厂房10栋403;东莞市常平镇;广东省;;中国",
+        "END:VCARD"
+      ].join("\r\n");
+      const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `优洁新材-${p.name}.vcf`;
+      a.click();
+      showToast("通讯录名片 (.vcf) 已导出，可直接保存至手机");
+    });
+
+    document.getElementById("qrFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customQrData[currentKey] = reader.result;
+        renderPerson();
+        showToast("微信二维码已载入，可导出转发图或返回印刷工坊");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("exportPosterBtn").addEventListener("click", () => {
+      const p = CONTACTS[currentKey];
+      const canvas = document.createElement("canvas");
+      canvas.width = 900; canvas.height = 1360;
+      const ctx = canvas.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 900, 1360);
+      bg.addColorStop(0, "#162642"); bg.addColorStop(0.55, "#24406b"); bg.addColorStop(1, "#3a688a");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 1360);
+
+      // White floating luxury sheet
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.roundRect(60, 80, 780, 1200, 32); ctx.fill();
+
+      ctx.fillStyle = "#4c869c"; ctx.fillRect(60, 80, 780, 14);
+
+      ctx.fillStyle = "#162642";
+      ctx.font = "bold 56px Microsoft YaHei, PingFang SC, sans-serif";
+      ctx.fillText(p.name, 120, 230);
+
+      ctx.fillStyle = "#3a688a";
+      ctx.font = "bold 28px Microsoft YaHei, PingFang SC, sans-serif";
+      ctx.fillText(p.role, 120, 286);
+
+      ctx.strokeStyle = "#dbe4ee"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(120, 336); ctx.lineTo(780, 336); ctx.stroke();
+
+      ctx.fillStyle = "#162642";
+      ctx.font = "bold 46px Segoe UI, Arial, sans-serif";
+      ctx.fillText("T. " + p.phonePretty, 120, 420);
+
+      ctx.fillStyle = "#526a82";
+      ctx.font = "25px Microsoft YaHei, PingFang SC, sans-serif";
+      ctx.fillText(p.alt, 120, 474);
+      ctx.fillText("地址：广东省东莞市常平镇司马环保工业路5号厂房10栋403", 120, 526);
+      ctx.fillText("主营：金属除油 · 抛光钝化 · 环保脱漆 · 47款JG系列助剂", 120, 578);
+
+      const finishSave = () => {
+        ctx.fillStyle = "#162642";
+        ctx.font = "bold 30px Microsoft YaHei, PingFang SC, sans-serif";
+        ctx.fillText("优洁（东莞）新材料技术有限公司", 120, 1170);
+        ctx.fillStyle = "#526a82";
+        ctx.font = "22px Microsoft YaHei, PingFang SC, sans-serif";
+        ctx.fillText("始创于2007年 · SGS EU RoHS 2.0 检测合格", 120, 1214);
+
+        const link = document.createElement("a");
+        link.download = `优洁新材-${p.name}-电子名片分享图.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("高清电子名片图已生成下载，可直接微信转发");
+      };
+
+      // QR Area
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
+      ctx.strokeRect(275, 650, 350, 350);
+      if (customQrData[currentKey]) {
+        const img = new Image();
+        img.onload = () => { ctx.drawImage(img, 285, 660, 330, 330); finishSave(); };
+        img.src = customQrData[currentKey];
+      } else {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "bold 26px Microsoft YaHei, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("扫码添加微信 / 免费试样", 450, 820);
+        ctx.textAlign = "left";
+        finishSave();
+      }
+    });
+
+    renderPerson();
+  </script>
+</body>
+</html>
