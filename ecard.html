@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>优洁新材 · 电子名片（一键拨号 · 存通讯录 · 微信转发）</title>
+  <title>优洁新材 · 54×90mm 竖版电子名片（一键拨号 · 存通讯录 · 微信转发）</title>
+  <meta property="og:title" content="优洁新材 · 个人专属电子名片" />
+  <meta property="og:description" content="优洁（东莞）新材料技术有限公司 · 一键拨号 / 保存通讯录 / 微信二维码" />
+  <meta property="og:image" content="https://1234yoyo-debug.github.io/123/assets/images/share-cover-300.jpg" />
   <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
   <style>
     :root {
@@ -51,10 +54,10 @@
       box-shadow: 0 4px 12px -4px rgba(36, 64, 107, 0.45);
     }
 
-    /* 3D Flip Card Stage */
-    .flip-scene { perspective: 1200px; margin-bottom: 10px; }
+    /* 3D Flip Card Stage — Portrait 54x90mm High-Fashion Silhouette */
+    .flip-scene { perspective: 1200px; margin-bottom: 10px; display: flex; justify-content: center; }
     .flip-card {
-      position: relative; width: 100%; aspect-ratio: 90 / 54;
+      position: relative; width: 100%; max-width: 268px; aspect-ratio: 54 / 90;
       transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
@@ -167,14 +170,16 @@
     <!-- 3D Flip Physical Card Showcase -->
     <div class="flip-scene">
       <div class="flip-card is-flipped" id="flipCard" title="点击翻转正反面">
-        <div class="card-face face-front">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-            <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" style="height:26px;width:auto;" />
-            <span style="font-family:ui-monospace,monospace;font-size:9px;color:#3a688a;font-weight:700;letter-spacing:0.12em;">DONGGUAN · EST.2007</span>
+        <div class="card-face face-front" style="text-align:center;padding:20px 16px;">
+          <span style="font-family:ui-monospace,monospace;font-size:8.5px;color:#3a688a;font-weight:700;letter-spacing:0.12em;">DONGGUAN · EST.2007</span>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+            <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" style="height:44px;width:auto;" />
+            <div style="width:1px;height:52px;background:rgba(36,64,107,0.2);"></div>
+            <span style="font-family:ui-monospace,monospace;font-size:7.5px;color:#3a688a;letter-spacing:0.1em;font-weight:700;">SURFACE CHEMISTRY</span>
           </div>
           <div style="border-top:1px solid rgba(36,64,107,0.18);padding-top:10px;">
-            <div style="font-size:14.5px;font-weight:900;color:#162642;">优洁（东莞）新材料技术有限公司</div>
-            <div style="font-size:8.8px;color:#3a688a;letter-spacing:0.06em;margin-top:2px;">YOUJIE (DONGGUAN) NEW MATERIALS TECHNOLOGY CO., LTD</div>
+            <div style="font-size:13px;font-weight:900;color:#162642;">优洁（东莞）新材料技术有限公司</div>
+            <div style="font-size:7.6px;color:#3a688a;letter-spacing:0.04em;margin-top:2px;">YOUJIE (DONGGUAN) NEW MATERIALS TECH CO., LTD</div>
           </div>
         </div>
         <div class="card-face face-back" id="flipBackFace"></div>
@@ -259,25 +264,23 @@
       document.getElementById("qrDisplayBox").innerHTML = qrImg ? `<img src="${qrImg}" alt="微信二维码" />` : `微信二维码<br/>待上传`;
       document.getElementById("qrHead").textContent = `长按或扫码添加 · ${p.name}`;
 
-      // Render Back of 3D Physical Card (Clean 2-Column + Right QR Dock)
+      // Render Portrait Back of 3D Physical Card (Clean Tiered Hierarchy + Centered Bottom QR Dock)
       document.getElementById("flipBackFace").innerHTML = `
-        <div style="display:grid;grid-template-columns:1.85fr 1fr;gap:12px;height:100%;align-items:center;">
-          <div style="border-right:1px solid #d5e1ea;padding-right:10px;display:flex;flex-direction:column;justify-content:space-between;height:100%;">
-            <div>
-              <div style="font-size:20px;font-weight:900;color:#162642;line-height:1.15;">${p.name}</div>
-              <div style="font-size:9.8px;font-weight:700;color:#3a688a;margin-top:3px;">${p.role}</div>
-            </div>
-            <div style="border-top:1px solid rgba(36,64,107,0.14);padding-top:8px;font-size:9.2px;line-height:1.62;color:#334155;">
-              <div><strong style="color:#162642;font-size:13.5px;letter-spacing:0.03em;">T. ${p.phonePretty}</strong></div>
-              <div style="color:#526a82;">${p.alt}</div>
-              <div>东莞市常平镇司马环保工业路5号厂房10栋403</div>
-            </div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+          <div>
+            <div style="font-size:21px;font-weight:900;color:#162642;line-height:1.15;">${p.name}</div>
+            <div style="font-size:10px;font-weight:800;color:#3a688a;margin-top:3px;">${p.role}</div>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
-            <div style="width:66px;height:66px;border:1px solid #cbd5e1;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;padding:3px;">
+          <div style="border-top:1px solid rgba(36,64,107,0.14);border-bottom:1px solid rgba(36,64,107,0.14);padding:10px 0;font-size:9.2px;line-height:1.64;color:#334155;">
+            <div><strong style="color:#162642;font-size:14px;letter-spacing:0.03em;">T. ${p.phonePretty}</strong></div>
+            <div style="color:#526a82;">${p.alt}</div>
+            <div>东莞市常平镇司马环保工业路5号厂房10栋403</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+            <div style="width:86px;height:86px;border:1px solid #cbd5e1;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;padding:3px;">
               ${qrInner}
             </div>
-            <div style="font-size:9px;font-weight:800;color:#162642;">扫码添加微信</div>
+            <div style="font-size:9.5px;font-weight:800;color:#162642;">扫码添加微信</div>
           </div>
         </div>
       `;

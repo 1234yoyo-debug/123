@@ -149,7 +149,7 @@ img { display: block; max-width: 100%; }
 }
 
 .wp-brand-left { display: flex; align-items: center; gap: 12px; }
-.wp-brand-left img { height: 32px; width: auto; filter: brightness(0) invert(1); }
+.wp-brand-left img { height: 38px; width: auto; background: rgba(255, 255, 255, 0.96); padding: 4px 9px; border-radius: 8px; }
 .wp-brand-left strong { display: block; font-size: 15px; font-weight: 800; }
 .wp-brand-left span { display: block; font-size: 12px; color: #b7d7e6; }
 
@@ -478,6 +478,15 @@ img { display: block; max-width: 100%; }
 .wp-bottom-cta {
   margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.2);
   text-align: center; font-size: 13.5px; color: #cde2ef; font-weight: 600;
+}
+
+.wp-section, .wp-star-band {
+  animation: posterFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes posterFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 600px) {

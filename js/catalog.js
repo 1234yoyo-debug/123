@@ -85,7 +85,7 @@
         <div class="leaf-cover">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" style="height:34px;filter:brightness(0) invert(1);" />
+              <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" style="height:40px;background:rgba(255,255,255,0.96);padding:5px 10px;border-radius:8px;" />
               <span style="font-family:ui-monospace,monospace;font-size:12px;color:#9ee0ee;">EDITION 2026</span>
             </div>
             <h1>优洁新材<br/>2026 产品目录手册</h1>
@@ -339,6 +339,78 @@
       if (e.target.id === "catModalBackdrop") e.target.hidden = true;
     });
     document.getElementById("catPrintBtn").addEventListener("click", () => window.print());
+
+    const shareBtn = document.getElementById("shareWechatCardBtn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", () => {
+        const c = document.createElement("canvas");
+        c.width = 800; c.height = 1060;
+        const ctx = c.getContext("2d");
+        const bg = ctx.createLinearGradient(0, 0, 800, 1060);
+        bg.addColorStop(0, "#162642"); bg.addColorStop(0.55, "#24406b"); bg.addColorStop(1, "#3a688a");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 800, 1060);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.roundRect(42, 48, 716, 964, 24); ctx.fill();
+        ctx.fillStyle = "#4c869c"; ctx.fillRect(42, 48, 716, 12);
+        ctx.fillStyle = "#c97b9e"; ctx.fillRect(42, 48, 190, 12);
+
+        const drawPoster = (logoImg) => {
+          if (logoImg) ctx.drawImage(logoImg, 84, 96, 118, 60);
+          ctx.fillStyle = "#162642";
+          ctx.font = "bold 36px Microsoft YaHei, PingFang SC, sans-serif";
+          ctx.fillText("2026 可翻页产品目录", 224, 134);
+          ctx.fillStyle = "#3a688a";
+          ctx.font = "bold 20px Microsoft YaHei, sans-serif";
+          ctx.fillText("优洁（东莞）新材料技术有限公司 · EST. 2007", 84, 200);
+
+          const tags = [
+            "01 除油粉系列（8款）· JG-861/865 强力脱脂",
+            "02 除油剂系列（10款）· JG-206 ADC12三合一",
+            "03 功能性系列（8款）· 抛光 / 脱膜 / 拉白",
+            "04 保护剂系列（10款）· 皮膜 / 蓝本钝化防锈",
+            "05 脱漆剂系列（8款）· JG-102/105 电泳专脱",
+            "06 辅助性系列（3款）· 表调 / 促进 / 防锈"
+          ];
+          tags.forEach((lbl, i) => {
+            const y = 248 + i * 74;
+            ctx.fillStyle = "#f4f8fb";
+            ctx.beginPath(); ctx.roundRect(84, y, 632, 58, 12); ctx.fill();
+            ctx.fillStyle = "#24406b"; ctx.fillRect(84, y, 8, 58);
+            ctx.fillStyle = "#0f2136";
+            ctx.font = "bold 22px Microsoft YaHei, sans-serif";
+            ctx.fillText(lbl, 114, y + 36);
+          });
+
+          ctx.fillStyle = "#eaf6f3";
+          ctx.beginPath(); ctx.roundRect(84, 712, 632, 62, 12); ctx.fill();
+          ctx.fillStyle = "#16655b";
+          ctx.font = "bold 21px Microsoft YaHei, sans-serif";
+          ctx.fillText("✓ SGS EU RoHS 2.0 十项有害物质全部未检出 (ND)", 114, 750);
+
+          ctx.strokeStyle = "#dbe4ee"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(84, 804); ctx.lineTo(716, 804); ctx.stroke();
+
+          ctx.fillStyle = "#162642";
+          ctx.font = "bold 28px Microsoft YaHei, sans-serif";
+          ctx.fillText("技术售后：范先生 158 9994 9515", 84, 856);
+          ctx.fillText("整体业务：刘小姐 139 2921 8579", 84, 902);
+          ctx.fillStyle = "#526a82";
+          ctx.font = "18px Microsoft YaHei, sans-serif";
+          ctx.fillText("线上完整交互目录：1234yoyo-debug.github.io/123/product-catalog.html", 84, 956);
+
+          const a = document.createElement("a");
+          a.download = "优洁新材-2026产品目录-微信直观一览图.png";
+          a.href = c.toDataURL("image/png");
+          a.click();
+        };
+
+        const img = new Image();
+        img.onload = () => drawPoster(img);
+        img.onerror = () => drawPoster(null);
+        img.src = "assets/images/logo-mark-transparent.png";
+      });
+    }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") next();

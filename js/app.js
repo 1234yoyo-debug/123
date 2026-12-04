@@ -26,7 +26,8 @@
       starOnly: false,
       query: ""
     },
-    preselectedProductText: ""
+    preselectedProductText: "",
+    solutionFilter: "all"
   };
 
   const HERO_WIPE_CASES = [
@@ -420,15 +421,8 @@
         <canvas id="heroShaderCanvas" class="hero-shader-canvas" width="960" height="510" aria-hidden="true"></canvas>
         <div class="container hero-stage-grid">
           <div class="hero-text-box" id="heroCopyBox">
-            <div class="hero-copy-pills">
-              ${DATA.heroSlides.map((s, idx) => `
-                <button type="button" class="hero-copy-pill ${idx === state.slideIndex ? "is-active" : ""}" data-hero-copy="${idx}">
-                  0${idx + 1} · ${idx === 0 ? (state.lang === "zh" ? "核心优势" : "Overview") : (idx === 1 ? (state.lang === "zh" ? "多基材方案" : "Substrates") : (state.lang === "zh" ? "明星主力" : "Flagships"))}
-                </button>
-              `).join("")}
-            </div>
             ${(() => {
-              const s = DATA.heroSlides[state.slideIndex] || DATA.heroSlides[0];
+              const s = DATA.heroSlides[0];
               return `
                 <div class="hero-badge">${escapeHtml(t(s.badge))}</div>
                 <h1 class="hero-title">${escapeHtml(t(s.title))}</h1>
@@ -993,8 +987,22 @@
             </div>
           </div>
 
+          <div class="catalog-controls" style="margin-bottom:24px;">
+            <div class="filter-row">
+              <span class="filter-row-label">${state.lang === "zh" ? "工艺方向导航" : "Workflow Filter"}</span>
+              <button type="button" class="filter-chip ${state.solutionFilter === "all" ? "is-active" : ""}" data-sol-filter="all">
+                ${state.lang === "zh" ? "全部工艺链 (4)" : "All Workflows (4)"}
+              </button>
+              ${DATA.solutions.map((sol, idx) => `
+                <button type="button" class="filter-chip ${state.solutionFilter === sol.id ? "is-active" : ""}" data-sol-filter="${escapeHtml(sol.id)}">
+                  0${idx + 1} · ${escapeHtml(t(sol.badge))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
           <div class="solutions-list">
-            ${DATA.solutions.map((sol) => `
+            ${DATA.solutions.filter((sol) => state.solutionFilter === "all" || sol.id === state.solutionFilter).map((sol) => `
               <article class="solution-card">
                 <span class="solution-badge">${escapeHtml(t(sol.badge))}</span>
                 <h2>${escapeHtml(t(sol.title))}</h2>
@@ -1108,8 +1116,9 @@
             </div>
           </div>
           <div class="culture-grid">
-            ${DATA.company.culture.map((c) => `
-              <div class="culture-card">
+            ${DATA.company.culture.map((c, idx) => `
+              <div class="culture-card" data-culture-idx="${idx + 1}">
+                <span class="culture-num">0${idx + 1}</span>
                 <h4>${escapeHtml(t(c.title))}</h4>
                 <p>${escapeHtml(t(c.content))}</p>
               </div>
@@ -1651,7 +1660,7 @@
   }
 
   function initMotionEffects() {
-    const targets = document.querySelectorAll(".product-card, .series-card, .industry-card, .case-card, .process-step, .star-card, .metric-item");
+    const targets = document.querySelectorAll(".section-header, .product-card, .series-card, .industry-card, .case-card, .process-step, .star-card, .metric-item, .solution-card, .culture-card, .timeline-item, .showcase-card, .aftersales-card, .sgs-meta-strip");
     targets.forEach((el, idx) => {
       el.classList.add("reveal-up");
       el.style.setProperty("--stagger", ((idx % 4) * 55) + "ms");
@@ -1755,6 +1764,14 @@
         dragging = false;
       });
     }
+    // Solutions workflow filter bar
+    document.querySelectorAll("[data-sol-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.solutionFilter = btn.dataset.solFilter;
+        render();
+      });
+    });
+
     // SGS report inline CN/EN switcher
     document.querySelectorAll("[data-sgs-lang]").forEach((btn) => {
       btn.addEventListener("click", () => {

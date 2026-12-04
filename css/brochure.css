@@ -168,6 +168,12 @@ img {
   justify-content: space-between;
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.14);
+  animation: brochureSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes brochureSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .brochure-stage.is-flipbook .a4-page:not(.is-current) {
@@ -309,9 +315,11 @@ img {
 }
 
 .cover-logo-mark img {
-  height: 36px;
+  height: 42px;
   width: auto;
-  filter: brightness(0) invert(1);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 4px 9px;
+  border-radius: 8px;
 }
 
 .cover-logo-mark strong {

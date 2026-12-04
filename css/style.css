@@ -179,6 +179,61 @@ html[data-theme="halftone-cyan"] .wipe-tab.is-active {
   border-color: #24406b;
 }
 
+/* Full-Site Halftone Cyan Propagation (All Inner Pages, Metrics & Footer) */
+html[data-theme="halftone-cyan"] .page-banner {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(201, 123, 158, 0.14) 0%, transparent 40%),
+    radial-gradient(rgba(76, 134, 156, 0.14) 1.2px, transparent 1.2px),
+    linear-gradient(135deg, #ffffff 0%, #eef5fa 60%, #e1edf6 100%);
+  background-size: auto, 12px 12px, auto;
+  color: #162642;
+  border-bottom: 1px solid rgba(76, 134, 156, 0.22);
+}
+
+html[data-theme="halftone-cyan"] .page-banner h1 { color: #162642; }
+html[data-theme="halftone-cyan"] .page-banner p { color: #475e78; }
+html[data-theme="halftone-cyan"] .breadcrumb { color: #386e82; }
+html[data-theme="halftone-cyan"] .breadcrumb a:hover { color: #162642; }
+
+html[data-theme="halftone-cyan"] .metrics-band {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(76, 134, 156, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 18% 82%, rgba(201, 123, 158, 0.20) 0%, transparent 40%),
+    linear-gradient(135deg, #162642 0%, #24406b 58%, #386e82 100%);
+}
+
+html[data-theme="halftone-cyan"] .star-card.is-hero-star {
+  background:
+    radial-gradient(circle at 84% 20%, rgba(201, 123, 158, 0.20) 0%, transparent 45%),
+    linear-gradient(155deg, #162642 0%, #24406b 65%, #3a688a 100%);
+}
+
+html[data-theme="halftone-cyan"] .site-footer {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(76, 134, 156, 0.22) 0%, transparent 42%),
+    linear-gradient(180deg, #14223a 0%, #0f1b2e 100%);
+}
+
+html[data-theme="halftone-cyan"] .catalog-controls {
+  background: rgba(255, 255, 255, 0.94);
+  border-top-color: #24406b;
+  box-shadow: 0 10px 26px -18px rgba(22, 38, 66, 0.22);
+}
+
+/* Subtle Restrained Page-View & Section Entrance */
+@keyframes viewSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#appMain > section {
+  animation: viewSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #appMain > section { animation: none; }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -839,7 +894,7 @@ button, input, select, textarea {
   gap: 36px;
   align-items: center;
   min-height: 496px;
-  padding: 30px 0 34px;
+  padding: 36px 24px 40px;
 }
 
 .hero-copy-pills {
@@ -1233,15 +1288,15 @@ button, input, select, textarea {
 
 .star-card.is-hero-star {
   grid-row: span 2;
-  background: radial-gradient(circle at 82% 20%, rgba(0, 163, 155, 0.28) 0%, transparent 48%),
-              linear-gradient(155deg, #00122e 0%, var(--navy-800) 68%, #005b66 100%);
+  background: radial-gradient(circle at 82% 20%, rgba(76, 134, 156, 0.28) 0%, transparent 48%),
+              linear-gradient(155deg, var(--navy-900) 0%, var(--navy-800) 68%, var(--teal-600) 100%);
   color: var(--white);
   padding: 30px 28px;
 }
 
 .star-card.is-hero-star:hover {
-  background: radial-gradient(circle at 82% 20%, rgba(0, 163, 155, 0.36) 0%, transparent 50%),
-              linear-gradient(155deg, #00122e 0%, var(--navy-800) 65%, #006a6e 100%);
+  background: radial-gradient(circle at 82% 20%, rgba(76, 134, 156, 0.36) 0%, transparent 50%),
+              linear-gradient(155deg, var(--navy-900) 0%, var(--navy-800) 62%, var(--teal-500) 100%);
 }
 
 .star-card.is-hero-star .star-card-desc {
@@ -1512,8 +1567,8 @@ button, input, select, textarea {
    Home: Unboxed Metrics Strip & Hairline Industries
    ========================================================================== */
 .metrics-band {
-  background: radial-gradient(circle at 80% 30%, rgba(0, 163, 155, 0.25) 0%, transparent 45%),
-              linear-gradient(135deg, #00122e, var(--navy-800) 65%, #005b66 100%);
+  background: radial-gradient(circle at 80% 30%, rgba(76, 134, 156, 0.25) 0%, transparent 45%),
+              linear-gradient(135deg, var(--navy-900), var(--navy-800) 65%, var(--teal-600) 100%);
   color: var(--white);
   padding: 46px 0;
 }
@@ -1736,7 +1791,7 @@ button, input, select, textarea {
    Inner Page Banner & Breadcrumb
    ========================================================================== */
 .page-banner {
-  background: linear-gradient(120deg, var(--navy-900) 0%, var(--navy-800) 60%, #006a6e 100%);
+  background: linear-gradient(120deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--teal-600) 100%);
   color: var(--white);
   padding: 46px 0 42px;
 }
@@ -2280,24 +2335,56 @@ button, input, select, textarea {
 }
 
 .culture-card {
-  background: transparent;
-  border: 0;
-  border-top: 3px solid var(--teal-500);
-  border-bottom: 1px solid var(--slate-200);
-  border-radius: 0;
-  padding: 18px 10px;
+  --cul-accent: #24406b;
+  --cul-tint: rgba(36, 64, 107, 0.08);
+  background: linear-gradient(165deg, #ffffff 0%, var(--cul-tint) 100%);
+  border: 1px solid var(--slate-200);
+  border-top: 3.5px solid var(--cul-accent);
+  border-radius: 14px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 24px -18px rgba(15, 33, 54, 0.22);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+}
+
+.culture-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -18px var(--cul-accent);
+}
+
+.culture-card[data-culture-idx="1"] { --cul-accent: #1f6f8b; --cul-tint: rgba(31, 111, 139, 0.11); }
+.culture-card[data-culture-idx="2"] { --cul-accent: #2b548a; --cul-tint: rgba(43, 84, 138, 0.11); }
+.culture-card[data-culture-idx="3"] { --cul-accent: #1f7a6e; --cul-tint: rgba(31, 122, 110, 0.11); }
+.culture-card[data-culture-idx="4"] { --cul-accent: #4a5899; --cul-tint: rgba(74, 88, 153, 0.11); }
+.culture-card[data-culture-idx="5"] { --cul-accent: #9c5678; --cul-tint: rgba(156, 86, 120, 0.11); }
+
+.culture-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--cul-accent);
+  color: #ffffff;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .culture-card h4 {
-  margin: 0 0 8px;
-  font-size: 15px;
+  margin: 0;
+  font-size: 15.5px;
   font-weight: 800;
-  color: var(--navy-800);
+  color: var(--navy-900);
 }
 
 .culture-card p {
   margin: 0;
   font-size: 13.5px;
+  line-height: 1.65;
   color: var(--slate-700);
   line-height: 1.6;
 }
