@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>优洁（东莞）新材料技术有限公司 | 金属表面处理与环保工业清洗方案</title>
+  <meta name="description" content="优洁（东莞）新材料技术有限公司（前身东莞市洁高金属科技有限公司，始创于2007年）专注金属表面前处理、除油粉、除油剂、功能性抛光脱膜、钝化保护剂、脱漆剂及皮膜配套助剂，服务五金卫浴、汽车配件、3C电子、压铸新能源与电镀涂装行业。" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Dark Utility Bar (Inspired by hycfind.com) -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="utility-dot"></span>
+        <span id="utilityTagline">科技洁净 · 高效净化 · 绿色发展</span>
+      </div>
+      <div class="utility-right">
+        <div class="utility-search-wrap" id="utilitySearchWrap">
+          <button type="button" class="utility-btn" id="searchToggleBtn" aria-label="Search">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span id="utilitySearchLabel">搜索</span>
+          </button>
+          <form class="utility-search-form" id="utilitySearchForm">
+            <input type="text" id="utilitySearchInput" placeholder="搜索型号或名称（如 JG-861 / 脱漆）" autocomplete="off" />
+            <button type="submit" id="utilitySearchSubmit">搜索</button>
+          </form>
+        </div>
+
+        <a href="tel:15899949515" class="utility-link utility-phone" id="utilityTechPhone">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span id="utilityHotlineLabel">技术/售后：</span>
+          <strong>15899949515</strong>
+        </a>
+        <a href="tel:13929236803" class="utility-link utility-phone utility-phone-biz" id="utilityBizPhone">
+          <span id="utilityBizLabel">业务：</span>
+          <strong>13929236803</strong>
+        </a>
+
+        <a href="mailto:" class="utility-link utility-email is-hidden" id="utilityEmailLink"></a>
+
+        <button type="button" class="lang-switch-btn" id="langSwitchBtn" aria-label="Switch Language">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="langSwitchLabel">English</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" data-route="home">
+        <img src="assets/images/logo.jpg" alt="优洁新材 Logo" class="brand-logo-img" />
+        <div class="brand-logo-text">
+          <span class="brand-title" id="headerBrandTitle">优洁（东莞）新材料技术有限公司</span>
+          <span class="brand-sub" id="headerBrandSub">YOUJIE NEW MATERIALS · EST. 2007</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-item" data-nav="home" id="navHome">首页</a>
+        <div class="nav-dropdown">
+          <a href="#products" class="nav-item" data-nav="products" id="navProducts">
+            <span>产品中心</span>
+            <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <div class="dropdown-menu" id="navProductsDropdown"></div>
+        </div>
+        <a href="#solutions" class="nav-item" data-nav="solutions" id="navSolutions">行业方案</a>
+        <a href="#about" class="nav-item" data-nav="about" id="navAbout">关于优洁</a>
+        <a href="#contact" class="nav-item" data-nav="contact" id="navContact">联系我们</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="header-cta" id="headerCtaBtn">申请试样 / 咨询</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-inner" id="mobileDrawerInner"></div>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main id="appMain"></main>
+
+  <!-- Dark Multi-Column Footer -->
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

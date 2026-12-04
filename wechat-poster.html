@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>优洁新材 · 微信公众号推文精华长图 (750px)</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="stylesheet" href="css/poster.css" />
+</head>
+<body>
+  <!-- Non-Printable Export Toolbar -->
+  <header class="poster-toolbar">
+    <div class="pt-group">
+      <a href="index.html" class="pt-link">← 返回官网</a>
+      <span class="pt-sep"></span>
+      <strong class="pt-title">公众号推文精华长图（750px 规范版）</strong>
+    </div>
+    <div class="pt-group">
+      <button type="button" class="pt-btn is-active" id="width750Btn">原图宽度 (750px)</button>
+      <button type="button" class="pt-btn" id="width390Btn">手机预览 (390px)</button>
+      <a href="catalog-brochure.html" class="pt-btn">查看 18 页翻页画册</a>
+      <button type="button" class="pt-btn pt-btn-primary" id="posterPrintBtn">导出 PDF / 打印</button>
+    </div>
+  </header>
+
+  <div class="poster-tip">
+    导出长图提示：保持「原图宽度 (750px)」，在 Chrome / Edge 按 <kbd>F12</kbd> → <kbd>Ctrl+Shift+P</kbd> 输入 <code>Capture full size screenshot</code>，或使用浏览器长截图插件，即可一键导出整张 750px 超清长图用于微信公众号发布。
+  </div>
+
+  <main class="poster-stage">
+    <article class="poster-canvas" id="posterCanvas"></article>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/poster.js"></script>
+</body>
+</html>

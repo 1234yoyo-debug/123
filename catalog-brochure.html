@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>优洁（东莞）新材料技术有限公司 · 2026 美化版电子产品目录 (18P)</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="stylesheet" href="css/brochure.css" />
+</head>
+<body>
+  <!-- Floating Non-Printable Control Toolbar -->
+  <header class="brochure-toolbar" id="brochureToolbar">
+    <div class="toolbar-left">
+      <a href="index.html" class="tb-back-link">← 返回官网</a>
+      <span class="tb-divider"></span>
+      <span class="tb-title">优洁新材 · 2026 电子画册（18P A4精装版）</span>
+    </div>
+
+    <div class="toolbar-center">
+      <button type="button" class="tb-mode-btn is-active" id="modeFlipBtn">电子翻页模式</button>
+      <button type="button" class="tb-mode-btn" id="modeScrollBtn">全页浏览 / 排版检查</button>
+      <div class="tb-pager" id="tbPager">
+        <button type="button" class="tb-nav-btn" id="prevPageBtn" aria-label="上一页">‹ 上一页</button>
+        <select id="pageJumpSelect" class="tb-select" aria-label="跳转页码"></select>
+        <button type="button" class="tb-nav-btn" id="nextPageBtn" aria-label="下一页">下一页 ›</button>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <a href="wechat-poster.html" class="tb-link-btn">查看公众号长图</a>
+      <button type="button" class="tb-print-btn" id="exportPdfBtn">导出 18 页高清 PDF</button>
+    </div>
+  </header>
+
+  <div class="toolbar-tip" id="toolbarTip">
+    提示：点击右上角「导出 18 页高清 PDF」并在打印弹窗选择【另存为 PDF · A4 纵向 · 勾选背景图形 · 边距无】，即可直接上传至 FLBOOK / 云展网生成电子翻页画册。
+  </div>
+
+  <!-- 18-Page A4 Stage -->
+  <main class="brochure-stage is-flipbook" id="brochureStage"></main>
+
+  <script src="js/data.js"></script>
+  <script src="js/brochure.js"></script>
+</body>
+</html>
