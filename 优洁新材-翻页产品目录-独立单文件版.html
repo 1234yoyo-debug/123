@@ -294,17 +294,17 @@ html, body {
 /* Workspace: Exact Directory Nav Rail + Book Stage */
 .cat-workspace {
   flex: 1;
-  max-width: 1620px;
+  max-width: 1720px;
   width: 100%;
   margin: 0 auto;
-  padding: 14px 14px 10px;
+  padding: 14px 16px 10px;
   display: flex;
   align-items: stretch;
   gap: 14px;
 }
 
 .cat-nav-rail {
-  width: 218px;
+  width: 224px;
   flex-shrink: 0;
   background: rgba(18, 32, 53, 0.94);
   border: 1px solid rgba(158, 224, 238, 0.18);
@@ -485,19 +485,32 @@ body.is-nav-collapsed .cat-nav-rail {
 .book-viewport {
   position: relative;
   flex: 1;
-  max-width: 1340px;
+  max-width: 1520px;
   perspective: 2200px;
+}
+
+.book-viewport.is-single-view {
+  max-width: 1140px;
 }
 
 .book-spread {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr);
   background: #ffffff;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 30px 68px rgba(0, 0, 0, 0.56);
-  min-height: 760px;
+  min-height: 780px;
   border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.book-spread.is-single-view {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.book-spread.is-single-view .book-spine,
+.book-spread.is-single-view .leaf-right {
+  display: none;
 }
 
 .book-spine {
@@ -507,11 +520,19 @@ body.is-nav-collapsed .cat-nav-rail {
 
 .book-leaf {
   background: #ffffff;
-  padding: 18px 20px 14px;
+  padding: 20px 22px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
+}
+
+.book-spread.is-single-view .book-leaf {
+  padding: 24px 28px 18px;
+}
+
+.book-viewport.is-single-view .flip-overlay {
+  width: 100%;
 }
 
 /* 3D Page Flip Overlay Animation */
@@ -795,20 +816,20 @@ body.is-nav-collapsed .cat-nav-rail {
 
 .leaf-prod-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 12px;
   align-content: start;
 }
 
 .cat-prod-card {
   background: #fbfdff;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 11px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: grid;
+  grid-template-columns: 102px minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
   cursor: pointer;
   transition: .2s ease;
   position: relative;
@@ -819,11 +840,11 @@ body.is-nav-collapsed .cat-nav-rail {
 .cat-prod-card:hover {
   transform: translateY(-1px);
   border-color: var(--teal-500);
-  box-shadow: 0 10px 22px -16px rgba(36, 64, 107, 0.35);
+  box-shadow: 0 12px 26px -16px rgba(36, 64, 107, 0.36);
 }
 
 .cat-prod-card.is-star {
-  border-top: 3px solid var(--rose-500);
+  border-left: 4px solid var(--rose-500);
   background: #fdf9fb;
 }
 
@@ -832,85 +853,103 @@ body.is-nav-collapsed .cat-nav-rail {
   box-shadow: 0 0 22px rgba(201, 123, 158, 0.45);
 }
 
-.cpc-top {
+.cpc-col-media {
   display: flex;
-  gap: 9px;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e4ecf4;
+  border-radius: 9px;
+  padding: 8px 6px;
 }
 
 .cpc-img {
-  width: 54px;
-  height: 60px;
-  border-radius: 7px;
-  background: #fff;
-  border: 1px solid #e2eaf2;
-  padding: 3px;
-  flex-shrink: 0;
+  width: 78px;
+  height: 88px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .cpc-img img { width: 100%; height: 100%; object-fit: contain; }
-.cpc-head-meta { flex: 1; min-width: 0; }
 
-.cpc-code-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 2px; }
-.cpc-code {
-  font-family: ui-monospace, monospace; font-size: 12px; font-weight: 900;
-  background: var(--navy-800); color: #fff; padding: 1.5px 6px; border-radius: 4px;
+.cpc-col-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 4px;
 }
-.cpc-star { font-size: 10px; font-weight: 800; background: var(--rose-100); color: #9e4770; padding: 1.5px 6px; border-radius: 999px; }
-.cpc-sgs { font-size: 10px; font-weight: 800; background: #e8f5f3; color: #16655b; padding: 1.5px 6px; border-radius: 999px; }
-.cpc-subseries { font-size: 10px; font-weight: 700; background: #edf3f8; color: var(--navy-800); padding: 1.5px 6px; border-radius: 999px; }
-.cpc-form-tag { font-size: 10px; font-weight: 700; background: var(--teal-100); color: var(--teal-600); padding: 1.5px 6px; border-radius: 999px; }
 
-.cpc-name { font-size: 13.5px; font-weight: 900; color: var(--ink-900); line-height: 1.25; }
-.cpc-en { font-size: 10.5px; color: var(--ink-500); line-height: 1.3; word-break: break-word; }
+.cpc-col-specs {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 6px;
+}
+
+.cpc-code-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.cpc-code {
+  font-family: ui-monospace, monospace; font-size: 12.5px; font-weight: 900;
+  background: var(--navy-800); color: #fff; padding: 2px 8px; border-radius: 5px;
+}
+.cpc-star { font-size: 10.5px; font-weight: 800; background: var(--rose-100); color: #9e4770; padding: 2px 7px; border-radius: 999px; }
+.cpc-sgs { font-size: 10.5px; font-weight: 800; background: #e8f5f3; color: #16655b; padding: 2px 7px; border-radius: 999px; }
+.cpc-subseries { font-size: 10.5px; font-weight: 700; background: #edf3f8; color: var(--navy-800); padding: 2px 7px; border-radius: 999px; }
+.cpc-form-tag { font-size: 10.5px; font-weight: 700; background: var(--teal-100); color: var(--teal-600); padding: 1.5px 7px; border-radius: 999px; }
+
+.cpc-name { font-size: 16.5px; font-weight: 900; color: var(--ink-900); line-height: 1.25; }
+.cpc-en { font-size: 11.5px; color: var(--ink-500); line-height: 1.3; word-break: break-word; }
 
 .cpc-summary {
-  margin: 0;
-  font-size: 11.5px;
+  margin: 2px 0 0;
+  font-size: 12.8px;
   color: var(--ink-700);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .cpc-features {
-  margin: 0;
-  padding-left: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.cpc-features li {
-  font-size: 11px;
-  color: var(--ink-700);
-  line-height: 1.38;
-}
-
-.cpc-specs {
-  background: var(--ice-bg);
-  border: 1px solid #e1eaf2;
-  border-radius: 7px;
-  padding: 5px 8px;
+  margin: 3px 0 0;
+  padding-left: 15px;
   display: flex;
   flex-direction: column;
   gap: 2.5px;
 }
 
+.cpc-features li {
+  font-size: 12px;
+  color: var(--ink-700);
+  line-height: 1.42;
+}
+
+.cpc-specs {
+  background: var(--ice-bg);
+  border: 1px solid #e1eaf2;
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+  flex: 1;
+  justify-content: center;
+}
+
 .cpc-spec-row {
   display: flex;
   align-items: baseline;
-  gap: 6px;
-  font-size: 10.8px;
-  line-height: 1.35;
+  gap: 7px;
+  font-size: 11.8px;
+  line-height: 1.4;
 }
 
 .cpc-spec-row span {
   flex-shrink: 0;
   font-weight: 800;
   color: var(--navy-800);
-  min-width: 48px;
+  min-width: 52px;
 }
 
 .cpc-spec-row strong {
@@ -925,8 +964,23 @@ body.is-nav-collapsed .cat-nav-rail {
 
 .cpc-foot {
   display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  padding-top: 5px; border-top: 1px dashed #dce6f0; font-size: 10.5px; color: var(--teal-600); font-weight: 700;
+  padding-top: 5px; border-top: 1px dashed #dce6f0; font-size: 11px; color: var(--teal-600); font-weight: 700;
 }
+
+/* When 2-Page Spread Mode is toggled on, stack Zone 3 neatly below Zone 1+2 while keeping 1-product-per-row */
+.book-spread:not(.is-single-view) .cat-prod-card {
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 12px;
+}
+.book-spread:not(.is-single-view) .cpc-col-specs {
+  grid-column: 1 / -1;
+}
+.book-spread:not(.is-single-view) .cpc-img { width: 62px; height: 70px; }
+.book-spread:not(.is-single-view) .cpc-name { font-size: 14.5px; }
+.book-spread:not(.is-single-view) .cpc-summary { font-size: 12px; }
+.book-spread:not(.is-single-view) .cpc-features li { font-size: 11.2px; }
+.book-spread:not(.is-single-view) .cpc-spec-row { font-size: 11px; }
 
 /* Series Synergy Guide (Fills < 4 Product Leaves Cleanly) */
 .leaf-series-guide {
@@ -1153,19 +1207,26 @@ body.is-nav-collapsed .cat-nav-rail {
   }
 }
 
-/* Mobile Responsive Single-Page Flipbook */
+/* Mobile & Narrow Tablet Responsive Single-Row Flipbook */
 @media (max-width: 960px) {
   .side-turn-btn { display: none; }
   .book-spread { grid-template-columns: 1fr; min-height: 520px; }
   .book-spine, .leaf-right { display: none; }
-  .book-leaf { padding: 16px 14px; }
-  .leaf-prod-grid { grid-template-columns: 1fr; }
+  .book-leaf, .book-spread.is-single-view .book-leaf { padding: 16px 14px; }
+  .cat-prod-card { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding: 11px 12px; }
+  .cpc-col-specs { grid-column: 1 / -1; }
   .toc-grid-6 { grid-template-columns: 1fr; }
   .cover-kpi-row { grid-template-columns: repeat(2, 1fr); }
   .back-pillars-grid { grid-template-columns: 1fr; }
   .cat-search-form input { width: 155px; }
   .scrub-select { display: none; }
   .flip-overlay { width: 100%; }
+}
+
+@media (max-width: 580px) {
+  .cat-prod-card { grid-template-columns: 1fr; }
+  .cpc-col-media { flex-direction: row; justify-content: flex-start; padding: 6px 10px; }
+  .cpc-img { width: 52px; height: 56px; }
 }
 
 @page {
@@ -1225,25 +1286,30 @@ body.is-nav-collapsed .cat-nav-rail {
   .cat-print-sheet .leaf-head-title { font-size: 13pt; }
   .cat-print-sheet .leaf-context-sub { font-size: 7.8pt; }
   .cat-print-sheet .leaf-prod-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 2.8mm;
   }
   .cat-print-sheet .cat-prod-card {
-    padding: 2.8mm 3.2mm;
-    gap: 1.8mm;
+    display: grid;
+    grid-template-columns: 24mm minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 3.2mm;
+    padding: 2.6mm 3mm;
+    align-items: stretch;
     break-inside: avoid;
   }
-  .cat-print-sheet .cpc-img { width: 12mm; height: 13.5mm; padding: 0.6mm; }
+  .cat-print-sheet .cpc-col-media { padding: 1.6mm 1.2mm; gap: 1mm; }
+  .cat-print-sheet .cpc-img { width: 17mm; height: 19mm; padding: 0.4mm; }
   .cat-print-sheet .cpc-code { font-size: 8.2pt; padding: 0.4mm 1.8mm; }
-  .cat-print-sheet .cpc-name { font-size: 9.5pt; }
+  .cat-print-sheet .cpc-form-tag { font-size: 6.8pt; padding: 0.3mm 1.6mm; }
+  .cat-print-sheet .cpc-name { font-size: 10pt; }
   .cat-print-sheet .cpc-en { font-size: 7pt; }
-  .cat-print-sheet .cpc-summary { font-size: 7.6pt; line-height: 1.32; }
-  .cat-print-sheet .cpc-features { padding-left: 3.5mm; gap: 0.6mm; }
-  .cat-print-sheet .cpc-features li { font-size: 7.2pt; line-height: 1.28; }
+  .cat-print-sheet .cpc-summary { font-size: 7.5pt; line-height: 1.32; margin-top: 0.5mm; }
+  .cat-print-sheet .cpc-features { padding-left: 3.5mm; gap: 0.5mm; margin-top: 0.6mm; }
+  .cat-print-sheet .cpc-features li { font-size: 7.1pt; line-height: 1.28; }
   .cat-print-sheet .cpc-specs { padding: 1.6mm 2.2mm; gap: 0.7mm; }
   .cat-print-sheet .cpc-spec-row { font-size: 7pt; line-height: 1.26; }
   .cat-print-sheet .cpc-spec-row span { min-width: 12mm; }
-  .cat-print-sheet .cpc-foot { padding-top: 1.4mm; font-size: 6.8pt; }
+  .cat-print-sheet .cpc-foot { padding-top: 1.2mm; font-size: 6.8pt; }
   .cat-print-sheet .leaf-series-guide { margin-top: 3.5mm; padding: 3mm 3.5mm; }
   .cat-print-sheet .lsg-head h4 { font-size: 10pt; }
   .cat-print-sheet .lsg-desc { font-size: 7.8pt; margin: 1.5mm 0 2mm; }
@@ -1276,6 +1342,7 @@ body.is-nav-collapsed .cat-nav-rail {
           </form>
           <div class="cat-search-dropdown" id="catSearchDropdown" hidden></div>
         </div>
+        <button type="button" id="catViewModeBtn" class="cat-util-link">📖 双页模式</button>
         <button type="button" id="catLangBtn" class="cat-util-link">English</button>
         <button type="button" id="shareWechatCardBtn" class="cat-util-link" style="background:#3a688a;border-color:#4c869c;">🖼 微信分享卡片图</button>
         <a href="ecard.html" class="cat-util-link" id="catEcardLink">📱 电子名片</a>
@@ -3545,6 +3612,7 @@ window.YOUJIE_DATA = {
   if (!DATA) return;
 
   let lang = localStorage.getItem("youjie_lang") === "en" ? "en" : "zh";
+  let viewMode = "single"; // "single" (enlarged full-page default) | "spread"
   let activeFilter = "all"; // "all" | "star" | substrate id
   let cursor = 0;
   let highlightedProductId = "";
@@ -3633,7 +3701,7 @@ window.YOUJIE_DATA = {
   }
 
   function isDesktopSpread() {
-    return window.innerWidth > 960;
+    return viewMode === "spread" && window.innerWidth > 960;
   }
 
   function stepSize() {
@@ -3671,41 +3739,41 @@ window.YOUJIE_DATA = {
 
     return `
       <article class="cat-prod-card ${prod.isStar ? "is-star" : ""} ${highlightedProductId === prod.id ? "is-highlighted" : ""}" data-open-prod="${esc(prod.id)}" data-prod-id="${esc(prod.id)}">
-        <div class="cpc-top">
+        <div class="cpc-col-media">
           <div class="cpc-img"><img src="${esc(prod.image)}" alt="${esc(prod.code)}"${imgLoadingAttr} /></div>
-          <div class="cpc-head-meta">
-            <div class="cpc-code-row">
-              <span class="cpc-code">${esc(prod.code)}</span>
-              ${prod.isStar ? `<span class="cpc-star">★ ${zh ? "明星主力" : "Flagship"}</span>` : ""}
-              ${prod.sgsReportNo ? `<span class="cpc-sgs">SGS RoHS ✓</span>` : ""}
-              ${subLabel ? `<span class="cpc-subseries">${esc(subLabel)}</span>` : ""}
-              <span class="cpc-form-tag">${prod.form === "powder" ? (zh ? "粉剂" : "Powder") : (zh ? "液剂" : "Liquid")}</span>
-            </div>
-            <div class="cpc-name">${esc(t(prod.name))}</div>
-            <div class="cpc-en">${esc(zh ? prod.name.en : prod.name.zh)}</div>
+          <span class="cpc-code">${esc(prod.code)}</span>
+          <span class="cpc-form-tag">${prod.form === "powder" ? (zh ? "固体粉剂" : "Powder") : (zh ? "环保液剂" : "Liquid")}</span>
+        </div>
+
+        <div class="cpc-col-main">
+          <div class="cpc-code-row">
+            ${prod.isStar ? `<span class="cpc-star">★ ${zh ? "明星主力" : "Flagship"}</span>` : ""}
+            ${prod.sgsReportNo ? `<span class="cpc-sgs">SGS RoHS ✓</span>` : ""}
+            ${subLabel ? `<span class="cpc-subseries">${esc(subLabel)}</span>` : ""}
           </div>
+          <div class="cpc-name">${esc(t(prod.name))}</div>
+          <div class="cpc-en">${esc(zh ? prod.name.en : prod.name.zh)}</div>
+          <p class="cpc-summary">${esc(t(prod.summary))}</p>
+          ${feats.length ? `
+            <ul class="cpc-features">
+              ${feats.map((f) => `<li>${esc(f)}</li>`).join("")}
+            </ul>
+          ` : ""}
         </div>
 
-        <p class="cpc-summary">${esc(t(prod.summary))}</p>
-
-        ${feats.length ? `
-          <ul class="cpc-features">
-            ${feats.map((f) => `<li>${esc(f)}</li>`).join("")}
-          </ul>
-        ` : ""}
-
-        <div class="cpc-specs">
-          <div class="cpc-spec-row"><span>${zh ? "适用基材" : "Scope"}</span><strong>${esc(t(prod.scope))}</strong></div>
-          <div class="cpc-spec-row"><span>${zh ? "工艺参考" : "Process"}</span><strong>${esc(t(prod.processNote))}</strong></div>
-          <div class="cpc-spec-row"><span>${zh ? "协同搭配" : "Pairing"}</span><strong>${esc(t(prod.pairing))}</strong></div>
-          <div class="cpc-spec-row"><span>${zh ? "包装规格" : "Package"}</span><strong>${esc(packShort)}</strong></div>
-          ${prod.multiScenarioNote ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "一剂多用" : "Dual Use"}</span><strong>${esc(t(prod.multiScenarioNote))}</strong></div>` : ""}
-          ${prod.sgsReportNo ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "SGS认证" : "SGS RoHS"}</span><strong>${zh ? `符合 EU RoHS 2.0 (${esc(prod.sgsReportNo)})` : `Compliant (${esc(prod.sgsReportNo)})`}</strong></div>` : ""}
-        </div>
-
-        <div class="cpc-foot">
-          <span>${esc(prod.substrates.map(getSubstrateLabel).join(" / "))}</span>
-          <span>${zh ? "查看详参 / 复制咨询 →" : "Full Specs / Copy →"}</span>
+        <div class="cpc-col-specs">
+          <div class="cpc-specs">
+            <div class="cpc-spec-row"><span>${zh ? "适用基材" : "Scope"}</span><strong>${esc(t(prod.scope))}</strong></div>
+            <div class="cpc-spec-row"><span>${zh ? "工艺参考" : "Process"}</span><strong>${esc(t(prod.processNote))}</strong></div>
+            <div class="cpc-spec-row"><span>${zh ? "协同搭配" : "Pairing"}</span><strong>${esc(t(prod.pairing))}</strong></div>
+            <div class="cpc-spec-row"><span>${zh ? "包装规格" : "Package"}</span><strong>${esc(packShort)}</strong></div>
+            ${prod.multiScenarioNote ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "一剂多用" : "Dual Use"}</span><strong>${esc(t(prod.multiScenarioNote))}</strong></div>` : ""}
+            ${prod.sgsReportNo ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "SGS认证" : "SGS RoHS"}</span><strong>${zh ? `符合 EU RoHS 2.0 (${esc(prod.sgsReportNo)})` : `Compliant (${esc(prod.sgsReportNo)})`}</strong></div>` : ""}
+          </div>
+          <div class="cpc-foot">
+            <span>${esc(prod.substrates.map(getSubstrateLabel).join(" / "))}</span>
+            <span>${zh ? "查看详参 / 复制咨询 →" : "Full Specs / Copy →"}</span>
+          </div>
         </div>
       </article>
     `;
@@ -4062,6 +4130,12 @@ window.YOUJIE_DATA = {
     document.getElementById("catBrandTitle").textContent = zh ? "2026 可翻页产品目录（47款全系列）" : "2026 Flipbook Catalog (47 Models)";
     document.getElementById("catSearchInput").placeholder = zh ? "搜型号/基材/工艺直达 (如 JG-206 / 钝化)" : "Search model, substrate or process...";
     document.getElementById("catSearchBtn").textContent = zh ? "直达" : "Go";
+    const vmBtn = document.getElementById("catViewModeBtn");
+    if (vmBtn) {
+      vmBtn.textContent = viewMode === "single"
+        ? (zh ? "📖 双页模式" : "📖 2-Page Spread")
+        : (zh ? "📄 单页大屏" : "📄 Large Single");
+    }
     document.getElementById("catLangBtn").textContent = zh ? "English" : "中文版";
     document.getElementById("shareWechatCardBtn").textContent = zh ? "🖼 微信分享卡片图" : "🖼 Share Card";
     document.getElementById("catEcardLink").textContent = zh ? "📱 电子名片" : "📱 E-Card";
@@ -4125,11 +4199,17 @@ window.YOUJIE_DATA = {
 
   function renderBook(direction) {
     if (direction) triggerFlipAnim(direction);
-    const leftIdx = isDesktopSpread() ? (cursor - (cursor % 2)) : cursor;
+    const single = !isDesktopSpread();
+    const spreadEl = document.getElementById("bookSpread");
+    const vpEl = document.getElementById("bookViewport");
+    if (spreadEl) spreadEl.classList.toggle("is-single-view", single);
+    if (vpEl) vpEl.classList.toggle("is-single-view", single);
+
+    const leftIdx = !single ? (cursor - (cursor % 2)) : cursor;
     cursor = Math.max(0, Math.min(maxCursor(), leftIdx));
 
     document.getElementById("leafLeft").innerHTML = renderLeaf(cursor, pages, seriesStartPage, seriesEndPage, false);
-    if (isDesktopSpread()) {
+    if (!single) {
       document.getElementById("leafRight").innerHTML = renderLeaf(cursor + 1, pages, seriesStartPage, seriesEndPage, false);
     }
 
@@ -4410,6 +4490,15 @@ window.YOUJIE_DATA = {
       );
       if (hit) jumpToProductById(hit.id, false);
     });
+
+    const vmBtn = document.getElementById("catViewModeBtn");
+    if (vmBtn) {
+      vmBtn.addEventListener("click", () => {
+        viewMode = viewMode === "single" ? "spread" : "single";
+        syncTopbarAndTabs();
+        renderBook();
+      });
+    }
 
     document.getElementById("catLangBtn").addEventListener("click", () => {
       lang = lang === "zh" ? "en" : "zh";

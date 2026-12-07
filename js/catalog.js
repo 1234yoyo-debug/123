@@ -8,6 +8,7 @@
   if (!DATA) return;
 
   let lang = localStorage.getItem("youjie_lang") === "en" ? "en" : "zh";
+  let viewMode = "single"; // "single" (enlarged full-page default) | "spread"
   let activeFilter = "all"; // "all" | "star" | substrate id
   let cursor = 0;
   let highlightedProductId = "";
@@ -96,7 +97,7 @@
   }
 
   function isDesktopSpread() {
-    return window.innerWidth > 960;
+    return viewMode === "spread" && window.innerWidth > 960;
   }
 
   function stepSize() {
@@ -134,41 +135,41 @@
 
     return `
       <article class="cat-prod-card ${prod.isStar ? "is-star" : ""} ${highlightedProductId === prod.id ? "is-highlighted" : ""}" data-open-prod="${esc(prod.id)}" data-prod-id="${esc(prod.id)}">
-        <div class="cpc-top">
+        <div class="cpc-col-media">
           <div class="cpc-img"><img src="${esc(prod.image)}" alt="${esc(prod.code)}"${imgLoadingAttr} /></div>
-          <div class="cpc-head-meta">
-            <div class="cpc-code-row">
-              <span class="cpc-code">${esc(prod.code)}</span>
-              ${prod.isStar ? `<span class="cpc-star">★ ${zh ? "明星主力" : "Flagship"}</span>` : ""}
-              ${prod.sgsReportNo ? `<span class="cpc-sgs">SGS RoHS ✓</span>` : ""}
-              ${subLabel ? `<span class="cpc-subseries">${esc(subLabel)}</span>` : ""}
-              <span class="cpc-form-tag">${prod.form === "powder" ? (zh ? "粉剂" : "Powder") : (zh ? "液剂" : "Liquid")}</span>
-            </div>
-            <div class="cpc-name">${esc(t(prod.name))}</div>
-            <div class="cpc-en">${esc(zh ? prod.name.en : prod.name.zh)}</div>
+          <span class="cpc-code">${esc(prod.code)}</span>
+          <span class="cpc-form-tag">${prod.form === "powder" ? (zh ? "固体粉剂" : "Powder") : (zh ? "环保液剂" : "Liquid")}</span>
+        </div>
+
+        <div class="cpc-col-main">
+          <div class="cpc-code-row">
+            ${prod.isStar ? `<span class="cpc-star">★ ${zh ? "明星主力" : "Flagship"}</span>` : ""}
+            ${prod.sgsReportNo ? `<span class="cpc-sgs">SGS RoHS ✓</span>` : ""}
+            ${subLabel ? `<span class="cpc-subseries">${esc(subLabel)}</span>` : ""}
           </div>
+          <div class="cpc-name">${esc(t(prod.name))}</div>
+          <div class="cpc-en">${esc(zh ? prod.name.en : prod.name.zh)}</div>
+          <p class="cpc-summary">${esc(t(prod.summary))}</p>
+          ${feats.length ? `
+            <ul class="cpc-features">
+              ${feats.map((f) => `<li>${esc(f)}</li>`).join("")}
+            </ul>
+          ` : ""}
         </div>
 
-        <p class="cpc-summary">${esc(t(prod.summary))}</p>
-
-        ${feats.length ? `
-          <ul class="cpc-features">
-            ${feats.map((f) => `<li>${esc(f)}</li>`).join("")}
-          </ul>
-        ` : ""}
-
-        <div class="cpc-specs">
-          <div class="cpc-spec-row"><span>${zh ? "适用基材" : "Scope"}</span><strong>${esc(t(prod.scope))}</strong></div>
-          <div class="cpc-spec-row"><span>${zh ? "工艺参考" : "Process"}</span><strong>${esc(t(prod.processNote))}</strong></div>
-          <div class="cpc-spec-row"><span>${zh ? "协同搭配" : "Pairing"}</span><strong>${esc(t(prod.pairing))}</strong></div>
-          <div class="cpc-spec-row"><span>${zh ? "包装规格" : "Package"}</span><strong>${esc(packShort)}</strong></div>
-          ${prod.multiScenarioNote ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "一剂多用" : "Dual Use"}</span><strong>${esc(t(prod.multiScenarioNote))}</strong></div>` : ""}
-          ${prod.sgsReportNo ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "SGS认证" : "SGS RoHS"}</span><strong>${zh ? `符合 EU RoHS 2.0 (${esc(prod.sgsReportNo)})` : `Compliant (${esc(prod.sgsReportNo)})`}</strong></div>` : ""}
-        </div>
-
-        <div class="cpc-foot">
-          <span>${esc(prod.substrates.map(getSubstrateLabel).join(" / "))}</span>
-          <span>${zh ? "查看详参 / 复制咨询 →" : "Full Specs / Copy →"}</span>
+        <div class="cpc-col-specs">
+          <div class="cpc-specs">
+            <div class="cpc-spec-row"><span>${zh ? "适用基材" : "Scope"}</span><strong>${esc(t(prod.scope))}</strong></div>
+            <div class="cpc-spec-row"><span>${zh ? "工艺参考" : "Process"}</span><strong>${esc(t(prod.processNote))}</strong></div>
+            <div class="cpc-spec-row"><span>${zh ? "协同搭配" : "Pairing"}</span><strong>${esc(t(prod.pairing))}</strong></div>
+            <div class="cpc-spec-row"><span>${zh ? "包装规格" : "Package"}</span><strong>${esc(packShort)}</strong></div>
+            ${prod.multiScenarioNote ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "一剂多用" : "Dual Use"}</span><strong>${esc(t(prod.multiScenarioNote))}</strong></div>` : ""}
+            ${prod.sgsReportNo ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "SGS认证" : "SGS RoHS"}</span><strong>${zh ? `符合 EU RoHS 2.0 (${esc(prod.sgsReportNo)})` : `Compliant (${esc(prod.sgsReportNo)})`}</strong></div>` : ""}
+          </div>
+          <div class="cpc-foot">
+            <span>${esc(prod.substrates.map(getSubstrateLabel).join(" / "))}</span>
+            <span>${zh ? "查看详参 / 复制咨询 →" : "Full Specs / Copy →"}</span>
+          </div>
         </div>
       </article>
     `;
@@ -525,6 +526,12 @@
     document.getElementById("catBrandTitle").textContent = zh ? "2026 可翻页产品目录（47款全系列）" : "2026 Flipbook Catalog (47 Models)";
     document.getElementById("catSearchInput").placeholder = zh ? "搜型号/基材/工艺直达 (如 JG-206 / 钝化)" : "Search model, substrate or process...";
     document.getElementById("catSearchBtn").textContent = zh ? "直达" : "Go";
+    const vmBtn = document.getElementById("catViewModeBtn");
+    if (vmBtn) {
+      vmBtn.textContent = viewMode === "single"
+        ? (zh ? "📖 双页模式" : "📖 2-Page Spread")
+        : (zh ? "📄 单页大屏" : "📄 Large Single");
+    }
     document.getElementById("catLangBtn").textContent = zh ? "English" : "中文版";
     document.getElementById("shareWechatCardBtn").textContent = zh ? "🖼 微信分享卡片图" : "🖼 Share Card";
     document.getElementById("catEcardLink").textContent = zh ? "📱 电子名片" : "📱 E-Card";
@@ -588,11 +595,17 @@
 
   function renderBook(direction) {
     if (direction) triggerFlipAnim(direction);
-    const leftIdx = isDesktopSpread() ? (cursor - (cursor % 2)) : cursor;
+    const single = !isDesktopSpread();
+    const spreadEl = document.getElementById("bookSpread");
+    const vpEl = document.getElementById("bookViewport");
+    if (spreadEl) spreadEl.classList.toggle("is-single-view", single);
+    if (vpEl) vpEl.classList.toggle("is-single-view", single);
+
+    const leftIdx = !single ? (cursor - (cursor % 2)) : cursor;
     cursor = Math.max(0, Math.min(maxCursor(), leftIdx));
 
     document.getElementById("leafLeft").innerHTML = renderLeaf(cursor, pages, seriesStartPage, seriesEndPage, false);
-    if (isDesktopSpread()) {
+    if (!single) {
       document.getElementById("leafRight").innerHTML = renderLeaf(cursor + 1, pages, seriesStartPage, seriesEndPage, false);
     }
 
@@ -873,6 +886,15 @@
       );
       if (hit) jumpToProductById(hit.id, false);
     });
+
+    const vmBtn = document.getElementById("catViewModeBtn");
+    if (vmBtn) {
+      vmBtn.addEventListener("click", () => {
+        viewMode = viewMode === "single" ? "spread" : "single";
+        syncTopbarAndTabs();
+        renderBook();
+      });
+    }
 
     document.getElementById("catLangBtn").addEventListener("click", () => {
       lang = lang === "zh" ? "en" : "zh";
