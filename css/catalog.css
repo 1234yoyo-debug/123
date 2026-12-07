@@ -153,6 +153,41 @@ html, body {
   color: #fff;
 }
 
+.cat-filter-bar {
+  max-width: 1320px;
+  margin: 6px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.cat-filter-chip {
+  flex-shrink: 0;
+  border: 1px solid rgba(158, 224, 238, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b4cde0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .16s ease;
+}
+
+.cat-filter-chip:hover {
+  border-color: rgba(158, 224, 238, 0.55);
+  color: #fff;
+}
+
+.cat-filter-chip.is-active {
+  background: rgba(201, 123, 158, 0.26);
+  border-color: rgba(201, 123, 158, 0.78);
+  color: #ffffff;
+}
+
 /* Open Book Flipbook Stage */
 .book-stage-wrap {
   flex: 1;
@@ -472,6 +507,11 @@ html, body {
   color: var(--ink-900); font-weight: 800; cursor: pointer;
 }
 
+/* Full-Catalog Print Sheets (Hidden on Screen) */
+.cat-print-all {
+  display: none;
+}
+
 /* Mobile Responsive Single-Page Flipbook */
 @media (max-width: 960px) {
   .side-turn-btn { display: none; }
@@ -484,8 +524,80 @@ html, body {
   .flip-overlay { width: 100%; }
 }
 
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
 @media print {
-  .cat-topbar, .cat-scrubber, .side-turn-btn { display: none !important; }
-  body { background: #fff; }
-  .book-spread { box-shadow: none; border: 1px solid #cbd5e1; }
+  html, body {
+    background: #ffffff;
+    min-height: auto;
+    display: block;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cat-topbar,
+  .book-stage-wrap,
+  .cat-scrubber,
+  .cat-modal-backdrop {
+    display: none !important;
+  }
+  .cat-print-all {
+    display: block !important;
+  }
+  .cat-print-sheet {
+    width: 210mm;
+    height: 297mm;
+    max-width: 210mm;
+    max-height: 297mm;
+    overflow: hidden;
+    padding: 12mm 13mm;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cat-print-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .cat-print-sheet .leaf-cover {
+    height: 100%;
+    padding: 15mm 14mm;
+  }
+  .cat-print-sheet .leaf-cover h1 {
+    font-size: 28pt;
+  }
+  .cat-print-sheet .leaf-cover p {
+    font-size: 11.5pt;
+  }
+  .cat-print-sheet .toc-grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5mm;
+    margin-top: 4mm;
+  }
+  .cat-print-sheet .toc-series-tile {
+    padding: 5.5mm 5mm;
+  }
+  .cat-print-sheet .leaf-prod-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4.5mm;
+  }
+  .cat-print-sheet .cat-prod-card {
+    padding: 4mm;
+    gap: 2.5mm;
+    break-inside: avoid;
+  }
+  .cat-print-sheet .cpc-img {
+    width: 18mm;
+    height: 20mm;
+  }
+  .cat-print-sheet .cpc-summary {
+    -webkit-line-clamp: 4;
+    font-size: 9pt;
+    line-height: 1.5;
+  }
 }

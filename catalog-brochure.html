@@ -4,19 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>优洁（东莞）新材料技术有限公司 · 2026 手机大字版电子画册 (18P)</title>
-  <meta name="description" content="优洁新材 18 页手机大字版产品电子画册 · 涵盖 47 款 JG 系列工业表面处理药剂 · SGS RoHS 2.0 认证" />
-  <meta property="og:title" content="优洁新材 · 2026 手机大字版电子画册 (18P)" />
-  <meta property="og:description" content="手机清晰阅读不费眼 · 6大系列47款金属清洗钝化脱漆方案 · 技术15899949515 / 业务13929218579" />
+  <meta name="description" content="优洁新材 18 页电子产品画册 · 涵盖 6 大系列 47 款 JG 工业表面处理药剂 · SGS EU RoHS 2.0 合规 · 技术支持范先生 15899949515 / 业务合作刘小姐 13929218579" />
+  <meta property="og:title" content="优洁新材 · 2026 电子产品画册 (18P)" />
+  <meta property="og:description" content="中英双语高清大字版 · 6大系列47款金属清洗钝化脱漆方案 · SGS RoHS 2.0 认证 · 随叫随到试样" />
   <meta property="og:image" content="https://1234yoyo-debug.github.io/123/assets/images/share-cover-300.jpg" />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
   <link rel="stylesheet" href="css/brochure.css" />
 </head>
 <body>
+  <img src="assets/images/share-cover-300.jpg" alt="优洁新材 2026 电子画册" style="position:fixed;left:-9999px;top:0;width:300px;height:300px;opacity:0.01;pointer-events:none;z-index:-1;" />
+
   <header class="brochure-toolbar" id="brochureToolbar">
     <div class="toolbar-left">
-      <a href="index.html" class="tb-back-link">← 返回官网</a>
+      <a href="index.html" class="tb-back-link" id="tbBackLink">← 返回官网</a>
       <span class="tb-divider"></span>
-      <span class="tb-title">2026 手机大字版电子画册（18P）</span>
+      <span class="tb-title" id="tbTitle">2026 电子产品画册（18P）</span>
     </div>
 
     <div class="toolbar-center">
@@ -30,17 +33,27 @@
     </div>
 
     <div class="toolbar-right">
-      <a href="product-catalog.html" class="tb-link-btn">翻页产品目录</a>
-      <a href="ecard.html" class="tb-link-btn">手机电子名片</a>
+      <button type="button" class="tb-mode-btn" id="brochureLangBtn">English</button>
+      <button type="button" class="tb-link-btn" id="brochureShareCardBtn" style="background:#3a688a;border-color:#4c869c;">🖼 微信画册卡片</button>
+      <a href="product-catalog.html" class="tb-link-btn" id="tbCatalogLink">翻页产品目录</a>
+      <a href="ecard.html" class="tb-link-btn" id="tbEcardLink">手机电子名片</a>
       <button type="button" class="tb-print-btn" id="exportPdfBtn">打印 / 导出 PDF</button>
     </div>
   </header>
 
   <div class="toolbar-tip" id="toolbarTip">
-    专为微信与手机屏幕优化的大字版电子画册：支持左右滑动翻页或点击「全册连读」，清晰不费眼，可直接转发客户。
+    专为微信、手机大字阅读与 A4 高清印刷设计：支持左右滑动翻页、「全册连读」、中英切换与点击任意型号查看完整工艺参数。
   </div>
 
   <main class="brochure-stage is-flipbook" id="brochureStage"></main>
+
+  <!-- Product Detail Modal -->
+  <div class="brochure-modal-backdrop" id="brochureModalBackdrop" hidden>
+    <div class="brochure-modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="brochure-modal-close" id="brochureModalClose" aria-label="关闭">✕</button>
+      <div id="brochureModalBody"></div>
+    </div>
+  </div>
 
   <script src="js/data.js"></script>
   <script src="js/brochure.js"></script>

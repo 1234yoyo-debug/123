@@ -38,8 +38,8 @@
           { code: "JG-865", tag: "黑碱强力脱脂", star: true },
           { code: "JG-209", tag: "循环除锈剂" },
           { code: "JG-600A/B/C", tag: "锌系皮膜组合" },
-          { code: "JG-610", tag: "环保皮膜剂" },
-          { code: "JG-704", tag: "水性防锈剂" }
+          { code: "JG-610", tag: "铁系磷化剂" },
+          { code: "JG-704", tag: "金属防锈剂" }
         ]
       },
       {
@@ -47,12 +47,12 @@
         note: "去油拉白 · 除硅灰 · 蓝膜本色钝化",
         accent: "#1f6f8b",
         items: [
-          { code: "JG-206", tag: "ADC12三合一清洗", star: true },
-          { code: "JG-205", tag: "纯铝环保除油" },
-          { code: "JG-705", tag: "压铸铝表面拉白" },
-          { code: "JG-501", tag: "铝蓝膜钝化" },
-          { code: "JG-502", tag: "铝本色钝化" },
-          { code: "JG-503", tag: "无铬强钝化" }
+          { code: "JG-206", tag: "ADC12三合一清洗" },
+          { code: "JG-205", tag: "纯铝材清洗剂" },
+          { code: "JG-705", tag: "压铸铝拉白剂" },
+          { code: "JG-501", tag: "铝材钝化剂" },
+          { code: "JG-502", tag: "蓝色钝化剂 (SGS)" },
+          { code: "JG-503", tag: "本色钝化剂" }
         ]
       },
       {
@@ -60,11 +60,11 @@
         note: "防腐蚀温和除油 · 除蜡脱膜",
         accent: "#1f7a6e",
         items: [
-          { code: "JG-862", tag: "锌合金除油粉" },
-          { code: "JG-866A", tag: "微波超声波除蜡" },
-          { code: "JG-811", tag: "低温精密清洗" },
-          { code: "JG-301", tag: "锌合金脱膜粉" },
-          { code: "JG-302", tag: "高效除垢剂" }
+          { code: "JG-862", tag: "合金化学除油粉" },
+          { code: "JG-866A", tag: "合金电解除油粉" },
+          { code: "JG-811", tag: "除油除蜡粉" },
+          { code: "JG-301", tag: "合金脱膜剂" },
+          { code: "JG-302", tag: "合金脱膜粉" }
         ]
       },
       {
@@ -72,11 +72,11 @@
         note: "免酸洗抛光 · 钝化抗变色",
         accent: "#a36a2d",
         items: [
-          { code: "JG-701", tag: "环保铜酸洗" },
-          { code: "JG-701A", tag: "精密镜面抛光" },
-          { code: "JG-702", tag: "光亮防氧化" },
-          { code: "JG-703", tag: "无铬长效钝化" },
-          { code: "JG-863", tag: "铜件专用除油粉" }
+          { code: "JG-701", tag: "铜抛光剂" },
+          { code: "JG-701A", tag: "铜环保抛光剂" },
+          { code: "JG-702", tag: "铜钝化剂" },
+          { code: "JG-703", tag: "铜抗氧剂" },
+          { code: "JG-863", tag: "强力除油粉" }
         ]
       },
       {
@@ -84,10 +84,10 @@
         note: "前处理脱脂 · 电解抛光增亮",
         accent: "#3a688a",
         items: [
-          { code: "JG-865", tag: "前处理黑碱除油", star: true },
+          { code: "JG-865", tag: "黑碱除油粉", star: true },
           { code: "JG-204", tag: "多功能清洗剂", star: true },
-          { code: "JG-601", tag: "电解抛光增亮" },
-          { code: "JG-602", tag: "不锈钢本色钝化" }
+          { code: "JG-601", tag: "不锈钢电解抛光剂" },
+          { code: "JG-602", tag: "不锈钢钝化剂" }
         ]
       },
       {
@@ -95,11 +95,11 @@
         note: "漆膜返工剥离 · 贵金属保护",
         accent: "#9c5678",
         items: [
-          { code: "JG-102", tag: "强力多层烤漆", star: true },
-          { code: "JG-105", tag: "电泳挂具专脱", star: true },
-          { code: "JG-103", tag: "光油挂具剥离" },
-          { code: "JG-705", tag: "镀银抗硫变色" },
-          { code: "JG-706", tag: "镀金防变色保护" }
+          { code: "JG-102", tag: "强力脱漆剂", star: true },
+          { code: "JG-105", tag: "电泳脱漆剂", star: true },
+          { code: "JG-103", tag: "挂具脱漆剂" },
+          { code: "JG-705", tag: "银保护剂" },
+          { code: "JG-706", tag: "金银电解保护粉" }
         ]
       }
     ];
@@ -139,7 +139,7 @@
         </div>
         <div class="wp-trust-item">
           <strong>RoHS 2.0</strong>
-          <span>SGS 欧盟十项未检出</span>
+          <span>SGS 欧标十项符合</span>
         </div>
       </section>
 
@@ -149,7 +149,7 @@
           <div>
             <div class="wp-sec-eyebrow">FLAGSHIP RECOMMENDATIONS · 01</div>
             <h2>五大核心明星主力产品</h2>
-            <p>经过上千家制造产线长期验证的主力配方，高效率、低损耗</p>
+            <p>经制造产线长期验证的主力配方，高效率、低损耗</p>
           </div>
           <div class="wp-sec-num" style="color:rgba(255,255,255,0.2);">01</div>
         </div>
@@ -268,7 +268,7 @@
           </div>
           <div>
             <span style="display:block;font-size:11px;color:#526a82;font-weight:700;">综合结论 CONCLUSION</span>
-            <strong style="color:#16655b;font-size:14px;">✓ 全部未检出 (ND)</strong>
+            <strong style="color:#16655b;font-size:14px;">✓ 全部符合 (Compliant)</strong>
           </div>
         </div>
         <table class="wp-series-table">

@@ -206,7 +206,14 @@ window.YOUJIE_DATA = {
     // 预留字段：填入邮箱字符串后，网页页眉/联系页/页脚会自动展示
     email: "",
     // 预留字段：填入图片路径（例如 "assets/images/wechat-qr.jpg"）后，联系页会自动展示二维码卡片
-    wechatQrImage: ""
+    wechatQrImage: "",
+    // 在线表单实时接收配置（静态网站表单后端 / Form Backend）
+    // 支持 provider: "none" | "serverchan" | "pushplus" | "web3forms" | "formspree" | "webhook"
+    inquiryReceiver: {
+      provider: "none",
+      endpoint: "",
+      accessKey: ""
+    }
   },
 
   heroSlides: [
@@ -388,7 +395,7 @@ window.YOUJIE_DATA = {
       name: { zh: "化学脱脂粉", en: "Chemical Degreasing Powder" },
       series: "degreasing-powder",
       subSeries: "chemical-hot",
-      form: "liquid",
+      form: "powder",
       isStar: false,
       substrates: ["steel"],
       scope: { zh: "钢铁", en: "Steel" },
@@ -405,7 +412,7 @@ window.YOUJIE_DATA = {
         en: "Reference dosage: 3–8% by weight at 50–80°C for 3–10 min, followed by thorough flowing water rinse."
       },
       pairing: { zh: "可搭配 JG-209 除锈剂或 JG-600A 锌系皮膜剂前处理使用", en: "Pairs with JG-209 Rust Remover or JG-600A pre-treatment" },
-      packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
+      packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-860.jpg"
     },
     {
@@ -1876,8 +1883,8 @@ window.YOUJIE_DATA = {
       badge: { zh: "JG-206 三合一清洗剂", en: "JG-206 3-in-1 Cleaner" },
       title: { zh: "压铸铝精密结构支架清洗前后对比", en: "Die-Cast Precision Bracket Cleaning Comparison" },
       desc: {
-        zh: "实拍对照（左：JG-206 处理后孔位与筋位洁净发亮；右：清洗前表面暗沉油渍，直接满足后续钝化及涂装要求）。",
-        en: "Right: Before cleaning (dull surface residues); Left: After JG-206 treatment (clean recesses & uniform brightness)."
+        zh: "实拍对照（左：清洗前表面暗沉油渍；右：JG-206 处理后孔位与筋位洁净发亮，直接满足后续钝化及涂装要求）。",
+        en: "Left: Before cleaning (dull oil & dark smut); Right: After JG-206 treatment (clean recesses & uniform brightness)."
       }
     },
     {

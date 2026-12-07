@@ -18,25 +18,27 @@
   <header class="cat-topbar">
     <div class="cat-top-row">
       <div class="cat-brand">
-        <a href="index.html" class="cat-back">← 官网首页</a>
+        <a href="index.html" class="cat-back" id="catBackLink">← 官网首页</a>
         <span class="cat-sep"></span>
         <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" class="cat-logo" />
-        <strong>2026 可翻页产品目录（47款全系列）</strong>
+        <strong id="catBrandTitle">2026 可翻页产品目录（47款全系列）</strong>
       </div>
 
       <div class="cat-search-group">
         <form id="catSearchForm" class="cat-search-form">
           <input type="text" id="catSearchInput" placeholder="输入型号/关键词跳转 (如 JG-206 / 脱漆)" autocomplete="off" />
-          <button type="submit">直达</button>
+          <button type="submit" id="catSearchBtn">直达</button>
         </form>
+        <button type="button" id="catLangBtn" class="cat-util-link">English</button>
         <button type="button" id="shareWechatCardBtn" class="cat-util-link" style="background:#3a688a;border-color:#4c869c;">🖼 微信分享卡片图</button>
-        <a href="ecard.html" class="cat-util-link">📱 电子名片</a>
-        <a href="catalog-brochure.html" class="cat-util-link">18P 画册</a>
-        <button type="button" class="cat-print-btn" id="catPrintBtn">打印</button>
+        <a href="ecard.html" class="cat-util-link" id="catEcardLink">📱 电子名片</a>
+        <a href="catalog-brochure.html" class="cat-util-link" id="catBrochureLink">18P 画册</a>
+        <button type="button" class="cat-print-btn" id="catPrintBtn">打印 / 导出 PDF</button>
       </div>
     </div>
 
     <nav class="cat-series-tabs" id="catSeriesTabs" aria-label="产品系列快速跳转"></nav>
+    <div class="cat-filter-bar" id="catFilterBar" aria-label="适用金属基材与明星筛选"></div>
   </header>
 
   <!-- Main Open-Book Flipbook Stage -->
@@ -64,6 +66,9 @@
     </div>
     <button type="button" id="btnNext" class="scrub-btn">下一页 ›</button>
   </footer>
+
+  <!-- Full-Catalog Printable Sheets (Hidden on Screen, Rendered for Print / Vector PDF) -->
+  <section class="cat-print-all" id="catPrintAll" aria-hidden="true"></section>
 
   <!-- Product Detail Modal (Matching Website Details) -->
   <div class="cat-modal-backdrop" id="catModalBackdrop" hidden>
