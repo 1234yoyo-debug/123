@@ -48,191 +48,6 @@
   --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Scrolltide Shaders Theme Presets */
-html[data-theme="cobalt-flow"] {
-  --navy-900: #040d21;
-  --navy-800: #00306e;
-  --navy-700: #1d4ed8;
-  --teal-600: #1d4ed8;
-  --teal-500: #2563eb;
-  --teal-100: #eff6ff;
-}
-
-html[data-theme="lagoon-mesh"] {
-  --navy-900: #03191e;
-  --navy-800: #005963;
-  --navy-700: #0d7480;
-  --teal-600: #00897b;
-  --teal-500: #00a39b;
-  --teal-100: #f0fdfa;
-}
-
-html[data-theme="cobalt-chrome"] {
-  --navy-900: #061430;
-  --navy-800: #0b46b5;
-  --navy-700: #1d63dc;
-  --teal-600: #0284c7;
-  --teal-500: #0ea5e9;
-  --teal-100: #f0f9ff;
-}
-
-html[data-theme="brushed-steel"] {
-  --navy-900: #0b0f17;
-  --navy-800: #1e293b;
-  --navy-700: #334155;
-  --teal-600: #475569;
-  --teal-500: #64748b;
-  --teal-100: #f1f5f9;
-}
-
-/* Halftone Cyan — Desaturated Editorial Edition (#F2F7FB / #24406B / #4C869C / #C97B9E) */
-html[data-theme="halftone-cyan"] {
-  --navy-900: #162642;
-  --navy-800: #24406b;
-  --navy-700: #3a688a;
-  --teal-600: #386e82;
-  --teal-500: #4c869c;
-  --teal-100: #eef5fa;
-  --bg-page: #f2f7fb;
-}
-
-html[data-theme="halftone-cyan"] .hero-section {
-  background: #f2f7fb;
-}
-
-html[data-theme="halftone-cyan"] .hero-telemetry-bar {
-  background: rgba(255, 255, 255, 0.88);
-  border-bottom: 1px solid rgba(36, 64, 107, 0.12);
-}
-
-html[data-theme="halftone-cyan"] .hero-telemetry-inner {
-  color: #334e73;
-}
-
-html[data-theme="halftone-cyan"] .hero-text-box,
-html[data-theme="halftone-cyan"] .hero-title {
-  color: #162642;
-}
-
-html[data-theme="halftone-cyan"] .hero-subtitle {
-  color: #475569;
-}
-
-html[data-theme="halftone-cyan"] .hero-badge {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(76, 134, 156, 0.38);
-  color: #24406b;
-  box-shadow: 0 3px 10px rgba(36, 64, 107, 0.08);
-}
-
-html[data-theme="halftone-cyan"] .hero-badge::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #c97b9e;
-  display: inline-block;
-}
-
-html[data-theme="halftone-cyan"] .hero-section .btn-outline-light {
-  color: #24406b;
-  border-color: rgba(36, 64, 107, 0.48);
-  background: rgba(255, 255, 255, 0.82);
-}
-
-html[data-theme="halftone-cyan"] .hero-section .btn-outline-light:hover {
-  background: #24406b;
-  color: #ffffff;
-}
-
-html[data-theme="halftone-cyan"] .section-white {
-  background-color: #ffffff;
-  background-image: radial-gradient(rgba(76, 134, 156, 0.14) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-html[data-theme="halftone-cyan"] .utility-dot {
-  background: #c97b9e;
-  box-shadow: 0 0 0 3px rgba(201, 123, 158, 0.24);
-}
-
-html[data-theme="halftone-cyan"] .star-pill,
-html[data-theme="halftone-cyan"] .product-badge-star {
-  background: #53708d;
-  color: #ffffff;
-}
-
-html[data-theme="halftone-cyan"] .hero-wipe-card {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(76, 134, 156, 0.28);
-  color: #162642;
-}
-
-html[data-theme="halftone-cyan"] .hero-copy-pill {
-  background: rgba(255, 255, 255, 0.78);
-  border-color: rgba(36, 64, 107, 0.22);
-  color: #334e73;
-}
-
-html[data-theme="halftone-cyan"] .hero-copy-pill.is-active {
-  background: #24406b;
-  border-color: #24406b;
-  color: #ffffff;
-}
-
-html[data-theme="halftone-cyan"] .wipe-tab {
-  background: #eef5fa;
-  color: #334e73;
-  border-color: rgba(76, 134, 156, 0.25);
-}
-
-html[data-theme="halftone-cyan"] .wipe-tab.is-active {
-  background: #24406b;
-  color: #ffffff;
-  border-color: #24406b;
-}
-
-/* Full-Site Halftone Cyan Propagation (All Inner Pages, Metrics & Footer) */
-html[data-theme="halftone-cyan"] .page-banner {
-  background:
-    radial-gradient(circle at 86% 18%, rgba(201, 123, 158, 0.14) 0%, transparent 40%),
-    radial-gradient(rgba(76, 134, 156, 0.14) 1.2px, transparent 1.2px),
-    linear-gradient(135deg, #ffffff 0%, #eef5fa 60%, #e1edf6 100%);
-  background-size: auto, 12px 12px, auto;
-  color: #162642;
-  border-bottom: 1px solid rgba(76, 134, 156, 0.22);
-}
-
-html[data-theme="halftone-cyan"] .page-banner h1 { color: #162642; }
-html[data-theme="halftone-cyan"] .page-banner p { color: #475e78; }
-html[data-theme="halftone-cyan"] .breadcrumb { color: #386e82; }
-html[data-theme="halftone-cyan"] .breadcrumb a:hover { color: #162642; }
-
-html[data-theme="halftone-cyan"] .metrics-band {
-  background:
-    radial-gradient(circle at 82% 24%, rgba(76, 134, 156, 0.34) 0%, transparent 45%),
-    radial-gradient(circle at 18% 82%, rgba(201, 123, 158, 0.20) 0%, transparent 40%),
-    linear-gradient(135deg, #162642 0%, #24406b 58%, #386e82 100%);
-}
-
-html[data-theme="halftone-cyan"] .star-card.is-hero-star {
-  background:
-    radial-gradient(circle at 84% 20%, rgba(201, 123, 158, 0.20) 0%, transparent 45%),
-    linear-gradient(155deg, #162642 0%, #24406b 65%, #3a688a 100%);
-}
-
-html[data-theme="halftone-cyan"] .site-footer {
-  background:
-    radial-gradient(circle at 88% 12%, rgba(76, 134, 156, 0.22) 0%, transparent 42%),
-    linear-gradient(180deg, #14223a 0%, #0f1b2e 100%);
-}
-
-html[data-theme="halftone-cyan"] .catalog-controls {
-  background: rgba(255, 255, 255, 0.94);
-  border-top-color: #24406b;
-  box-shadow: 0 10px 26px -18px rgba(22, 38, 66, 0.22);
-}
-
 /* Subtle Restrained Page-View & Section Entrance */
 @keyframes viewSlideIn {
   from { opacity: 0; transform: translateY(12px); }
@@ -541,34 +356,6 @@ a[href^="tel:"] {
 .utility-search-close:hover {
   background: rgba(255, 255, 255, 0.28);
   color: #ffffff;
-}
-
-.utility-theme-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-left: 10px;
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.theme-dot {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  padding: 0;
-  cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.theme-dot:hover {
-  transform: scale(1.16);
-}
-
-.theme-dot.is-active {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
-  transform: scale(1.14);
 }
 
 .lang-switch-btn {
@@ -1239,7 +1026,8 @@ a[href^="tel:"] {
 @media (max-width: 920px) {
   .hero-stage-grid {
     grid-template-columns: 1fr;
-    padding: 24px 0 30px;
+    padding-top: 24px;
+    padding-bottom: 30px;
     gap: 24px;
   }
 }
@@ -3529,6 +3317,10 @@ a[href^="tel:"] {
 }
 
 @media (max-width: 640px) {
+  body {
+    font-size: 13px;
+    line-height: 1.55;
+  }
   .container {
     padding-left: 16px;
     padding-right: 16px;
@@ -3539,9 +3331,11 @@ a[href^="tel:"] {
   }
   .utility-inner {
     justify-content: flex-end;
+    height: 36px;
+    min-height: 36px;
   }
   .utility-right {
-    gap: 6px;
+    gap: 8px;
   }
   .utility-btn,
   .utility-link,
@@ -3550,16 +3344,61 @@ a[href^="tel:"] {
     padding: 3px 4px;
     gap: 4px;
   }
-  .utility-theme-switcher {
-    gap: 4px;
-    padding-left: 6px;
-  }
-  .theme-dot {
-    width: 11px;
-    height: 11px;
-  }
   .lang-switch-btn {
-    padding-left: 6px;
+    padding-left: 8px;
+  }
+  .site-header .header-inner {
+    height: 58px;
+  }
+  .brand-logo-img {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-title {
+    font-size: 13.5px;
+  }
+  .brand-sub {
+    font-size: 9.5px;
+  }
+  .hero-stage-grid {
+    padding-top: 20px;
+    padding-bottom: 24px;
+    gap: 16px;
+    min-height: auto;
+  }
+  .hero-badge {
+    font-size: 10.5px;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    font-size: 20px;
+    line-height: 1.28;
+    margin-bottom: 8px;
+  }
+  .hero-subtitle {
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .hero-actions {
+    gap: 8px;
+  }
+  .hero-actions .btn {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+  .hero-wipe-card {
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .hero-wipe-head {
+    font-size: 10.5px;
+    margin-bottom: 8px;
+  }
+  .wipe-tab {
+    font-size: 10.5px;
+    padding: 4px 8px;
   }
   .wipe-corner-tag {
     font-size: 9.5px;
@@ -3579,12 +3418,10 @@ a[href^="tel:"] {
   .hero-telemetry-inner {
     font-size: 9.5px;
     gap: 8px;
-  }
-  .brand-title {
-    font-size: 14.5px;
+    min-height: 28px;
   }
   .hero-slider {
-    height: 430px;
+    height: 410px;
   }
   .hero-content-wrap {
     padding-left: 16px;
@@ -3593,24 +3430,47 @@ a[href^="tel:"] {
   .hero-scrim {
     background: linear-gradient(180deg, rgba(0, 22, 54, 0.86) 0%, rgba(0, 34, 80, 0.82) 100%);
   }
-  .hero-title {
-    font-size: 24px;
-  }
   .hero-arrow {
     display: none;
   }
   .section {
-    padding: 48px 0;
+    padding: 34px 0;
   }
   .section-header {
     flex-direction: column;
     align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+  .section-header-center {
+    margin-bottom: 24px;
+  }
+  .section-eyebrow {
+    font-size: 10px;
   }
   .section-header .btn {
     white-space: nowrap;
+    font-size: 12px;
+    padding: 7px 14px;
   }
   .section-title {
-    font-size: 23px;
+    font-size: 18.5px;
+  }
+  .section-desc {
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+  .page-banner {
+    padding: 26px 0 22px;
+  }
+  .page-banner h1 {
+    font-size: 20px;
+  }
+  .page-banner p {
+    font-size: 12.5px;
+  }
+  .breadcrumb {
+    font-size: 11px;
   }
   .star-grid,
   .series-grid,
@@ -3626,8 +3486,189 @@ a[href^="tel:"] {
   .industry-card {
     border-right: 1px solid var(--slate-200);
   }
+  .star-card {
+    padding: 16px;
+    gap: 10px;
+  }
+  .star-card-title {
+    font-size: 16px;
+  }
   .star-card.is-hero-star {
     grid-column: auto;
+    padding: 20px 18px;
+  }
+  .star-card.is-hero-star .star-card-title {
+    font-size: 18.5px;
+  }
+  .star-card-desc {
+    font-size: 12px;
+  }
+  .star-scope {
+    font-size: 11px;
+  }
+  .star-link-text {
+    font-size: 12px;
+  }
+  .series-card {
+    padding: 16px;
+    gap: 10px;
+  }
+  .series-title {
+    font-size: 15.5px;
+  }
+  .series-desc {
+    font-size: 12px;
+  }
+  .series-sub-tag {
+    font-size: 11px;
+  }
+  .substrate-bar-card {
+    padding: 18px 16px;
+  }
+  .substrate-bar-top h3 {
+    font-size: 16px;
+  }
+  .substrate-bar-top p {
+    font-size: 12px;
+  }
+  .substrate-pill-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  .filter-chip {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .product-card-visual {
+    height: 156px;
+  }
+  .product-card-visual img {
+    max-height: 136px;
+  }
+  .product-card-body {
+    padding: 12px 14px 14px;
+  }
+  .product-name {
+    font-size: 14.5px;
+  }
+  .product-scope-line {
+    font-size: 11px;
+  }
+  .product-summary {
+    font-size: 12px;
+  }
+  .product-card-foot {
+    font-size: 12px;
+  }
+  .industry-card {
+    padding: 16px;
+    min-height: 156px;
+  }
+  .industry-card h3 {
+    font-size: 15px;
+  }
+  .industry-card p {
+    font-size: 12px;
+  }
+  .case-img-wrap {
+    height: 186px;
+  }
+  .case-body {
+    padding: 13px 14px;
+  }
+  .case-body h3 {
+    font-size: 14px;
+  }
+  .case-body p {
+    font-size: 12px;
+  }
+  .metric-num {
+    font-size: 28px;
+  }
+  .metric-unit {
+    font-size: 12px;
+  }
+  .metric-label {
+    font-size: 11.5px;
+  }
+  .aftersales-col {
+    padding: 14px;
+  }
+  .aftersales-num {
+    font-size: 24px;
+  }
+  .aftersales-col h3 {
+    font-size: 14.5px;
+  }
+  .aftersales-col p {
+    font-size: 12px;
+  }
+  .sgs-meta-cell {
+    padding: 10px 12px;
+  }
+  .sgs-meta-cell strong {
+    font-size: 13px;
+  }
+  .sgs-summary-lead {
+    font-size: 12px;
+  }
+  .sgs-table {
+    font-size: 12px;
+  }
+  .solution-card {
+    padding: 18px 15px;
+  }
+  .solution-card h2 {
+    font-size: 17px;
+  }
+  .solution-card > p {
+    font-size: 12.5px;
+  }
+  .solution-step {
+    padding: 12px;
+  }
+  .solution-step h4 {
+    font-size: 13.5px;
+  }
+  .about-prose {
+    padding: 18px 15px;
+  }
+  .about-prose p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .timeline-card {
+    padding: 18px 15px;
+  }
+  .culture-card {
+    padding: 14px;
+  }
+  .culture-card h4 {
+    font-size: 14px;
+  }
+  .culture-card p {
+    font-size: 12px;
+  }
+  .contact-info-box,
+  .inquiry-form-card,
+  .contact-map-card {
+    padding: 16px;
+  }
+  .contact-info-box h2,
+  .inquiry-form-card h2 {
+    font-size: 16.5px;
+  }
+  .contact-value {
+    font-size: 13.5px;
+  }
+  .form-group label {
+    font-size: 12px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 13px;
+    padding: 8px 11px;
   }
   .form-grid {
     grid-template-columns: 1fr;
@@ -3638,12 +3679,40 @@ a[href^="tel:"] {
   .modal-header-band {
     flex-direction: column;
     align-items: flex-start;
+    padding: 18px;
+    gap: 14px;
+  }
+  .modal-title {
+    font-size: 19px;
+  }
+  .modal-subtitle {
+    font-size: 12.5px;
   }
   .modal-content-pad {
-    padding: 20px;
+    padding: 16px;
+  }
+  .modal-section-heading {
+    font-size: 14.5px;
+  }
+  .modal-features-list li {
+    font-size: 12.5px;
+  }
+  .spec-table {
+    font-size: 12px;
   }
   .spec-table th {
-    width: 115px;
+    width: 108px;
+  }
+  .footer-col h4 {
+    font-size: 14px;
+  }
+  .footer-desc,
+  .footer-links a,
+  .footer-contact-list {
+    font-size: 12px;
+  }
+  .footer-bottom {
+    font-size: 11px;
   }
 }
 
@@ -3652,11 +3721,8 @@ a[href^="tel:"] {
     padding-left: 10px;
     padding-right: 10px;
   }
-  #utilitySearchLabel {
-    display: none;
-  }
   .utility-right {
-    gap: 4px;
+    gap: 6px;
   }
 }
 
@@ -3777,12 +3843,6 @@ a[href^="tel:"] {
   font-weight: 800;
 }
 
-html[data-theme="halftone-cyan"] .liquid-menu .wipe-tab.is-active {
-  background: transparent;
-  border-color: transparent;
-  color: #162642;
-}
-
 .hero-wipe-card .liquid-menu {
   background: rgba(10, 24, 50, 0.48);
   border-color: rgba(255, 255, 255, 0.22);
@@ -3798,23 +3858,6 @@ html[data-theme="halftone-cyan"] .liquid-menu .wipe-tab.is-active {
 
 .hero-wipe-card .liquid-menu .wipe-tab.is-active {
   color: #ffffff;
-}
-
-html[data-theme="halftone-cyan"] .hero-wipe-card .liquid-menu {
-  background: rgba(241, 245, 249, 0.72);
-  border-color: rgba(76, 134, 156, 0.25);
-}
-
-html[data-theme="halftone-cyan"] .hero-wipe-card .liquid-menu .wipe-tab {
-  color: #334e73;
-}
-
-html[data-theme="halftone-cyan"] .hero-wipe-card .liquid-menu .wipe-tab:hover {
-  background: rgba(255, 255, 255, 0.55);
-}
-
-html[data-theme="halftone-cyan"] .hero-wipe-card .liquid-menu .wipe-tab.is-active {
-  color: #162642;
 }
 
 /* Effect 5: Bottom-Centered Icon-Only Floating Glass Dock */
@@ -4016,12 +4059,6 @@ html[data-theme="halftone-cyan"] .hero-wipe-card .liquid-menu .wipe-tab.is-activ
   border: 1px solid rgba(126, 242, 235, 0.28) !important;
 }
 
-html[data-theme="halftone-cyan"] .star-card.is-hero-star.glass-spotlight-card {
-  background:
-    radial-gradient(circle at 84% 20%, rgba(201, 123, 158, 0.24) 0%, transparent 45%),
-    linear-gradient(155deg, rgba(22, 38, 66, 0.92) 0%, rgba(36, 64, 107, 0.88) 65%, rgba(58, 104, 138, 0.86) 100%) !important;
-}
-
 .star-card.is-hero-star.glass-spotlight-card::before,
 .showcase-card.glass-spotlight-card::before {
   background: radial-gradient(
@@ -4201,15 +4238,6 @@ html[data-theme="halftone-cyan"] .star-card.is-hero-star.glass-spotlight-card {
         </span>
 
         <a href="mailto:" class="utility-link utility-email is-hidden" id="utilityEmailLink"></a>
-
-        <div class="utility-theme-switcher" id="themeSwitcher" title="切换 Scrolltide Shader 配色主题">
-          <button type="button" class="theme-dot is-active" data-set-theme="halftone-cyan" style="background:linear-gradient(135deg,#0B3D91 0%,#00A3D9 62%,#FF5CAE 100%)" aria-label="Halftone Cyan 配色" title="Halftone Cyan（蓝青粉半调光影）"></button>
-          <button type="button" class="theme-dot" data-set-theme="default" style="background:linear-gradient(135deg,#00306e,#00a39b)" aria-label="优洁经典配色" title="优洁经典（深蓝青绿）"></button>
-          <button type="button" class="theme-dot" data-set-theme="cobalt-flow" style="background:linear-gradient(135deg,#040d21,#2563eb)" aria-label="Cobalt Flow 配色" title="Cobalt Flow（钴蓝版画流体）"></button>
-          <button type="button" class="theme-dot" data-set-theme="lagoon-mesh" style="background:linear-gradient(135deg,#005963,#5eead4)" aria-label="Lagoon Mesh 配色" title="Lagoon Mesh（泻湖海玻璃）"></button>
-          <button type="button" class="theme-dot" data-set-theme="cobalt-chrome" style="background:linear-gradient(135deg,#0b46b5,#38bdf8)" aria-label="Cobalt Chrome 配色" title="Cobalt Chrome（钴蓝阳极金属）"></button>
-          <button type="button" class="theme-dot" data-set-theme="brushed-steel" style="background:linear-gradient(135deg,#1e293b,#94a3b8)" aria-label="Brushed Steel 配色" title="Brushed Steel（极简拉丝银灰）"></button>
-        </div>
 
         <button type="button" class="lang-switch-btn" id="langSwitchBtn" aria-label="Switch Language">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -6578,7 +6606,7 @@ window.YOUJIE_DATA = {
   const state = {
     lang: localStorage.getItem("youjie_lang") === "en" ? "en" : "zh",
     sgsLang: localStorage.getItem("youjie_lang") === "en" ? "en" : "zh",
-    theme: localStorage.getItem("youjie_theme_v3") || "halftone-cyan",
+    theme: "default",
     route: "home",
     slideIndex: 0,
     slideTimer: null,
@@ -6631,26 +6659,17 @@ window.YOUJIE_DATA = {
   ];
 
   const SHADER_THEMES = {
-    "halftone-cyan": { light: true, deep: "#EEF6FF", c1: "#0B3D91", c2: "#00A3D9", c3: "#FF5CAE" },
-    default: { deep: "#001d44", c1: "#00306e", c2: "#00a39b", c3: "#7ef2eb", dither: false },
-    "cobalt-flow": { deep: "#040d21", c1: "#00306e", c2: "#2563eb", c3: "#dbeafe", dither: true },
-    "lagoon-mesh": { deep: "#03191e", c1: "#005963", c2: "#00a39b", c3: "#99f6e4", dither: false },
-    "cobalt-chrome": { deep: "#061430", c1: "#0b46b5", c2: "#38bdf8", c3: "#ffffff", dither: false },
-    "brushed-steel": { deep: "#0b0f17", c1: "#1e293b", c2: "#64748b", c3: "#e2e8f0", dither: false }
+    default: { deep: "#001d44", c1: "#00306e", c2: "#00a39b", c3: "#7ef2eb", dither: false }
   };
 
-  function applyTheme(themeKey) {
-    const key = SHADER_THEMES[themeKey] ? themeKey : "halftone-cyan";
-    state.theme = key;
-    localStorage.setItem("youjie_theme_v3", key);
-    if (key === "default") {
-      document.documentElement.removeAttribute("data-theme");
-    } else {
-      document.documentElement.setAttribute("data-theme", key);
+  function applyTheme() {
+    state.theme = "default";
+    try {
+      localStorage.removeItem("youjie_theme_v3");
+    } catch (_) {
+      // Ignore storage errors
     }
-    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.setTheme === key);
-    });
+    document.documentElement.removeAttribute("data-theme");
   }
 
   const SERIES_ACCENT = {
@@ -8299,47 +8318,8 @@ window.YOUJIE_DATA = {
         return;
       }
       t += 0.016;
-      const th = SHADER_THEMES[state.theme] || SHADER_THEMES.default;
+      const th = SHADER_THEMES.default;
       const w = cv.width, h = cv.height;
-
-      if (state.theme === "halftone-cyan") {
-        // Halftone Cyan Shader — Desaturated Calm Editorial Edition
-        const baseGrad = ctx.createLinearGradient(0, 0, w, h);
-        baseGrad.addColorStop(0, "#FFFFFF");
-        baseGrad.addColorStop(0.55, "#F2F7FB");
-        baseGrad.addColorStop(1, "#E6F0F8");
-        ctx.fillStyle = baseGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Muted dusty-rose blush in top-right quadrant
-        const pinkGlow = ctx.createRadialGradient(w * 0.88, h * 0.14, 12, w * 0.88, h * 0.14, w * 0.34);
-        pinkGlow.addColorStop(0, "rgba(201, 123, 158, 0.18)");
-        pinkGlow.addColorStop(1, "rgba(201, 123, 158, 0)");
-        ctx.fillStyle = pinkGlow;
-        ctx.fillRect(0, 0, w, h);
-
-        // Desaturated halftone wave field
-        const step = 11;
-        for (let y = 5; y < h; y += step) {
-          for (let x = 5; x < w; x += step) {
-            const nx = x / w;
-            const ny = y / h;
-            const wave = Math.sin(nx * 4.8 + ny * 3.6 - t * 1.1) * 0.5 +
-                         Math.cos(nx * 2.5 - ny * 4.0 + t * 0.7) * 0.5;
-            const streak = Math.exp(-Math.pow((ny - (0.36 + nx * 0.32)) * 4.5, 2));
-            const density = Math.max(0, (wave * 0.45 + 0.55) * (0.28 + nx * 0.72) - streak * 0.75);
-            if (density > 0.14) {
-              const rad = Math.min(3.5, density * 3.6);
-              ctx.fillStyle = density > 0.68 ? "rgba(36, 64, 107, 0.36)" : "rgba(76, 134, 156, 0.34)";
-              ctx.beginPath();
-              ctx.arc(x, y, rad, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        }
-        state.shaderRaf = requestAnimationFrame(tick);
-        return;
-      }
 
       ctx.fillStyle = th.deep;
       ctx.fillRect(0, 0, w, h);
@@ -9243,13 +9223,6 @@ window.YOUJIE_DATA = {
           }
         }
       }
-    });
-
-    // Scrolltide Theme Switcher
-    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyTheme(btn.dataset.setTheme);
-      });
     });
 
     // Language toggle

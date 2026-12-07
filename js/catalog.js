@@ -1,5 +1,5 @@
 /**
- * 优洁新材 · 网页同款双语可翻页产品目录 (6大系列 · 47款 JG 配方)
+ * 优洁新材 · 网页同款双语可翻页产品目录 (V7 详参版 + 精准多级导航)
  */
 (function () {
   "use strict";
@@ -13,6 +13,7 @@
   let highlightedProductId = "";
   let pages = [];
   let seriesStartPage = {};
+  let seriesEndPage = {};
 
   function esc(str) {
     return String(str || "")
@@ -33,6 +34,26 @@
     return s ? t(s.name) : id;
   }
 
+  function getSubSeriesLabel(p) {
+    const s = DATA.series.find((x) => x.id === p.series);
+    if (!s || !s.subSeries) return "";
+    const sub = s.subSeries.find((x) => x.id === p.subSeries);
+    return sub ? t(sub.name) : "";
+  }
+
+  function getSolutionForSeries(seriesId) {
+    const map = {
+      "degreasing-powder": "sol-steel",
+      "degreasing-liquid": "sol-aluminum",
+      "functional": "sol-zinc-copper",
+      "protective": "sol-steel",
+      "paint-stripper": "sol-stripping",
+      "auxiliary": "sol-steel"
+    };
+    const solId = map[seriesId] || "sol-steel";
+    return (DATA.solutions || []).find((x) => x.id === solId) || (DATA.solutions && DATA.solutions[0]);
+  }
+
   function getFilteredProducts(filterKey) {
     if (filterKey === "star") return DATA.products.filter((p) => p.isStar);
     if (filterKey !== "all") return DATA.products.filter((p) => p.substrates.includes(filterKey));
@@ -42,6 +63,7 @@
   function buildPagesList(filterKey) {
     const list = [];
     const startMap = {};
+    const endMap = {};
     const source = getFilteredProducts(filterKey);
 
     if (filterKey === "all") {
@@ -55,20 +77,22 @@
       startMap[s.id] = list.length;
       const perPage = 4;
       for (let i = 0; i < prods.length; i += perPage) {
+        const chunk = prods.slice(i, i + perPage);
         list.push({
           type: "series",
           seriesId: s.id,
           seriesObj: s,
-          chunk: prods.slice(i, i + perPage),
+          chunk,
           subPage: Math.floor(i / perPage) + 1,
           totalSubPages: Math.ceil(prods.length / perPage),
           title: `${s.code} ${t(s.name)}`
         });
       }
+      endMap[s.id] = list.length - 1;
     });
 
     list.push({ type: "back", seriesId: "back", title: lang === "zh" ? "SGS认证与联系" : "SGS & Contact" });
-    return { list, startMap };
+    return { list, startMap, endMap };
   }
 
   function isDesktopSpread() {
@@ -85,7 +109,103 @@
       : pages.length - 1;
   }
 
-  function renderLeaf(pageIdx, pageList, startMap, isPrint) {
+  function getVisibleIndices() {
+    return isDesktopSpread() && cursor + 1 < pages.length ? [cursor, cursor + 1] : [cursor];
+  }
+
+  function getPageShortSpan(pageIdx, pageObj) {
+    const pNum = "P" + String(pageIdx + 1).padStart(2, "0");
+    if (!pageObj) return pNum;
+    if (pageObj.type === "cover") return `${pNum} · ${lang === "zh" ? "目录封面" : "Cover"}`;
+    if (pageObj.type === "toc") return `${pNum} · ${lang === "zh" ? "6大系列总索引" : "6-Series Index"}`;
+    if (pageObj.type === "back") return `${pNum} · ${lang === "zh" ? "SGS环保 & 售后服务" : "SGS & Contact"}`;
+    const first = pageObj.chunk[0]?.code || "";
+    const last = pageObj.chunk[pageObj.chunk.length - 1]?.code || "";
+    const span = first === last ? first : `${first} ~ ${last}`;
+    return `${pNum} · ${pageObj.seriesObj.code} ${t(pageObj.seriesObj.shortName)} (${span})`;
+  }
+
+  function renderDetailedCard(prod, isPrint) {
+    const zh = lang === "zh";
+    const subLabel = getSubSeriesLabel(prod);
+    const feats = (prod.features && prod.features[lang]) || [];
+    const packShort = t(prod.packaging);
+    const imgLoadingAttr = isPrint ? "" : ' loading="lazy"';
+
+    return `
+      <article class="cat-prod-card ${prod.isStar ? "is-star" : ""} ${highlightedProductId === prod.id ? "is-highlighted" : ""}" data-open-prod="${esc(prod.id)}" data-prod-id="${esc(prod.id)}">
+        <div class="cpc-top">
+          <div class="cpc-img"><img src="${esc(prod.image)}" alt="${esc(prod.code)}"${imgLoadingAttr} /></div>
+          <div class="cpc-head-meta">
+            <div class="cpc-code-row">
+              <span class="cpc-code">${esc(prod.code)}</span>
+              ${prod.isStar ? `<span class="cpc-star">★ ${zh ? "明星主力" : "Flagship"}</span>` : ""}
+              ${prod.sgsReportNo ? `<span class="cpc-sgs">SGS RoHS ✓</span>` : ""}
+              ${subLabel ? `<span class="cpc-subseries">${esc(subLabel)}</span>` : ""}
+              <span class="cpc-form-tag">${prod.form === "powder" ? (zh ? "粉剂" : "Powder") : (zh ? "液剂" : "Liquid")}</span>
+            </div>
+            <div class="cpc-name">${esc(t(prod.name))}</div>
+            <div class="cpc-en">${esc(zh ? prod.name.en : prod.name.zh)}</div>
+          </div>
+        </div>
+
+        <p class="cpc-summary">${esc(t(prod.summary))}</p>
+
+        ${feats.length ? `
+          <ul class="cpc-features">
+            ${feats.map((f) => `<li>${esc(f)}</li>`).join("")}
+          </ul>
+        ` : ""}
+
+        <div class="cpc-specs">
+          <div class="cpc-spec-row"><span>${zh ? "适用基材" : "Scope"}</span><strong>${esc(t(prod.scope))}</strong></div>
+          <div class="cpc-spec-row"><span>${zh ? "工艺参考" : "Process"}</span><strong>${esc(t(prod.processNote))}</strong></div>
+          <div class="cpc-spec-row"><span>${zh ? "协同搭配" : "Pairing"}</span><strong>${esc(t(prod.pairing))}</strong></div>
+          <div class="cpc-spec-row"><span>${zh ? "包装规格" : "Package"}</span><strong>${esc(packShort)}</strong></div>
+          ${prod.multiScenarioNote ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "一剂多用" : "Dual Use"}</span><strong>${esc(t(prod.multiScenarioNote))}</strong></div>` : ""}
+          ${prod.sgsReportNo ? `<div class="cpc-spec-row is-highlight"><span>${zh ? "SGS认证" : "SGS RoHS"}</span><strong>${zh ? `符合 EU RoHS 2.0 (${esc(prod.sgsReportNo)})` : `Compliant (${esc(prod.sgsReportNo)})`}</strong></div>` : ""}
+        </div>
+
+        <div class="cpc-foot">
+          <span>${esc(prod.substrates.map(getSubstrateLabel).join(" / "))}</span>
+          <span>${zh ? "查看详参 / 复制咨询 →" : "Full Specs / Copy →"}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderSeriesGuideBox(seriesObj) {
+    const zh = lang === "zh";
+    const sol = getSolutionForSeries(seriesObj.id);
+    if (!sol) return "";
+    return `
+      <div class="leaf-series-guide">
+        <div class="lsg-head">
+          <div>
+            <span class="lsg-eyebrow">${zh ? "PROCESS SYNERGY & SELECTION GUIDE · 工艺衔接与试样指南" : "PROCESS SYNERGY & SELECTION GUIDE"}</span>
+            <h4>${esc(t(sol.title))}</h4>
+          </div>
+          <span class="lsg-badge">${esc(t(sol.badge))}</span>
+        </div>
+        <p class="lsg-desc">${esc(t(sol.desc))}</p>
+        <div class="lsg-steps">
+          ${sol.steps.map((st) => `
+            <div class="lsg-step">
+              <span class="lsg-step-num">STEP ${esc(st.step)}</span>
+              <strong>${esc(t(st.title))}</strong>
+              <div class="lsg-codes">${st.codes.map((c) => `<span class="lsg-code-tag">${esc(c)}</span>`).join("")}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="lsg-foot">
+          <span>${zh ? `免费来件试样与槽液参数调校：技术范先生 ${esc(DATA.contact.techContact.phone)}（随叫随到）` : `Free sample trials & bath tuning: Mr. Fan ${esc(DATA.contact.techContact.phone)}`}</span>
+          <span>${zh ? `整体业务：刘小姐 ${esc(DATA.contact.businessContact.phone)}` : `Sales: Ms. Liu ${esc(DATA.contact.businessContact.phone)}`}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLeaf(pageIdx, pageList, startMap, endMap, isPrint) {
     const p = pageList[pageIdx];
     const zh = lang === "zh";
     if (!p) {
@@ -99,24 +219,49 @@
     }
 
     if (p.type === "cover") {
+      const stars = ["JG-861", "JG-865", "JG-204", "JG-102", "JG-105"];
       return `
         <div class="leaf-cover">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" style="height:40px;background:rgba(255,255,255,0.96);padding:5px 10px;border-radius:8px;" />
-              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#9ee0ee;">EDITION 2026</span>
+              <span style="font-family:ui-monospace,monospace;font-size:12px;color:#9ee0ee;">EDITION 2026 · EST. 2007</span>
             </div>
-            <h1>${zh ? "优洁新材<br/>2026 产品目录手册" : "Youjie New Materials<br/>2026 Product Catalog"}</h1>
+            <h1>${zh ? "优洁新材<br/>2026 全系列产品技术目录" : "Youjie New Materials<br/>2026 Technical Product Catalog"}</h1>
             <p>${zh
-              ? "同步官网 6 大系列共 47 款成熟 JG 工业清洗、抛光钝化、环保脱漆与皮膜保护助剂，点击任意产品卡即可查看详细选型参数。"
-              : "Full 47-product JG lineup across 6 core series—degreasing, polishing, passivation, paint stripping, and phosphating aids."}</p>
+              ? "全面收录 6 大系列共 47 款成熟 JG 工业表面处理配方——涵盖除油粉、液体除油剂、抛光脱膜剂、钝化保护剂、涂装脱漆剂与皮膜助剂，逐款提供工艺参数、适用基材与配套建议。"
+              : "Complete technical reference for 47 proven JG surface treatment formulations across 6 series—including process notes, substrate scope, pairings, and packaging specs."}</p>
+            <div class="cover-kpi-row">
+              <div class="cover-kpi"><strong>2007</strong><span>${zh ? "年始创积淀" : "Founded"}</span></div>
+              <div class="cover-kpi"><strong>6</strong><span>${zh ? "大产品系列" : "Core Series"}</span></div>
+              <div class="cover-kpi"><strong>47</strong><span>${zh ? "款成熟配方" : "Formulations"}</span></div>
+              <div class="cover-kpi"><strong>RoHS</strong><span>${zh ? "SGS 欧标合规" : "SGS Compliant"}</span></div>
+            </div>
           </div>
-          <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.2);">
-            <img src="assets/images/company-warehouse.jpg" alt="${zh ? "仓储中心" : "Finished Goods Storage"}" style="width:100%;height:${isPrint ? "280px" : "190px"};object-fit:cover;" />
+
+          <div class="cover-photo-box">
+            <img src="assets/images/company-warehouse.jpg" alt="${zh ? "仓储中心" : "Finished Goods Storage"}" />
+            <div class="cover-photo-cap">
+              <span>${zh ? "标准化现货仓储 · 东莞常平司马环保工业路5号10栋403" : "Changping Standardized Storage · Ready Dispatch"}</span>
+              <strong>JG-SERIES (47)</strong>
+            </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            ${isPrint ? `<span style="font-size:13px;color:#a9dbe6;font-weight:700;">EST. 2007 · ${esc(t(DATA.company.tagline))}</span>` : `<button type="button" class="cover-start-btn" data-jump-series="degreasing-powder">${zh ? "翻开 01 除油粉系列 →" : "Open 01 Powders →"}</button>`}
-            <span style="font-size:12px;color:#cfe4f0;">${zh ? "范先生" : "Mr. Fan"} ${esc(DATA.contact.techContact.phone)} · ${zh ? "刘小姐" : "Ms. Liu"} ${esc(DATA.contact.businessContact.phone)}</span>
+
+          <div class="cover-star-strip">
+            <span class="cover-star-lbl">${zh ? "五大明星主力直达：" : "Flagships:"}</span>
+            ${stars.map((code) => {
+              const prod = DATA.products.find((x) => x.code === code);
+              return isPrint
+                ? `<span class="cover-star-pill">★ ${esc(code)} ${esc(prod ? t(prod.name) : "")}</span>`
+                : `<button type="button" class="cover-star-pill" data-jump-prod="${esc(prod ? prod.id : "")}">★ ${esc(code)} ${esc(prod ? t(prod.name) : "")}</button>`;
+            }).join("")}
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.18);padding-top:12px;">
+            ${isPrint
+              ? `<span style="font-size:12.5px;color:#a9dbe6;font-weight:700;">${esc(t(DATA.company.tagline))}</span>`
+              : `<button type="button" class="cover-start-btn" data-jump-series="degreasing-powder">${zh ? "翻开 01 除油粉系列 →" : "Open 01 Powders →"}</button>`}
+            <span style="font-size:12px;color:#cfe4f0;">${zh ? "技术范先生" : "Tech Mr. Fan"} ${esc(DATA.contact.techContact.phone)} · ${zh ? "业务刘小姐" : "Sales Ms. Liu"} ${esc(DATA.contact.businessContact.phone)}</span>
           </div>
         </div>
       `;
@@ -126,25 +271,49 @@
       return `
         <div>
           <div class="leaf-head">
-            <span class="leaf-head-title">${zh ? "全系列分类导览（点击直达）" : "6-Series Index (Click to Jump)"}</span>
+            <span class="leaf-head-title">${zh ? "全系列精准导航索引（共 47 款 · 点击直达）" : "Complete 47-Model Directory Index (Click to Jump)"}</span>
             <span class="leaf-head-sub">P.02 / INDEX</span>
           </div>
           <div class="toc-grid-6">
             ${DATA.series.map((s) => {
-              const cnt = DATA.products.filter((x) => x.series === s.id).length;
+              const prods = DATA.products.filter((x) => x.series === s.id);
+              const sp = startMap[s.id];
+              const ep = endMap[s.id];
+              const pageBadge = sp === ep ? `P${String(sp + 1).padStart(2, "0")}` : `P${String(sp + 1).padStart(2, "0")}–P${String(ep + 1).padStart(2, "0")}`;
               return `
-                <button type="button" class="toc-series-tile" data-jump-series="${s.id}">
-                  <span style="font-family:ui-monospace,monospace;color:#3a688a;font-weight:900;">${esc(s.code)} · ${cnt}${zh ? " 款" : " Items"}</span>
-                  <strong>${esc(t(s.name))}</strong>
-                  <span>${esc(t(s.desc))}</span>
-                </button>
+                <div class="toc-series-tile">
+                  <div class="toc-tile-top">
+                    <button type="button" class="toc-series-link" data-jump-series="${s.id}">
+                      <span style="font-family:ui-monospace,monospace;color:#3a688a;font-weight:900;">${esc(s.code)} · ${prods.length}${zh ? " 款" : " Items"}</span>
+                      <strong>${esc(t(s.name))}</strong>
+                    </button>
+                    <span class="toc-page-pill">${pageBadge}</span>
+                  </div>
+                  <p class="toc-series-desc">${esc(t(s.desc))}</p>
+                  <div class="toc-model-chips">
+                    ${prods.map((m) => isPrint
+                      ? `<span class="toc-m-chip ${m.isStar ? "is-star" : ""}">${esc(m.code)}${m.isStar ? "★" : ""}</span>`
+                      : `<button type="button" class="toc-m-chip ${m.isStar ? "is-star" : ""}" data-jump-prod="${esc(m.id)}" title="${esc(t(m.name))}">${esc(m.code)}${m.isStar ? "★" : ""}</button>`
+                    ).join("")}
+                  </div>
+                </div>
               `;
             }).join("")}
           </div>
+
+          <div class="toc-substrate-strip">
+            <span class="tss-title">${zh ? "按金属基材快速筛选：" : "Filter by Substrate:"}</span>
+            <div class="tss-pills">
+              ${DATA.substrates.map((sb) => isPrint
+                ? `<span class="tss-pill">${esc(t(sb.name))}</span>`
+                : `<button type="button" class="tss-pill" data-apply-filter="${esc(sb.id)}">${esc(t(sb.name))}</button>`
+              ).join("")}
+            </div>
+          </div>
         </div>
         <div class="leaf-foot">
-          <span>${zh ? "优洁新材 · 与官网分类规格实时同步" : "Youjie New Materials · Synced with Official Portfolio"}</span>
-          <span>${zh ? "点击系列即可快速翻页" : "Select any series to jump"}</span>
+          <span>${zh ? "点击左侧导航栏、型号胶囊或基材标签均可精准定位" : "Click any model chip, series, or substrate tag to jump"}</span>
+          <span>P.02 / ${String(pageList.length).padStart(2, "0")}</span>
         </div>
       `;
     }
@@ -155,37 +324,56 @@
         ? `<br/><strong>${zh ? "企业邮箱：" : "Email: "}</strong>${esc(DATA.contact.email)}`
         : "";
       const qrBox = DATA.contact.wechatQrImage
-        ? `<img src="${esc(DATA.contact.wechatQrImage)}" alt="WeChat QR" style="width:66px;height:66px;border-radius:6px;border:1px solid #dbe4ee;" />`
-        : `<img src="assets/images/qr-catalog.png" alt="目录二维码" style="width:66px;height:66px;border-radius:6px;border:1px solid #dbe4ee;" />`;
+        ? `<img src="${esc(DATA.contact.wechatQrImage)}" alt="WeChat QR" style="width:68px;height:68px;border-radius:6px;border:1px solid #dbe4ee;" />`
+        : `<img src="assets/images/qr-catalog.png" alt="目录二维码" style="width:68px;height:68px;border-radius:6px;border:1px solid #dbe4ee;" />`;
       return `
-        <div>
+        <div class="back-leaf-body">
           <div class="leaf-head">
-            <span class="leaf-head-title">${zh ? "SGS RoHS 2.0 检测 & 双线联络" : "SGS RoHS 2.0 & Contact Us"}</span>
+            <span class="leaf-head-title">${zh ? "SGS 环保合规 · 售后服务与联络" : "SGS RoHS 2.0 · Service & Contact"}</span>
             <span class="leaf-head-sub">BACK COVER</span>
           </div>
-          <div style="background:#eaf6f3;border:1px solid rgba(22,101,91,0.25);border-radius:12px;padding:13px 15px;margin-bottom:12px;">
-            <strong style="color:#16655b;font-size:14.5px;">✓ ${zh ? "SGS EU RoHS 2.0 十项全部符合欧标 (Compliant)" : "SGS EU RoHS 2.0 Compliant (10/10 Pass)"}</strong>
-            <div style="font-size:12.5px;color:#2c435c;margin-top:4px;">${zh
-              ? `报告编号：${esc(sgs.reportNo)} · 9项未检出(ND)，六价铬 25 mg/kg 远低于 1000 mg/kg 限值`
-              : `Report No.: ${esc(sgs.reportNo)} · 9 items ND, Cr(VI) 25 mg/kg (limit 1000 mg/kg)`}</div>
+
+          <div style="background:#eaf6f3;border:1px solid rgba(22,101,91,0.25);border-radius:10px;padding:10px 13px;margin-bottom:10px;">
+            <strong style="color:#16655b;font-size:13.5px;">✓ ${zh ? "SGS EU RoHS 2.0 十项全部符合欧标 (Compliant)" : "SGS EU RoHS 2.0 Compliant (10/10 Pass)"}</strong>
+            <div style="font-size:11.8px;color:#2c435c;margin-top:3px;">${zh
+              ? `报告编号：${esc(sgs.reportNo)} · 核验码：${esc(sgs.verifyCode)} · 9项未检出(ND)，六价铬 25 mg/kg 远低于 1000 mg/kg 限值`
+              : `Report No.: ${esc(sgs.reportNo)} · Verify: ${esc(sgs.verifyCode)} · 9 items ND, Cr(VI) 25 mg/kg (limit 1000 mg/kg)`}</div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:9px;">
-            <a href="tel:${esc(DATA.contact.techContact.phone)}" style="text-decoration:none;background:#f4f8fb;border:1px solid #dbe4ee;border-left:4px solid #24406b;border-radius:12px;padding:12px 15px;color:#0f2136;">
-              <div style="font-size:12px;color:#526a82;">${zh ? "产品技术 / 售后支持（随叫随到）" : "Technical & After-Sales Support"}</div>
-              <strong style="font-size:19px;color:#162642;">${zh ? "范先生" : "Mr. Fan"} · ${esc(DATA.contact.techContact.phone)}</strong>
-            </a>
-            <a href="tel:${esc(DATA.contact.businessContact.phone)}" style="text-decoration:none;background:#f4f8fb;border:1px solid #dbe4ee;border-left:4px solid #3a688a;border-radius:12px;padding:12px 15px;color:#0f2136;">
-              <div style="font-size:12px;color:#526a82;">${zh ? "整体业务 / 商务合作（报价对接）" : "Business & Account Inquiries"}</div>
-              <strong style="font-size:19px;color:#24406b;">${zh ? "刘小姐" : "Ms. Liu"} · ${esc(DATA.contact.businessContact.phone)}</strong>
-            </a>
-            <div style="background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#2c435c;display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <div>
-                <strong>${zh ? "公司地址：" : "Address: "}</strong>${esc(t(DATA.company.address))}<br/>
-                <strong>${zh ? "核心宗旨：" : "Tenet: "}</strong>${esc(t(DATA.company.culture[3].content))}${emailLine}
+
+          <div class="back-pillars-grid">
+            ${DATA.afterSales.pillars.map((pl) => `
+              <div class="back-pillar-card">
+                <div class="bpc-top"><span>${esc(pl.num)}</span><strong>${esc(t(pl.title))}</strong></div>
+                <p>${esc(t(pl.desc))}</p>
               </div>
-              <div style="text-align:center;flex-shrink:0;">
+            `).join("")}
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;">
+            <a href="tel:${esc(DATA.contact.techContact.phone)}" style="text-decoration:none;background:#f4f8fb;border:1px solid #dbe4ee;border-left:4px solid #24406b;border-radius:10px;padding:10px 12px;color:#0f2136;">
+              <div style="font-size:11.5px;color:#526a82;">${zh ? "产品技术 / 售后支持（随叫随到）" : "Technical & After-Sales"}</div>
+              <strong style="font-size:17px;color:#162642;">${zh ? "范先生" : "Mr. Fan"} · ${esc(DATA.contact.techContact.phone)}</strong>
+            </a>
+            <a href="tel:${esc(DATA.contact.businessContact.phone)}" style="text-decoration:none;background:#f4f8fb;border:1px solid #dbe4ee;border-left:4px solid #3a688a;border-radius:10px;padding:10px 12px;color:#0f2136;">
+              <div style="font-size:11.5px;color:#526a82;">${zh ? "整体业务 / 商务合作（报价对接）" : "Business & Inquiries"}</div>
+              <strong style="font-size:17px;color:#24406b;">${zh ? "刘小姐" : "Ms. Liu"} · ${esc(DATA.contact.businessContact.phone)}</strong>
+            </a>
+          </div>
+
+          <div style="background:#fff;border:1px solid #dbe4ee;border-radius:10px;padding:10px 13px;font-size:12px;color:#2c435c;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;">
+            <div>
+              <strong>${zh ? "公司全称：" : "Company: "}</strong>${esc(t(DATA.company.name))}<br/>
+              <strong>${zh ? "公司地址：" : "Address: "}</strong>${esc(t(DATA.company.address))}<br/>
+              <strong>${zh ? "核心宗旨：" : "Tenet: "}</strong>${esc(t(DATA.company.culture[3].content))}${emailLine}
+            </div>
+            <div style="display:flex;gap:10px;flex-shrink:0;">
+              <div style="text-align:center;">
                 ${qrBox}
-                <div style="font-size:10px;color:#526a82;margin-top:2px;">${zh ? "扫码翻阅目录" : "Scan Catalog"}</div>
+                <div style="font-size:10px;color:#526a82;margin-top:2px;">${zh ? "扫码看目录" : "Catalog QR"}</div>
+              </div>
+              <div style="text-align:center;">
+                <img src="assets/images/qr-brochure.png" alt="18P画册二维码" style="width:68px;height:68px;border-radius:6px;border:1px solid #dbe4ee;" />
+                <div style="font-size:10px;color:#526a82;margin-top:2px;">${zh ? "18P电子画册" : "18P Brochure"}</div>
               </div>
             </div>
           </div>
@@ -198,40 +386,25 @@
     }
 
     const s = p.seriesObj;
-    const imgLoadingAttr = isPrint ? "" : ' loading="lazy"';
+    const modelRangeText = p.chunk.map((x) => x.code).join(" · ");
+    const needsGuide = p.chunk.length < 4;
+
     return `
-      <div>
+      <div class="series-leaf-body">
         <div class="leaf-head">
-          <span class="leaf-head-title">${esc(s.code)} ${esc(t(s.name))}</span>
+          <div>
+            <span class="leaf-head-title">${esc(s.code)} ${esc(t(s.name))}</span>
+            <div class="leaf-context-sub">${esc(t(s.desc))} · <strong>${zh ? "本页型号：" : "Models: "}${esc(modelRangeText)}</strong></div>
+          </div>
           <span class="leaf-head-sub">SECTION ${p.subPage} / ${p.totalSubPages}</span>
         </div>
         <div class="leaf-prod-grid">
-          ${p.chunk.map((prod) => `
-            <article class="cat-prod-card ${prod.isStar ? "is-star" : ""} ${highlightedProductId === prod.id ? "is-highlighted" : ""}" data-open-prod="${esc(prod.id)}">
-              <div>
-                <div class="cpc-top">
-                  <div class="cpc-img"><img src="${esc(prod.image)}" alt="${esc(prod.code)}"${imgLoadingAttr} /></div>
-                  <div>
-                    <div class="cpc-code-row">
-                      <span class="cpc-code">${esc(prod.code)}</span>
-                      ${prod.isStar ? `<span class="cpc-star">★ ${zh ? "明星" : "Star"}</span>` : ""}
-                      ${prod.sgsReportNo ? `<span class="cpc-sgs">RoHS ✓</span>` : ""}
-                    </div>
-                    <div class="cpc-name">${esc(t(prod.name))}</div>
-                  </div>
-                </div>
-                <p class="cpc-summary" style="margin:8px 0 0;">${esc(t(prod.summary))}</p>
-              </div>
-              <div class="cpc-foot">
-                <span>${prod.form === "powder" ? (zh ? "粉剂" : "Powder") : (zh ? "液剂" : "Liquid")} · ${esc(prod.substrates.slice(0, 2).map(getSubstrateLabel).join("/"))}</span>
-                <span>${zh ? "查看详情 →" : "Specs →"}</span>
-              </div>
-            </article>
-          `).join("")}
+          ${p.chunk.map((prod) => renderDetailedCard(prod, isPrint)).join("")}
         </div>
+        ${needsGuide ? renderSeriesGuideBox(s) : ""}
       </div>
       <div class="leaf-foot">
-        <span>${esc(t(s.name))} · ${zh ? "点击卡片可查看详细工艺参数" : "Tap any card for process specs"}</span>
+        <span>${esc(t(s.name))} · ${zh ? "技术范先生 15899949515 · 业务刘小姐 13929218579" : "Tech 15899949515 · Sales 13929218579"}</span>
         <span>P.${String(pageIdx + 1).padStart(2, "0")} / ${String(pageList.length).padStart(2, "0")}</span>
       </div>
     `;
@@ -242,8 +415,93 @@
     if (!container) return;
     const full = buildPagesList("all");
     container.innerHTML = full.list
-      .map((_, idx) => `<article class="cat-print-sheet">${renderLeaf(idx, full.list, full.startMap, true)}</article>`)
+      .map((_, idx) => `<article class="cat-print-sheet">${renderLeaf(idx, full.list, full.startMap, full.endMap, true)}</article>`)
       .join("");
+  }
+
+  function renderNavTree() {
+    const tree = document.getElementById("catNavTree");
+    if (!tree) return;
+    const zh = lang === "zh";
+    const visible = new Set(getVisibleIndices());
+
+    const groups = [];
+    let currentGroup = null;
+    pages.forEach((pg, idx) => {
+      const key = pg.seriesId;
+      if (!currentGroup || currentGroup.key !== key) {
+        currentGroup = {
+          key,
+          title:
+            pg.type === "cover"
+              ? (zh ? "封面 · 品牌概览" : "Cover")
+              : pg.type === "toc"
+              ? (zh ? "总索引 · 47款导航" : "Index")
+              : pg.type === "back"
+              ? (zh ? "SGS认证 · 售后联络" : "SGS & Contact")
+              : `${pg.seriesObj.code} ${t(pg.seriesObj.name)}`,
+          items: []
+        };
+        groups.push(currentGroup);
+      }
+      currentGroup.items.push({ pg, idx });
+    });
+
+    tree.innerHTML = groups
+      .map((g) => {
+        const isGroupActive = g.items.some((it) => visible.has(it.idx));
+        return `
+          <div class="nav-tree-group ${isGroupActive ? "is-active-group" : ""}">
+            <div class="nav-tree-group-title">${esc(g.title)}</div>
+            ${g.items
+              .map(({ pg, idx }) => {
+                const isPgActive = visible.has(idx);
+                const pCode = "P" + String(idx + 1).padStart(2, "0");
+                const subLabel =
+                  pg.type === "series"
+                    ? `${pg.chunk[0].code}${pg.chunk.length > 1 ? `~${pg.chunk[pg.chunk.length - 1].code}` : ""}`
+                    : pg.title;
+                return `
+                  <div class="nav-tree-page ${isPgActive ? "is-active" : ""}">
+                    <button type="button" class="nav-page-btn" data-nav-page="${idx}">
+                      <span class="nav-pnum">${pCode}</span>
+                      <span class="nav-plabel">${esc(subLabel)}</span>
+                    </button>
+                    ${pg.type === "series" ? `
+                      <div class="nav-model-row">
+                        ${pg.chunk
+                          .map((m) => `<button type="button" class="nav-m-pill ${highlightedProductId === m.id ? "is-current-m" : ""} ${m.isStar ? "is-star" : ""}" data-jump-prod="${esc(m.id)}" title="${esc(t(m.name))}">${esc(m.code)}${m.isStar ? "★" : ""}</button>`)
+                          .join("")}
+                      </div>
+                    ` : ""}
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      })
+      .join("");
+
+    tree.querySelectorAll("[data-nav-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        highlightedProductId = "";
+        jumpToPage(Number(btn.dataset.navPage));
+        closeMobileNavDrawer();
+      });
+    });
+
+    tree.querySelectorAll("[data-jump-prod]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        jumpToProductById(btn.dataset.jumpProd, false);
+        closeMobileNavDrawer();
+      });
+    });
+
+    const activeRow = tree.querySelector(".nav-tree-page.is-active");
+    if (activeRow) {
+      activeRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
   }
 
   function triggerFlipAnim(dir) {
@@ -260,9 +518,12 @@
     document.title = zh
       ? "优洁新材 · 网页同款可翻页产品目录（6大系列 · 47款 JG 配方）"
       : "Youjie New Materials · Interactive Flipbook Catalog (47 JG Formulas)";
+    document.getElementById("catNavToggleBtn").textContent = zh ? "📑 精准目录" : "📑 Directory";
+    document.getElementById("catNavHeadTitle").textContent = zh ? "精准目录导航" : "Exact Directory";
+    document.getElementById("catNavHeadSub").textContent = zh ? "点击页码或型号直达所在页" : "Jump to exact page or model";
     document.getElementById("catBackLink").textContent = zh ? "← 官网首页" : "← Website";
     document.getElementById("catBrandTitle").textContent = zh ? "2026 可翻页产品目录（47款全系列）" : "2026 Flipbook Catalog (47 Models)";
-    document.getElementById("catSearchInput").placeholder = zh ? "输入型号/关键词跳转 (如 JG-206 / 脱漆)" : "Search model or keyword (e.g. JG-206)";
+    document.getElementById("catSearchInput").placeholder = zh ? "搜型号/基材/工艺直达 (如 JG-206 / 钝化)" : "Search model, substrate or process...";
     document.getElementById("catSearchBtn").textContent = zh ? "直达" : "Go";
     document.getElementById("catLangBtn").textContent = zh ? "English" : "中文版";
     document.getElementById("shareWechatCardBtn").textContent = zh ? "🖼 微信分享卡片图" : "🖼 Share Card";
@@ -275,15 +536,18 @@
     const tabs = document.getElementById("catSeriesTabs");
     const tabHtml = [];
     if (activeFilter === "all") {
-      tabHtml.push(`<button type="button" class="series-tab-pill" data-target="cover" data-go="0">${zh ? "封面" : "Cover"}</button>`);
-      tabHtml.push(`<button type="button" class="series-tab-pill" data-target="toc" data-go="1">${zh ? "分类索引" : "Index"}</button>`);
+      tabHtml.push(`<button type="button" class="series-tab-pill" data-target="cover" data-go="0">${zh ? "P1 封面" : "P1 Cover"}</button>`);
+      tabHtml.push(`<button type="button" class="series-tab-pill" data-target="toc" data-go="1">${zh ? "P2 总索引" : "P2 Index"}</button>`);
     }
     DATA.series.forEach((s) => {
       if (seriesStartPage[s.id] !== undefined) {
-        tabHtml.push(`<button type="button" class="series-tab-pill" data-target="${s.id}" data-go="${seriesStartPage[s.id]}">${esc(s.code)} ${esc(t(s.name))}</button>`);
+        const sp = seriesStartPage[s.id] + 1;
+        const ep = seriesEndPage[s.id] + 1;
+        const pRange = sp === ep ? `P${sp}` : `P${sp}-${ep}`;
+        tabHtml.push(`<button type="button" class="series-tab-pill" data-target="${s.id}" data-go="${seriesStartPage[s.id]}">${esc(s.code)} ${esc(t(s.shortName))} <small>${pRange}</small></button>`);
       }
     });
-    tabHtml.push(`<button type="button" class="series-tab-pill" data-target="back" data-go="${pages.length - 1}">${zh ? "认证与联络" : "SGS & Contact"}</button>`);
+    tabHtml.push(`<button type="button" class="series-tab-pill" data-target="back" data-go="${pages.length - 1}">P${pages.length} ${zh ? "认证与联络" : "SGS & Contact"}</button>`);
     tabs.innerHTML = tabHtml.join("");
 
     tabs.querySelectorAll(".series-tab-pill").forEach((b) => {
@@ -315,6 +579,11 @@
         rebuildBook(0);
       });
     });
+
+    const pageSel = document.getElementById("catPageSelect");
+    if (pageSel) {
+      pageSel.innerHTML = pages.map((pg, idx) => `<option value="${idx}">${esc(getPageShortSpan(idx, pg))}</option>`).join("");
+    }
   }
 
   function renderBook(direction) {
@@ -322,19 +591,23 @@
     const leftIdx = isDesktopSpread() ? (cursor - (cursor % 2)) : cursor;
     cursor = Math.max(0, Math.min(maxCursor(), leftIdx));
 
-    document.getElementById("leafLeft").innerHTML = renderLeaf(cursor, pages, seriesStartPage, false);
+    document.getElementById("leafLeft").innerHTML = renderLeaf(cursor, pages, seriesStartPage, seriesEndPage, false);
     if (isDesktopSpread()) {
-      document.getElementById("leafRight").innerHTML = renderLeaf(cursor + 1, pages, seriesStartPage, false);
+      document.getElementById("leafRight").innerHTML = renderLeaf(cursor + 1, pages, seriesStartPage, seriesEndPage, false);
     }
 
-    const activeSeries = pages[cursor]?.seriesId;
+    const visibleIndices = getVisibleIndices();
+    const visibleSeries = new Set(visibleIndices.map((idx) => pages[idx]?.seriesId).filter(Boolean));
     document.querySelectorAll(".series-tab-pill").forEach((pill) => {
-      pill.classList.toggle("is-active", pill.dataset.target === activeSeries);
+      pill.classList.toggle("is-active", visibleSeries.has(pill.dataset.target));
     });
 
     const scrubber = document.getElementById("pageScrubber");
     scrubber.max = String(Math.max(0, pages.length - 1));
     scrubber.value = String(cursor);
+
+    const pageSel = document.getElementById("catPageSelect");
+    if (pageSel) pageSel.value = String(cursor);
 
     const endLabel = isDesktopSpread() && cursor + 1 < pages.length ? `-${cursor + 2}` : "";
     document.getElementById("pageCounterLabel").textContent = lang === "zh"
@@ -345,6 +618,7 @@
     document.getElementById("sideNextBtn").disabled = cursor >= maxCursor();
     document.getElementById("btnNext").disabled = cursor >= maxCursor();
 
+    renderNavTree();
     bindLeafEvents();
   }
 
@@ -352,6 +626,7 @@
     const built = buildPagesList(activeFilter);
     pages = built.list;
     seriesStartPage = built.startMap;
+    seriesEndPage = built.endMap;
     cursor = typeof targetCursor === "number" ? targetCursor : 0;
     syncTopbarAndTabs();
     renderBook();
@@ -363,6 +638,23 @@
     const dir = target > cursor ? "next" : target < cursor ? "prev" : null;
     cursor = target;
     renderBook(dir);
+  }
+
+  function jumpToProductById(prodId, alsoOpenModal) {
+    const hit = DATA.products.find((p) => p.id === prodId);
+    if (!hit) return;
+    if (activeFilter !== "all" && !pages.some((pg) => pg.chunk && pg.chunk.some((x) => x.id === hit.id))) {
+      activeFilter = "all";
+      rebuildBook(0);
+    }
+    highlightedProductId = hit.id;
+    const idx = pages.findIndex((pg) => pg.chunk && pg.chunk.some((x) => x.id === hit.id));
+    if (idx !== -1) jumpToPage(idx);
+    requestAnimationFrame(() => {
+      const cardEl = document.querySelector(`[data-prod-id="${hit.id}"]`);
+      if (cardEl) cardEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    if (alsoOpenModal) openModal(hit.id);
   }
 
   function openModal(prodId) {
@@ -418,8 +710,91 @@
         jumpToPage(seriesStartPage[el.dataset.jumpSeries] ?? 1);
       });
     });
+    document.querySelectorAll("[data-jump-prod]").forEach((el) => {
+      el.addEventListener("click", () => jumpToProductById(el.dataset.jumpProd, false));
+    });
+    document.querySelectorAll("[data-apply-filter]").forEach((el) => {
+      el.addEventListener("click", () => {
+        activeFilter = el.dataset.applyFilter;
+        highlightedProductId = "";
+        rebuildBook(0);
+      });
+    });
     document.querySelectorAll("[data-open-prod]").forEach((card) => {
       card.addEventListener("click", () => openModal(card.dataset.openProd));
+    });
+  }
+
+  function closeMobileNavDrawer() {
+    const rail = document.getElementById("catNavRail");
+    const bd = document.getElementById("catNavBackdrop");
+    if (rail) rail.classList.remove("is-open");
+    if (bd) bd.hidden = true;
+  }
+
+  function toggleNavRail() {
+    const rail = document.getElementById("catNavRail");
+    const bd = document.getElementById("catNavBackdrop");
+    const btn = document.getElementById("catNavToggleBtn");
+    if (window.innerWidth <= 1220) {
+      const open = rail.classList.toggle("is-open");
+      if (bd) bd.hidden = !open;
+      if (btn) btn.setAttribute("aria-expanded", String(open));
+    } else {
+      const collapsed = document.body.classList.toggle("is-nav-collapsed");
+      if (btn) btn.setAttribute("aria-expanded", String(!collapsed));
+    }
+  }
+
+  function updateSearchDropdown(rawQuery) {
+    const dd = document.getElementById("catSearchDropdown");
+    if (!dd) return;
+    const q = rawQuery.trim().toLowerCase();
+    if (!q) {
+      dd.hidden = true;
+      dd.innerHTML = "";
+      return;
+    }
+
+    const hits = DATA.products.filter((p) => {
+      const hay = [
+        p.code,
+        p.name.zh,
+        p.name.en,
+        p.scope.zh,
+        p.scope.en,
+        p.summary.zh,
+        p.processNote.zh,
+        ...(p.features?.zh || [])
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    }).slice(0, 8);
+
+    if (!hits.length) {
+      dd.innerHTML = `<div class="csd-empty">${lang === "zh" ? "未找到匹配型号，可尝试搜索 861 / 206 / 钝化 / 脱漆" : "No matches found"}</div>`;
+      dd.hidden = false;
+      return;
+    }
+
+    const full = buildPagesList("all");
+    dd.innerHTML = hits.map((p) => {
+      const pgIdx = full.list.findIndex((pg) => pg.chunk && pg.chunk.some((x) => x.id === p.id));
+      const pTag = pgIdx !== -1 ? `P${String(pgIdx + 1).padStart(2, "0")}` : "";
+      return `
+        <button type="button" class="csd-item" data-dd-prod="${esc(p.id)}">
+          <span class="csd-code">${esc(p.code)}</span>
+          <span class="csd-meta"><strong>${esc(t(p.name))}</strong><small>${esc(t(p.scope))}</small></span>
+          <span class="csd-page">${pTag}</span>
+        </button>
+      `;
+    }).join("");
+    dd.hidden = false;
+
+    dd.querySelectorAll("[data-dd-prod]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dd.hidden = true;
+        jumpToProductById(btn.dataset.ddProd, false);
+      });
     });
   }
 
@@ -431,12 +806,7 @@
       const code = decodeURIComponent(codeMatch[1]).trim().toLowerCase();
       const hit = DATA.products.find((p) => p.code.toLowerCase() === code || p.id.toLowerCase() === code);
       if (hit) {
-        activeFilter = "all";
-        rebuildBook(0);
-        highlightedProductId = hit.id;
-        const idx = pages.findIndex((pg) => pg.chunk && pg.chunk.some((x) => x.id === hit.id));
-        if (idx !== -1) jumpToPage(idx);
-        openModal(hit.id);
+        jumpToProductById(hit.id, true);
         return;
       }
     }
@@ -461,30 +831,47 @@
     document.getElementById("sidePrevBtn").addEventListener("click", prev);
     document.getElementById("btnPrev").addEventListener("click", prev);
 
+    document.getElementById("catNavToggleBtn").addEventListener("click", toggleNavRail);
+    document.getElementById("catNavCloseBtn").addEventListener("click", () => {
+      if (window.innerWidth <= 1220) closeMobileNavDrawer();
+      else document.body.classList.add("is-nav-collapsed");
+    });
+    document.getElementById("catNavBackdrop").addEventListener("click", closeMobileNavDrawer);
+
     document.getElementById("pageScrubber").addEventListener("input", (e) => {
       highlightedProductId = "";
       jumpToPage(Number(e.target.value));
     });
 
+    const pageSel = document.getElementById("catPageSelect");
+    if (pageSel) {
+      pageSel.addEventListener("change", (e) => {
+        highlightedProductId = "";
+        jumpToPage(Number(e.target.value));
+      });
+    }
+
+    const searchInput = document.getElementById("catSearchInput");
+    searchInput.addEventListener("input", (e) => updateSearchDropdown(e.target.value));
+    document.addEventListener("click", (e) => {
+      const dd = document.getElementById("catSearchDropdown");
+      if (dd && !e.target.closest(".cat-search-wrap")) dd.hidden = true;
+    });
+
     document.getElementById("catSearchForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const q = document.getElementById("catSearchInput").value.trim().toLowerCase();
+      const q = searchInput.value.trim().toLowerCase();
       if (!q) return;
-      if (activeFilter !== "all") {
-        activeFilter = "all";
-        rebuildBook(0);
-      }
+      const dd = document.getElementById("catSearchDropdown");
+      if (dd) dd.hidden = true;
       const hit = DATA.products.find((p) =>
         p.code.toLowerCase().includes(q) ||
         p.name.zh.toLowerCase().includes(q) ||
         p.name.en.toLowerCase().includes(q) ||
+        p.scope.zh.toLowerCase().includes(q) ||
         p.summary.zh.toLowerCase().includes(q)
       );
-      if (hit) {
-        highlightedProductId = hit.id;
-        const idx = pages.findIndex((pg) => pg.chunk && pg.chunk.some((x) => x.id === hit.id));
-        if (idx !== -1) jumpToPage(idx);
-      }
+      if (hit) jumpToProductById(hit.id, false);
     });
 
     document.getElementById("catLangBtn").addEventListener("click", () => {
@@ -594,7 +981,11 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") next();
       else if (e.key === "ArrowLeft") prev();
-      else if (e.key === "Escape") document.getElementById("catModalBackdrop").hidden = true;
+      else if (e.key === "Escape") {
+        document.getElementById("catModalBackdrop").hidden = true;
+        const dd = document.getElementById("catSearchDropdown");
+        if (dd) dd.hidden = true;
+      }
     });
 
     const vp = document.getElementById("bookViewport");

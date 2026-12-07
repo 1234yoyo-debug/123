@@ -18,6 +18,7 @@
   <header class="cat-topbar">
     <div class="cat-top-row">
       <div class="cat-brand">
+        <button type="button" id="catNavToggleBtn" class="cat-nav-toggle" aria-expanded="true" aria-controls="catNavRail">📑 精准目录</button>
         <a href="index.html" class="cat-back" id="catBackLink">← 官网首页</a>
         <span class="cat-sep"></span>
         <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" class="cat-logo" />
@@ -25,10 +26,13 @@
       </div>
 
       <div class="cat-search-group">
-        <form id="catSearchForm" class="cat-search-form">
-          <input type="text" id="catSearchInput" placeholder="输入型号/关键词跳转 (如 JG-206 / 脱漆)" autocomplete="off" />
-          <button type="submit" id="catSearchBtn">直达</button>
-        </form>
+        <div class="cat-search-wrap">
+          <form id="catSearchForm" class="cat-search-form">
+            <input type="text" id="catSearchInput" placeholder="搜型号/基材/工艺直达 (如 JG-206 / 钝化)" autocomplete="off" />
+            <button type="submit" id="catSearchBtn">直达</button>
+          </form>
+          <div class="cat-search-dropdown" id="catSearchDropdown" hidden></div>
+        </div>
         <button type="button" id="catLangBtn" class="cat-util-link">English</button>
         <button type="button" id="shareWechatCardBtn" class="cat-util-link" style="background:#3a688a;border-color:#4c869c;">🖼 微信分享卡片图</button>
         <a href="ecard.html" class="cat-util-link" id="catEcardLink">📱 电子名片</a>
@@ -41,26 +45,41 @@
     <div class="cat-filter-bar" id="catFilterBar" aria-label="适用金属基材与明星筛选"></div>
   </header>
 
-  <!-- Main Open-Book Flipbook Stage -->
-  <main class="book-stage-wrap">
-    <button type="button" class="side-turn-btn is-prev" id="sidePrevBtn" aria-label="上一页">‹</button>
-
-    <div class="book-viewport" id="bookViewport">
-      <div class="book-spread" id="bookSpread">
-        <article class="book-leaf leaf-left" id="leafLeft"></article>
-        <div class="book-spine" aria-hidden="true"></div>
-        <article class="book-leaf leaf-right" id="leafRight"></article>
+  <!-- Main Workspace: Exact Directory Rail + Open-Book Flipbook Stage -->
+  <div class="cat-workspace">
+    <aside class="cat-nav-rail" id="catNavRail" aria-label="精准目录导航">
+      <div class="cat-nav-head">
+        <div>
+          <strong id="catNavHeadTitle">精准目录导航</strong>
+          <span id="catNavHeadSub">点击页码或型号直达所在页</span>
+        </div>
+        <button type="button" class="cat-nav-close" id="catNavCloseBtn" aria-label="收起目录">✕</button>
       </div>
-      <div class="flip-overlay" id="flipOverlay" aria-hidden="true"></div>
-    </div>
+      <div class="cat-nav-tree" id="catNavTree"></div>
+    </aside>
+    <div class="cat-nav-backdrop" id="catNavBackdrop" hidden></div>
 
-    <button type="button" class="side-turn-btn is-next" id="sideNextBtn" aria-label="下一页">›</button>
-  </main>
+    <main class="book-stage-wrap">
+      <button type="button" class="side-turn-btn is-prev" id="sidePrevBtn" aria-label="上一页">‹</button>
+
+      <div class="book-viewport" id="bookViewport">
+        <div class="book-spread" id="bookSpread">
+          <article class="book-leaf leaf-left" id="leafLeft"></article>
+          <div class="book-spine" aria-hidden="true"></div>
+          <article class="book-leaf leaf-right" id="leafRight"></article>
+        </div>
+        <div class="flip-overlay" id="flipOverlay" aria-hidden="true"></div>
+      </div>
+
+      <button type="button" class="side-turn-btn is-next" id="sideNextBtn" aria-label="下一页">›</button>
+    </main>
+  </div>
 
   <!-- Bottom Scrubber Controls -->
   <footer class="cat-scrubber">
     <button type="button" id="btnPrev" class="scrub-btn">‹ 上一页</button>
     <div class="scrub-track-wrap">
+      <select id="catPageSelect" class="scrub-select" aria-label="精准页码目录跳转"></select>
       <input type="range" id="pageScrubber" min="0" max="1" value="0" aria-label="翻页进度滑块" />
       <span id="pageCounterLabel" class="scrub-label">第 1 / 1 页</span>
     </div>
