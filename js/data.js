@@ -23,12 +23,12 @@ window.YOUJIE_DATA = {
     foundedYear: 2007,
     renamedYear: 2026,
     tagline: {
-      zh: "科技洁净 · 高效净化 · 绿色发展",
-      en: "Clean Technology · Efficient Purification · Green Development"
+      zh: "科技洁净，高效净化，绿色发展",
+      en: "Clean Technology, Efficient Purification, Green Development"
     },
     heroBadge: {
-      zh: "始创于2007 · 原洁高金属科技升级焕新",
-      en: "Est. 2007 · Upgraded from Jiegao Metal Technology"
+      zh: "始创于 2007｜原洁高金属科技升级焕新",
+      en: "Est. 2007 | Upgraded from Jiegao Metal Technology"
     },
     address: {
       zh: "广东省东莞市常平镇司马环保工业路5号厂房10栋403",
@@ -42,18 +42,18 @@ window.YOUJIE_DATA = {
       zh: [
         "优洁（东莞）新材料技术有限公司前身——东莞市洁高金属科技有限公司创立于2007年，扎根制造业名城东莞。近二十年来，团队始终专注金属表面处理化学品与环保型工业清洗新材料的研发应用与技术服务，积累了面向多材质、多工艺的成熟配方体系。",
         "2026年，为顺应工业制造绿色化、精细化升级趋势，公司正式更名为「优洁（东莞）新材料技术有限公司」，并迁址东莞市常平镇司马环保工业路，全面推进「环保材料、表面处理、工业助剂、洁净解决方案」四大方向协同发展。",
-        "目前公司核心JG系列产品涵盖除油粉、除油剂、功能性处理剂、钝化保护剂、高效脱漆剂及皮膜配套助剂六大系列共47款成熟产品，广泛服务于五金卫浴、汽车零部件、3C电子、压铸及新能源配件、电镀喷涂、家用电器、机械加工与铝型材等制造领域。我们坚持“优在专业、洁在细节，以客为尊、务实守信”，为每一位客户提供一对一的工艺选型与试样技术支持。"
+        "目前公司核心YJ系列产品涵盖除油粉、除油剂、功能性处理剂、钝化保护剂、高效脱漆剂及皮膜配套助剂六大系列共47款成熟产品，广泛服务于五金卫浴、汽车零部件、3C电子、压铸及新能源配件、电镀喷涂、家用电器、机械加工与铝型材等制造领域。我们坚持“优在专业、洁在细节，以客为尊、务实守信”，为每一位客户提供一对一的工艺选型与试样技术支持。"
       ],
       en: [
         "Founded in 2007 in Dongguan under the name Dongguan Jiegao Metal Technology Co., Ltd., our team has dedicated nearly two decades to the formulation, application engineering, and technical service of metal surface treatment chemicals and industrial cleaning materials.",
         "In 2026, to align with the industry's shift toward green manufacturing and precision surface engineering, the company officially upgraded and renamed to Youjie (Dongguan) New Materials Technology Co., LTD, headquartered on Sima Environmental Protection Industrial Road in Changping Town, Dongguan.",
-        "Our JG-series portfolio encompasses 47 proven formulations across 6 core series—Degreasing Powders, Liquid Degreasers & Cleaners, Functional Agents, Protective & Passivation Agents, Paint Strippers, and Auxiliary Products. Serving hardware & sanitary ware, automotive components, 3C electronics, die-casting & new energy parts, electroplating & coating lines, home appliances, machining, and aluminum profiles, we deliver reliable one-on-one process selection and sample testing support."
+        "Our YJ-series portfolio encompasses 47 proven formulations across 6 core series—Degreasing Powders, Liquid Degreasers & Cleaners, Functional Agents, Protective & Passivation Agents, Paint Strippers, and Auxiliary Products. Serving hardware & sanitary ware, automotive components, 3C electronics, die-casting & new energy parts, electroplating & coating lines, home appliances, machining, and aluminum profiles, we deliver reliable one-on-one process selection and sample testing support."
       ]
     },
     timeline: [
       {
         year: "2007",
-        title: { zh: "创立起航 · 深耕表面处理", en: "Founded in Dongguan" },
+        title: { zh: "创立起航，深耕表面处理", en: "Founded in Dongguan" },
         desc: {
           zh: "东莞市洁高金属科技有限公司成立，专注金属前处理除油、磷化及电镀配套化学品技术服务。",
           en: "Established as Dongguan Jiegao Metal Technology Co., Ltd., focusing on metal pre-treatment degreasing, conversion coating, and plating chemicals."
@@ -61,15 +61,15 @@ window.YOUJIE_DATA = {
       },
       {
         year: "2010–2025",
-        title: { zh: "配方迭代 · 全流程体系成型", en: "Portfolio Expansion Across 6 Series" },
+        title: { zh: "配方迭代，全流程体系成型", en: "Portfolio Expansion Across 6 Series" },
         desc: {
-          zh: "逐步完善JG系列47款产品矩阵，覆盖钢铁、压铸铝ADC12、锌合金、铜材、不锈钢及金银镀层多基材工艺。",
-          en: "Built a comprehensive 47-product JG lineup serving steel, ADC12 die-cast aluminum, zinc alloy, copper/brass, stainless steel, and precious metal finishes."
+          zh: "逐步完善YJ系列47款产品矩阵，覆盖钢铁、压铸铝ADC12、锌合金、铜材、不锈钢及金银镀层多基材工艺。",
+          en: "Built a comprehensive 47-product YJ lineup serving steel, ADC12 die-cast aluminum, zinc alloy, copper/brass, stainless steel, and precious metal finishes."
         }
       },
       {
         year: { zh: "2026 — 至今", en: "2026 — Present" },
-        title: { zh: "品牌升级 · 优洁新材持续稳健运营", en: "Rebranded to Youjie · Ongoing Operations" },
+        title: { zh: "品牌升级，优洁新材持续稳健运营", en: "Rebranded to Youjie | Ongoing Operations" },
         desc: {
           zh: "正式更名为「优洁（东莞）新材料技术有限公司」，立足常平司马环保工业路持续稳定营业，专注绿色高效洁净新材料与随叫随到的售后技术服务。",
           en: "Upgraded to Youjie (Dongguan) New Materials Technology Co., LTD in Changping, in continuous operation advancing eco-friendly surface cleaning solutions and on-call after-sales engineering."
@@ -85,7 +85,7 @@ window.YOUJIE_DATA = {
       {
         value: "47",
         unit: { zh: "款", en: "Formulas" },
-        label: { zh: "JG系列成熟工艺产品型号", en: "Proven JG-Series Formulations" }
+        label: { zh: "YJ系列成熟工艺产品型号", en: "Proven YJ-Series Formulations" }
       },
       {
         value: "6",
@@ -114,7 +114,7 @@ window.YOUJIE_DATA = {
         title: { zh: "核心价值观", en: "Core Values" },
         content: {
           zh: "专业、高效、洁净、共赢",
-          en: "Professionalism · Efficiency · Cleanliness · Win-Win"
+          en: "Professionalism, Efficiency, Cleanliness & Win-Win"
         }
       },
       {
@@ -141,7 +141,7 @@ window.YOUJIE_DATA = {
         title: { zh: "发展方向", en: "Development Direction" },
         content: {
           zh: "环保材料、表面处理、工业助剂、洁净解决方案",
-          en: "Eco-Friendly Materials · Surface Treatment · Industrial Auxiliaries · Clean Solutions"
+          en: "Eco-Friendly Materials, Surface Treatment, Industrial Auxiliaries & Clean Solutions"
         }
       }
     ],
@@ -158,8 +158,8 @@ window.YOUJIE_DATA = {
         image: "assets/images/company-culture.jpg",
         title: { zh: "企业文化展示墙", en: "Corporate Culture Wall" },
         caption: {
-          zh: "科技洁净 · 高效净化 · 绿色发展——优洁新材企业精神指引",
-          en: "Clean Technology · Efficient Purification · Green Development"
+          zh: "科技洁净、高效净化、绿色发展，优洁新材企业精神指引",
+          en: "Clean Technology, Efficient Purification, Green Development"
         }
       },
       {
@@ -168,6 +168,16 @@ window.YOUJIE_DATA = {
         caption: {
           zh: "常平现代化仓储中心，常规型号备货充足、快速响应交付",
           en: "Modern Changping storage facility ensuring ready inventory and reliable dispatch"
+        }
+      },
+      {
+        image: "assets/images/hero-2.png",
+        imagePosition: "right center",
+        href: "#products",
+        title: { zh: "YJ 系列精密表面处理产品实景", en: "YJ-Series Precision Metal Finishing Showcase" },
+        caption: {
+          zh: "涵盖压铸铝、铜材、不锈钢及精密五金清洗、钝化与防锈全系列工艺效果",
+          en: "Precision degreasing, passivation, and anti-rust results across die-cast aluminum, copper, and stainless steel"
         }
       }
     ]
@@ -221,12 +231,12 @@ window.YOUJIE_DATA = {
       id: "slide-1",
       image: "assets/images/hero-1.png",
       badge: {
-        zh: "始于2007 · 47款成熟工艺配方",
-        en: "Since 2007 · 47 Proven Industrial Formulas"
+        zh: "始于 2007｜47 款成熟工艺配方",
+        en: "Since 2007 | 47 Proven Industrial Formulas"
       },
       title: {
-        zh: "科技洁净 · 高效净化 · 绿色发展",
-        en: "Clean Technology · Efficient Purification · Green Development"
+        zh: "科技洁净  高效净化  绿色发展",
+        en: "Clean Technology | Efficient Purification | Green Development"
       },
       subtitle: {
         zh: "优洁（东莞）新材料技术有限公司专注金属表面前处理、精密清洗、钝化保护及涂装脱漆全系列工业助剂，助力制造企业提质降本。",
@@ -239,8 +249,8 @@ window.YOUJIE_DATA = {
       id: "slide-2",
       image: "assets/images/hero-2.png",
       badge: {
-        zh: "多基材精准适配 · 护航精密制造",
-        en: "Multi-Substrate Precision · Reliable Protection"
+        zh: "多基材精准适配｜护航精密制造",
+        en: "Multi-Substrate Precision | Reliable Protection"
       },
       title: {
         zh: "针对压铸铝、锌合金、铜材与钢铁的专属表面方案",
@@ -257,12 +267,12 @@ window.YOUJIE_DATA = {
       id: "slide-3",
       image: "assets/images/hero-3.png",
       badge: {
-        zh: "循环耐用 · 降低综合处理成本",
-        en: "Recyclable Bath Life · Lower Operating Cost"
+        zh: "循环耐用｜降低综合处理成本",
+        en: "Recyclable Bath Life | Lower Operating Cost"
       },
       title: {
-        zh: "明星产品 JG-861 / JG-204 / JG-102 / JG-105 / JG-865",
-        en: "Flagship Formulas: JG-861 · JG-204 · JG-102 · JG-105 · JG-865"
+        zh: "明星产品 YJ-861 / YJ-204 / YJ-102 / YJ-105 / YJ-865",
+        en: "Flagship Formulas: YJ-861, YJ-204, YJ-102, YJ-105, YJ-865"
       },
       subtitle: {
         zh: "高水溶性脱脂粉、多功能清洗剂及可循环复用型电泳/强力脱漆剂，兼顾强力去污脱漆与操作环保友好。",
@@ -359,8 +369,8 @@ window.YOUJIE_DATA = {
       name: { zh: "辅助性产品", en: "Auxiliary Products" },
       shortName: { zh: "辅助性产品", en: "Auxiliaries" },
       desc: {
-        zh: "包括与 JG-600A 锌系皮膜剂配套的促进剂、表调剂，以及用于钢铁件工序间与成品保护的金属防锈剂。",
-        en: "Phosphating accelerator and surface conditioner paired with JG-600A, plus metal rust preventive for steel parts."
+        zh: "包括与 YJ-600A 锌系皮膜剂配套的促进剂、表调剂，以及用于钢铁件工序间与成品保护的金属防锈剂。",
+        en: "Phosphating accelerator and surface conditioner paired with YJ-600A, plus metal rust preventive for steel parts."
       },
       subSeries: [
         { id: "aux-care", name: { zh: "皮膜配套与防锈", en: "Phosphating Aids & Rust Prevention" } }
@@ -384,14 +394,14 @@ window.YOUJIE_DATA = {
 
   /**
    * 全部 47 款产品明细（严格对应客户产品目录表及补充说明）
-   * 明星产品(5款): JG-861, JG-102, JG-204, JG-105, JG-865
+   * 明星产品(5款): YJ-861, YJ-102, YJ-204, YJ-105, YJ-865
    */
   products: [
     // ================= 01 除油粉系列 (1-8) =================
     {
       id: "jg-860",
       seq: 1,
-      code: "JG-860",
+      code: "YJ-860",
       name: { zh: "化学脱脂粉", en: "Chemical Degreasing Powder" },
       series: "degreasing-powder",
       subSeries: "chemical-hot",
@@ -411,14 +421,14 @@ window.YOUJIE_DATA = {
         zh: "参考配比：3–8% 重量比配制；参考温度 50–80℃，处理 3–10 分钟后流动清水彻底冲洗。",
         en: "Reference dosage: 3–8% by weight at 50–80°C for 3–10 min, followed by thorough flowing water rinse."
       },
-      pairing: { zh: "可搭配 JG-209 除锈剂或 JG-600A 锌系皮膜剂前处理使用", en: "Pairs with JG-209 Rust Remover or JG-600A pre-treatment" },
+      pairing: { zh: "可搭配 YJ-209 除锈剂或 YJ-600A 锌系皮膜剂前处理使用", en: "Pairs with YJ-209 Rust Remover or YJ-600A pre-treatment" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-860.jpg"
     },
     {
       id: "jg-861",
       seq: 2,
-      code: "JG-861",
+      code: "YJ-861",
       name: { zh: "高温除油粉", en: "High-Temperature Degreasing Powder" },
       series: "degreasing-powder",
       subSeries: "chemical-hot",
@@ -445,7 +455,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-862",
       seq: 3,
-      code: "JG-862",
+      code: "YJ-862",
       name: { zh: "合金化学除油粉", en: "Alloy Chemical Degreasing Powder" },
       series: "degreasing-powder",
       subSeries: "chemical-hot",
@@ -462,17 +472,17 @@ window.YOUJIE_DATA = {
         en: ["Inhibitor-buffered formula prevents blackening or etching on zinc alloy", "Effectively removes die-cast release agents and machining oils", "Easy rinsing reduces blistering risk in downstream plating"]
       },
       processNote: {
-        zh: "适用于锌合金压铸件化学浸泡除油，建议配合后续 JG-301/JG-302 脱膜除灰工艺。",
-        en: "Used for zinc-alloy immersion degreasing; pairs well with JG-301/JG-302 desmutting."
+        zh: "适用于锌合金压铸件化学浸泡除油，建议配合后续 YJ-301/YJ-302 脱膜除灰工艺。",
+        en: "Used for zinc-alloy immersion degreasing; pairs well with YJ-301/YJ-302 desmutting."
       },
-      pairing: { zh: "建议搭配 JG-866A 合金电解除油粉与 JG-301 合金脱膜剂", en: "Pairs with JG-866A and JG-301" },
+      pairing: { zh: "建议搭配 YJ-866A 合金电解除油粉与 YJ-301 合金脱膜剂", en: "Pairs with YJ-866A and YJ-301" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-862.jpg"
     },
     {
       id: "jg-863",
       seq: 4,
-      code: "JG-863",
+      code: "YJ-863",
       name: { zh: "强力除油粉", en: "Heavy-Duty Degreasing Powder" },
       series: "degreasing-powder",
       subSeries: "chemical-hot",
@@ -492,14 +502,14 @@ window.YOUJIE_DATA = {
         zh: "参考浓度：3–8%（视油污轻重调整），推荐 50–80℃ 配合超声波或喷淋清洗。",
         en: "Reference concentration: 3–8% at 50–80°C, enhanced with ultrasonic or spray agitation."
       },
-      pairing: { zh: "铜件清洗后如需提亮可接续 JG-701 铜抛光剂", en: "For copper brightening, follow with JG-701" },
+      pairing: { zh: "铜件清洗后如需提亮可接续 YJ-701 铜抛光剂", en: "For copper brightening, follow with YJ-701" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-863.jpg"
     },
     {
       id: "jg-865",
       seq: 5,
-      code: "JG-865",
+      code: "YJ-865",
       name: { zh: "黑碱除油粉", en: "Black Alkali Degreasing Powder" },
       series: "degreasing-powder",
       subSeries: "chemical-hot",
@@ -519,14 +529,14 @@ window.YOUJIE_DATA = {
         zh: "适用于重油污五金件高温浸泡或强力前处理脱脂槽，注意充分水洗。",
         en: "Ideal for heated immersion degreasing of heavily oiled hardware; rinse thoroughly."
       },
-      pairing: { zh: "后续可根据材质衔接 JG-866B 电解除油或 JG-602/JG-702 钝化", en: "Follow with JG-866B electrolytic degreasing or JG-602/JG-702 passivation" },
+      pairing: { zh: "后续可根据材质衔接 YJ-866B 电解除油或 YJ-602/YJ-702 钝化", en: "Follow with YJ-866B electrolytic degreasing or YJ-602/YJ-702 passivation" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-865.jpg"
     },
     {
       id: "jg-866a",
       seq: 6,
-      code: "JG-866A",
+      code: "YJ-866A",
       name: { zh: "合金电解除油粉", en: "Alloy Electrolytic Degreasing Powder" },
       series: "degreasing-powder",
       subSeries: "electrolytic",
@@ -543,17 +553,17 @@ window.YOUJIE_DATA = {
         en: ["Stable conductivity with fine micro-bubbles for blind-hole cleaning", "Buffered with zinc-alloy inhibitors to minimize over-etching and smut", "Improves plating adhesion and prevents blistering"]
       },
       processNote: {
-        zh: "用于锌合金电镀前道电解除油槽；电解后建议配合 JG-301/JG-302 进行脱膜除灰。",
-        en: "Used in zinc-alloy electrolytic degreasing baths; follow with JG-301/JG-302 desmutting."
+        zh: "用于锌合金电镀前道电解除油槽；电解后建议配合 YJ-301/YJ-302 进行脱膜除灰。",
+        en: "Used in zinc-alloy electrolytic degreasing baths; follow with YJ-301/YJ-302 desmutting."
       },
-      pairing: { zh: "经典组合：JG-862 化学除油 → JG-866A 电解除油 → JG-301 脱膜", en: "Process chain: JG-862 → JG-866A → JG-301" },
+      pairing: { zh: "经典组合：YJ-862 化学除油 → YJ-866A 电解除油 → YJ-301 脱膜", en: "Process chain: YJ-862 → YJ-866A → YJ-301" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-866a.jpg"
     },
     {
       id: "jg-866b",
       seq: 7,
-      code: "JG-866B",
+      code: "YJ-866B",
       name: { zh: "钢铁电解除油粉", en: "Steel Electrolytic Degreasing Powder" },
       series: "degreasing-powder",
       subSeries: "electrolytic",
@@ -570,17 +580,17 @@ window.YOUJIE_DATA = {
         en: ["Reliable performance in cathodic or anodic electrolytic cleaning", "Removes trace residual films and fine polishing debris", "Clean rinsing without smut for bright, uniform plating"]
       },
       processNote: {
-        zh: "常作为 JG-860/JG-863/JG-865 化学除油后的精除油活化步骤。",
-        en: "Typically follows JG-860, JG-863, or JG-865 chemical degreasing."
+        zh: "常作为 YJ-860/YJ-863/YJ-865 化学除油后的精除油活化步骤。",
+        en: "Typically follows YJ-860, YJ-863, or YJ-865 chemical degreasing."
       },
-      pairing: { zh: "可与 JG-861 / JG-865 组成钢铁双步高效脱脂线", en: "Pairs with JG-861 or JG-865 in two-stage degreasing lines" },
+      pairing: { zh: "可与 YJ-861 / YJ-865 组成钢铁双步高效脱脂线", en: "Pairs with YJ-861 or YJ-865 in two-stage degreasing lines" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-866b.jpg"
     },
     {
       id: "jg-811",
       seq: 8,
-      code: "JG-811",
+      code: "YJ-811",
       name: { zh: "除油除蜡粉", en: "Degreasing & Dewaxing Powder" },
       series: "degreasing-powder",
       subSeries: "dewax-combo",
@@ -600,7 +610,7 @@ window.YOUJIE_DATA = {
         zh: "适用于锌合金抛光件超声波除蜡清洗工序，清洗后及时流动水漂洗。",
         en: "Ideal for ultrasonic dewaxing of polished zinc alloys followed by flowing water rinse."
       },
-      pairing: { zh: "若抛光蜡极厚重，可结合 JG-207 除蜡剂强化溶蜡速度", en: "Can be supplemented with JG-207 for ultra-heavy wax loads" },
+      pairing: { zh: "若抛光蜡极厚重，可结合 YJ-207 除蜡剂强化溶蜡速度", en: "Can be supplemented with YJ-207 for ultra-heavy wax loads" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-811.jpg"
     },
@@ -609,7 +619,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-201",
       seq: 9,
-      code: "JG-201",
+      code: "YJ-201",
       name: { zh: "碱性除油剂", en: "Alkaline Degreaser" },
       series: "degreasing-liquid",
       subSeries: "general-cleaning",
@@ -636,7 +646,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-202",
       seq: 10,
-      code: "JG-202",
+      code: "YJ-202",
       name: { zh: "酸性除油剂", en: "Acidic Degreaser" },
       series: "degreasing-liquid",
       subSeries: "general-cleaning",
@@ -656,14 +666,14 @@ window.YOUJIE_DATA = {
         zh: "适用于需同步除油除轻氧化膜的多种金属前处理工序。",
         en: "Recommended when simultaneous oil and light-oxide removal is required."
       },
-      pairing: { zh: "钢铁件后续可衔接 JG-610 铁系磷化剂或 JG-704 防锈剂", en: "Follow with JG-610 iron phosphating or JG-704 rust preventive on steel" },
+      pairing: { zh: "钢铁件后续可衔接 YJ-610 铁系磷化剂或 YJ-704 防锈剂", en: "Follow with YJ-610 iron phosphating or YJ-704 rust preventive on steel" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-202.jpg"
     },
     {
       id: "jg-203",
       seq: 11,
-      code: "JG-203",
+      code: "YJ-203",
       name: { zh: "清洗剂", en: "General Metal Cleaner" },
       series: "degreasing-liquid",
       subSeries: "general-cleaning",
@@ -683,14 +693,14 @@ window.YOUJIE_DATA = {
         zh: "适用于超声波清洗、浸泡清洗及工序间洁净作业。",
         en: "Suitable for ultrasonic baths, soak tanks, and inter-process cleaning."
       },
-      pairing: { zh: "干燥工序可选配 JG-303 金属切水剂", en: "Pair with JG-303 Dewatering Agent for spot-free drying" },
+      pairing: { zh: "干燥工序可选配 YJ-303 金属切水剂", en: "Pair with YJ-303 Dewatering Agent for spot-free drying" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-203.jpg"
     },
     {
       id: "jg-204",
       seq: 12,
-      code: "JG-204",
+      code: "YJ-204",
       name: { zh: "多功能清洗剂", en: "Multi-Purpose Cleaner" },
       series: "degreasing-liquid",
       subSeries: "general-cleaning",
@@ -717,7 +727,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-204a",
       seq: 13,
-      code: "JG-204A",
+      code: "YJ-204A",
       name: { zh: "合金高效清洗剂", en: "High-Efficiency Alloy Cleaner" },
       series: "degreasing-liquid",
       subSeries: "alloy-cleaning",
@@ -737,14 +747,14 @@ window.YOUJIE_DATA = {
         zh: "适用于锌合金及铝合金超声波或浸泡清洗工艺。",
         en: "Ideal for ultrasonic or soak cleaning of zinc and aluminum alloy parts."
       },
-      pairing: { zh: "铝件清洗后可接续 JG-501/JG-502/JG-503 钝化处理", en: "Follow with JG-501/JG-502/JG-503 passivation on aluminum parts" },
+      pairing: { zh: "铝件清洗后可接续 YJ-501/YJ-502/YJ-503 钝化处理", en: "Follow with YJ-501/YJ-502/YJ-503 passivation on aluminum parts" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-204a.jpg"
     },
     {
       id: "jg-205",
       seq: 14,
-      code: "JG-205",
+      code: "YJ-205",
       name: { zh: "铝材清洗剂", en: "Aluminum Cleaner" },
       series: "degreasing-liquid",
       subSeries: "alloy-cleaning",
@@ -764,14 +774,14 @@ window.YOUJIE_DATA = {
         zh: "广泛应用于铝型材加工、精密铝合金制品、3C电子产品铝壳及汽摩铝零部件。",
         en: "Widely used on aluminum profiles, 3C aluminum housings, and automotive/motorcycle aluminum parts."
       },
-      pairing: { zh: "推荐后续搭配 JG-501 铝材钝化剂或 JG-503 本色钝化剂", en: "Pairs with JG-501 or JG-503 Aluminum Passivators" },
+      pairing: { zh: "推荐后续搭配 YJ-501 铝材钝化剂或 YJ-503 本色钝化剂", en: "Pairs with YJ-501 or YJ-503 Aluminum Passivators" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-205.jpg"
     },
     {
       id: "jg-206",
       seq: 15,
-      code: "JG-206",
+      code: "YJ-206",
       name: { zh: "三合一清洗剂", en: "3-in-1 Die-Cast Aluminum Cleaner" },
       series: "degreasing-liquid",
       subSeries: "alloy-cleaning",
@@ -791,21 +801,21 @@ window.YOUJIE_DATA = {
         zh: "专为高硅压铸铝 ADC12 工件设计，使用后清水彻底漂洗即可进入拉白或钝化工序。",
         en: "Designed for high-silicon ADC12 castings; rinse thoroughly before brightening or passivation."
       },
-      pairing: { zh: "推荐工艺链：JG-206 三合一清洗 → JG-705 拉白（如需）→ JG-502/503 钝化", en: "Recommended flow: JG-206 → JG-705 (if whitening needed) → JG-502/503" },
+      pairing: { zh: "推荐工艺链：YJ-206 三合一清洗 → YJ-705 拉白（如需）→ YJ-502/503 钝化", en: "Recommended flow: YJ-206 → YJ-705 (if whitening needed) → YJ-502/503" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       effectImages: [
         {
           image: "assets/images/cases/jg-206-fan-frame.jpg",
           caption: {
-            zh: "JG-206 压铸铝风机框实拍对比（左：清洗前灰暗氧化；右：清洗后银白洁净）",
-            en: "JG-206 ADC12 Fan Frame (Left: Before · Dark Oxidized | Right: After · Clean & Bright)"
+            zh: "YJ-206 压铸铝风机框实拍对比（左：清洗前灰暗氧化；右：清洗后银白洁净）",
+            en: "YJ-206 ADC12 Fan Frame (Left: Before, Dark Oxidized | Right: After, Clean & Bright)"
           }
         },
         {
           image: "assets/images/cases/jg-206-bracket.jpg",
           caption: {
-            zh: "JG-206 压铸铝精密支架实拍对比（左：清洗后光亮无灰；右：清洗前油污暗沉）",
-            en: "JG-206 Die-Cast Bracket (Left: After · Spot-Free | Right: Before · Oily)"
+            zh: "YJ-206 压铸铝精密支架实拍对比（左：清洗后光亮无灰；右：清洗前油污暗沉）",
+            en: "YJ-206 Die-Cast Bracket (Left: After, Spot-Free | Right: Before, Oily)"
           }
         }
       ],
@@ -814,7 +824,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-207",
       seq: 16,
-      code: "JG-207",
+      code: "YJ-207",
       name: { zh: "除蜡剂", en: "Dewaxing Agent" },
       series: "degreasing-liquid",
       subSeries: "special-cleaning",
@@ -834,14 +844,14 @@ window.YOUJIE_DATA = {
         zh: "常配合加温（约50–70℃）超声波清洗机使用，具体条件可按蜡种调整。",
         en: "Best operated in heated (approx. 50–70°C) ultrasonic tanks depending on wax grade."
       },
-      pairing: { zh: "高光洁度工件除蜡后可接入 JG-303 切水剂防印干燥", en: "Follow with JG-303 Dewatering Agent for spot-free drying" },
+      pairing: { zh: "高光洁度工件除蜡后可接入 YJ-303 切水剂防印干燥", en: "Follow with YJ-303 Dewatering Agent for spot-free drying" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-207.jpg"
     },
     {
       id: "jg-900",
       seq: 17,
-      code: "JG-900",
+      code: "YJ-900",
       name: { zh: "研磨清洗剂", en: "Grinding & Polishing Cleaner" },
       series: "degreasing-liquid",
       subSeries: "special-cleaning",
@@ -854,21 +864,21 @@ window.YOUJIE_DATA = {
         en: "Dedicated vibratory/tumbling grinding cleaner for stainless steel, copper, and zinc alloys to flush media grit and compound sludge."
       },
       features: {
-        zh: ["强力悬浮分散研磨黑泥与微细磨料粉尘，防止二次划伤", "洗后工件表面光洁不暗沉，无白粉或灰斑残留", "与 JG-901 研磨光亮剂协同性佳"],
-        en: ["Suspends grinding sludge and media fines to prevent secondary scratching", "Leaves clean, bright parts free of chalky residue", "Formulated for seamless synergy with JG-901 Grinding Brightening Agent"]
+        zh: ["强力悬浮分散研磨黑泥与微细磨料粉尘，防止二次划伤", "洗后工件表面光洁不暗沉，无白粉或灰斑残留", "与 YJ-901 研磨光亮剂协同性佳"],
+        en: ["Suspends grinding sludge and media fines to prevent secondary scratching", "Leaves clean, bright parts free of chalky residue", "Formulated for seamless synergy with YJ-901 Grinding Brightening Agent"]
       },
       processNote: {
         zh: "用于振动研磨机或滚筒研磨机中研磨中/研磨后清洗阶段。",
         en: "Used in vibratory or barrel finishing machines during or after grinding cycles."
       },
-      pairing: { zh: "推荐与 JG-901 研磨光亮剂分段搭配使用", en: "Pairs directly with JG-901 Grinding Brightening Agent" },
+      pairing: { zh: "推荐与 YJ-901 研磨光亮剂分段搭配使用", en: "Pairs directly with YJ-901 Grinding Brightening Agent" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-900.jpg"
     },
     {
       id: "jg-209",
       seq: 18,
-      code: "JG-209",
+      code: "YJ-209",
       name: { zh: "除锈剂", en: "Rust Remover" },
       series: "degreasing-liquid",
       subSeries: "special-cleaning",
@@ -888,7 +898,7 @@ window.YOUJIE_DATA = {
         zh: "适用于钢铁螺纹件、冲压件及机械部件浸泡或刷洗除锈。",
         en: "Suitable for immersion or brush rust removal on steel fasteners, stampings, and machined parts."
       },
-      pairing: { zh: "除锈水洗后若不立即喷涂，建议配合 JG-704 金属防锈剂防二次返锈", en: "Follow with JG-704 Metal Rust Preventive to prevent flash rusting" },
+      pairing: { zh: "除锈水洗后若不立即喷涂，建议配合 YJ-704 金属防锈剂防二次返锈", en: "Follow with YJ-704 Metal Rust Preventive to prevent flash rusting" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-209.jpg"
     },
@@ -897,7 +907,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-701",
       seq: 19,
-      code: "JG-701",
+      code: "YJ-701",
       name: { zh: "铜抛光剂", en: "Copper Polishing Agent" },
       series: "functional",
       subSeries: "polishing",
@@ -917,14 +927,14 @@ window.YOUJIE_DATA = {
         zh: "适用于黄铜螺钉、铜线圈、卫浴铜件及电子铜端子化学抛光。",
         en: "Ideal for brass screws, copper coils, sanitary fittings, and copper terminals."
       },
-      pairing: { zh: "抛光后强烈建议接续 JG-702 铜钝化剂或 JG-703 铜抗氧剂锁色防变色", en: "Follow with JG-702 or JG-703 for long-lasting tarnish protection" },
+      pairing: { zh: "抛光后强烈建议接续 YJ-702 铜钝化剂或 YJ-703 铜抗氧剂锁色防变色", en: "Follow with YJ-702 or YJ-703 for long-lasting tarnish protection" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-701.jpg"
     },
     {
       id: "jg-901",
       seq: 20,
-      code: "JG-901",
+      code: "YJ-901",
       name: { zh: "研磨光亮剂", en: "Grinding Brightening Agent" },
       series: "functional",
       subSeries: "polishing",
@@ -944,14 +954,14 @@ window.YOUJIE_DATA = {
         zh: "常配合振动研磨、磁力研磨或滚筒抛光机对金属工件进行光饰加工。",
         en: "Designed for vibratory, magnetic, or barrel polishing equipment."
       },
-      pairing: { zh: "前道或同机清洗可搭配 JG-900 研磨清洗剂", en: "Pairs with JG-900 Grinding & Polishing Cleaner" },
+      pairing: { zh: "前道或同机清洗可搭配 YJ-900 研磨清洗剂", en: "Pairs with YJ-900 Grinding & Polishing Cleaner" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-901.jpg"
     },
     {
       id: "jg-701a",
       seq: 21,
-      code: "JG-701A",
+      code: "YJ-701A",
       name: { zh: "铜环保抛光剂", en: "Eco-Friendly Copper Polishing Agent" },
       series: "functional",
       subSeries: "polishing",
@@ -971,14 +981,14 @@ window.YOUJIE_DATA = {
         zh: "适合对车间气味与环保排放要求较高的铜件抛光产线。",
         en: "Recommended for copper polishing lines with strict fume and environmental controls."
       },
-      pairing: { zh: "抛光水洗后可搭配 JG-702 铜钝化剂或 JG-703 铜抗氧剂", en: "Follow with JG-702 or JG-703 for anti-tarnish protection" },
+      pairing: { zh: "抛光水洗后可搭配 YJ-702 铜钝化剂或 YJ-703 铜抗氧剂", en: "Follow with YJ-702 or YJ-703 for anti-tarnish protection" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-701a.jpg"
     },
     {
       id: "jg-601",
       seq: 22,
-      code: "JG-601",
+      code: "YJ-601",
       name: { zh: "不锈钢电解抛光剂", en: "Stainless Steel Electropolishing Agent" },
       series: "functional",
       subSeries: "polishing",
@@ -998,14 +1008,14 @@ window.YOUJIE_DATA = {
         zh: "作为电解抛光工作液配合直流电源及温控槽使用（具体电压电流依工件面积而定）。",
         en: "Operated with DC rectifier and temperature-controlled electropolishing tank."
       },
-      pairing: { zh: "电解前请先使用 JG-204 或 JG-865 彻底除油", en: "Pre-degrease thoroughly with JG-204 or JG-865 prior to electropolishing" },
+      pairing: { zh: "电解前请先使用 YJ-204 或 YJ-865 彻底除油", en: "Pre-degrease thoroughly with YJ-204 or YJ-865 prior to electropolishing" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-601.jpg"
     },
     {
       id: "jg-301",
       seq: 23,
-      code: "JG-301",
+      code: "YJ-301",
       name: { zh: "合金脱膜剂", en: "Alloy Desmutting Agent" },
       series: "functional",
       subSeries: "desmut-brighten",
@@ -1025,14 +1035,14 @@ window.YOUJIE_DATA = {
         zh: "位于锌合金电解除油之后、预镀铜之前的酸洗活化/脱膜工段。",
         en: "Applied after zinc-alloy electrolytic degreasing and prior to strike copper plating."
       },
-      pairing: { zh: "建议搭配 JG-862 与 JG-866A 组成锌合金电镀全套前处理方案", en: "Core step in the JG-862 → JG-866A → JG-301 zinc plating prep line" },
+      pairing: { zh: "建议搭配 YJ-862 与 YJ-866A 组成锌合金电镀全套前处理方案", en: "Core step in the YJ-862 → YJ-866A → YJ-301 zinc plating prep line" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-301.jpg"
     },
     {
       id: "jg-302",
       seq: 24,
-      code: "JG-302",
+      code: "YJ-302",
       name: { zh: "合金脱膜粉", en: "Alloy Desmutting Powder" },
       series: "functional",
       subSeries: "desmut-brighten",
@@ -1052,14 +1062,14 @@ window.YOUJIE_DATA = {
         zh: "按工艺比例溶于水后常温或微温浸泡脱膜，随后流动水充分洗净。",
         en: "Dissolve in water per operating ratio for immersion desmutting, then rinse thoroughly."
       },
-      pairing: { zh: "可作为 JG-301 的固体粉剂版本按产线习惯选用", en: "Powder alternative to JG-301 depending on bath dosing preference" },
+      pairing: { zh: "可作为 YJ-301 的固体粉剂版本按产线习惯选用", en: "Powder alternative to YJ-301 depending on bath dosing preference" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-302.jpg"
     },
     {
       id: "jg-303",
       seq: 25,
-      code: "JG-303",
+      code: "YJ-303",
       name: { zh: "金属切水剂", en: "Metal Dewatering Agent" },
       series: "functional",
       subSeries: "dewatering",
@@ -1079,14 +1089,14 @@ window.YOUJIE_DATA = {
         zh: "用于水洗完成后的最后脱水工序，浸泡甩干后进入烘干。",
         en: "Applied after final water rinsing via immersion before centrifuge or oven drying."
       },
-      pairing: { zh: "常配合铜抛光(JG-701)、镀银金保护(JG-705/706)及除蜡清洗后使用", en: "Ideal after JG-701 polishing, JG-705/706 protection, or dewaxing" },
+      pairing: { zh: "常配合铜抛光(YJ-701)、镀银金保护(YJ-705/706)及除蜡清洗后使用", en: "Ideal after YJ-701 polishing, YJ-705/706 protection, or dewaxing" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-303.jpg"
     },
     {
       id: "jg-705-adc12",
       seq: 26,
-      code: "JG-705",
+      code: "YJ-705",
       name: { zh: "压铸铝拉白剂", en: "Die-Cast Aluminum Brightener" },
       series: "functional",
       subSeries: "desmut-brighten",
@@ -1095,22 +1105,22 @@ window.YOUJIE_DATA = {
       substrates: ["aluminum"],
       scope: { zh: "压铸铝ADC12", en: "Die-Cast Aluminum ADC12" },
       multiScenarioNote: {
-        zh: "同型号多场景应用：JG-705 是一款多场景协同配方，既可作为压铸铝 ADC12 拉白剂使用，也可用于金属镀银产品的银保护（见保护剂系列第35项）。",
-        en: "Multi-Scenario Formula: JG-705 serves both ADC12 die-cast aluminum brightening and silver-plated metal protection (listed as #35 under Protective Series)."
+        zh: "同型号多场景应用：YJ-705 是一款多场景协同配方，既可作为压铸铝 ADC12 拉白剂使用，也可用于金属镀银产品的银保护（见保护剂系列第35项）。",
+        en: "Multi-Scenario Formula: YJ-705 serves both ADC12 die-cast aluminum brightening and silver-plated metal protection (listed as #35 under Protective Series)."
       },
       summary: {
         zh: "专为压铸铝 ADC12 设计的拉白提亮剂，有效去除高硅铝合金酸洗或压铸造成的表面暗灰，还原洁白金属质感。",
         en: "Formulated for ADC12 die-cast aluminum to remove dark silicon smut and restore a clean, bright silver-white metallic appearance."
       },
       features: {
-        zh: ["迅速去除压铸铝表面黑灰与硅斑，实现均匀洁白发亮外观", "温和可控，避免压铸件过度腐蚀产生针孔或黑点", "同款 JG-705 亦兼顾镀银制品保护场景，一剂多用"],
-        en: ["Clears silicon smut for an even, bright silver-white finish on ADC12", "Controlled reaction avoids pinholes or over-etching on castings", "Multi-scenario JG-705 formula also supports silver protection"]
+        zh: ["迅速去除压铸铝表面黑灰与硅斑，实现均匀洁白发亮外观", "温和可控，避免压铸件过度腐蚀产生针孔或黑点", "同款 YJ-705 亦兼顾镀银制品保护场景，一剂多用"],
+        en: ["Clears silicon smut for an even, bright silver-white finish on ADC12", "Controlled reaction avoids pinholes or over-etching on castings", "Multi-scenario YJ-705 formula also supports silver protection"]
       },
       processNote: {
-        zh: "用于 ADC12 压铸铝除油（JG-206）水洗之后的化学拉白提亮工序。",
-        en: "Applied after ADC12 degreasing (JG-206) and rinsing to brighten castings."
+        zh: "用于 ADC12 压铸铝除油（YJ-206）水洗之后的化学拉白提亮工序。",
+        en: "Applied after ADC12 degreasing (YJ-206) and rinsing to brighten castings."
       },
-      pairing: { zh: "拉白后可立即衔接 JG-502 蓝色钝化剂或 JG-503 本色钝化剂增强耐蚀", en: "Follow with JG-502 or JG-503 passivation for corrosion resistance" },
+      pairing: { zh: "拉白后可立即衔接 YJ-502 蓝色钝化剂或 YJ-503 本色钝化剂增强耐蚀", en: "Follow with YJ-502 or YJ-503 passivation for corrosion resistance" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-705-adc12.jpg"
     },
@@ -1119,7 +1129,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-600a",
       seq: 27,
-      code: "JG-600A",
+      code: "YJ-600A",
       name: { zh: "锌系皮膜剂", en: "Zinc-Based Conversion Coating Agent" },
       series: "protective",
       subSeries: "phosphating",
@@ -1136,17 +1146,17 @@ window.YOUJIE_DATA = {
         en: ["Creates a fine micro-crystalline film for superior powder/E-coat adhesion", "Improves salt-spray corrosion resistance and cross-hatch adhesion", "Low-sludge bath ideal for continuous automated coating lines"]
       },
       processNote: {
-        zh: "标准皮膜线建议搭配 JG-600C 表调（皮膜前活化）与 JG-600B 促进剂（皮膜槽添加）协同使用。",
-        en: "Best operated as a matched system with JG-600C Surface Conditioner and JG-600B Accelerator."
+        zh: "标准皮膜线建议搭配 YJ-600C 表调（皮膜前活化）与 YJ-600B 促进剂（皮膜槽添加）协同使用。",
+        en: "Best operated as a matched system with YJ-600C Surface Conditioner and YJ-600B Accelerator."
       },
-      pairing: { zh: "配套组合：JG-600C 表调 → JG-600A 锌系皮膜剂 + JG-600B 促进剂", en: "System pairing: JG-600C Conditioner → JG-600A + JG-600B Accelerator" },
+      pairing: { zh: "配套组合：YJ-600C 表调 → YJ-600A 锌系皮膜剂 + YJ-600B 促进剂", en: "System pairing: YJ-600C Conditioner → YJ-600A + YJ-600B Accelerator" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-600a.jpg"
     },
     {
       id: "jg-610",
       seq: 28,
-      code: "JG-610",
+      code: "YJ-610",
       name: { zh: "铁系磷化剂", en: "Iron Phosphating Agent" },
       series: "protective",
       subSeries: "phosphating",
@@ -1166,14 +1176,14 @@ window.YOUJIE_DATA = {
         zh: "适用于冷轧板机柜、货架、灯饰五金及常规钢铁件喷塑前处理。",
         en: "Ideal for cold-rolled cabinets, shelving, lighting fixtures, and steel hardware."
       },
-      pairing: { zh: "前置除油建议搭配 JG-860 或 JG-204", en: "Pre-clean with JG-860 or JG-204" },
+      pairing: { zh: "前置除油建议搭配 YJ-860 或 YJ-204", en: "Pre-clean with YJ-860 or YJ-204" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-610.jpg"
     },
     {
       id: "jg-501",
       seq: 29,
-      code: "JG-501",
+      code: "YJ-501",
       name: { zh: "铝材钝化剂", en: "Aluminum Passivator" },
       series: "protective",
       subSeries: "alu-passivation",
@@ -1190,17 +1200,17 @@ window.YOUJIE_DATA = {
         en: ["Prevents white corrosion and pitting on pure aluminum in humid storage", "Acts as a reliable primer layer for coatings and adhesives", "Thin uniform film preserves surface conductivity and dimensions"]
       },
       processNote: {
-        zh: "建议配合 JG-205 铝材清洗剂清洗水洗后直接浸泡钝化。",
-        en: "Immerse after cleaning with JG-205 Aluminum Cleaner and thorough rinsing."
+        zh: "建议配合 YJ-205 铝材清洗剂清洗水洗后直接浸泡钝化。",
+        en: "Immerse after cleaning with YJ-205 Aluminum Cleaner and thorough rinsing."
       },
-      pairing: { zh: "配套推荐：JG-205 铝材清洗剂 → JG-501 铝材钝化剂", en: "Pairs with JG-205 Aluminum Cleaner" },
+      pairing: { zh: "配套推荐：YJ-205 铝材清洗剂 → YJ-501 铝材钝化剂", en: "Pairs with YJ-205 Aluminum Cleaner" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-501.jpg"
     },
     {
       id: "jg-502",
       seq: 30,
-      code: "JG-502",
+      code: "YJ-502",
       name: { zh: "蓝色钝化剂（三价铬钝化剂）", en: "Blue Passivator (Trivalent Chromium)" },
       series: "protective",
       subSeries: "alu-passivation",
@@ -1221,14 +1231,14 @@ window.YOUJIE_DATA = {
         zh: "适用于五金制品、家用电器、汽车零部件、仪器仪表及建筑装饰压铸铝件。",
         en: "Widely used for hardware, appliances, auto parts, instruments, and architectural ADC12 components."
       },
-      pairing: { zh: "前处理推荐：JG-206 三合一清洗剂（及可选 JG-705 拉白）→ JG-502 蓝色钝化剂", en: "Recommended flow: JG-206 → (optional JG-705) → JG-502" },
+      pairing: { zh: "前处理推荐：YJ-206 三合一清洗剂（及可选 YJ-705 拉白）→ YJ-502 蓝色钝化剂", en: "Recommended flow: YJ-206 → (optional YJ-705) → YJ-502" },
       packaging: { zh: "25kg/桶（阴凉通风处密闭保存，保质期12个月）", en: "25 kg / Drum (Store sealed in cool, ventilated area; 12-month shelf life)" },
       image: "assets/images/products/jg-502.jpg"
     },
     {
       id: "jg-503",
       seq: 31,
-      code: "JG-503",
+      code: "YJ-503",
       name: { zh: "本色钝化剂", en: "Natural/Clear Passivator" },
       series: "protective",
       subSeries: "alu-passivation",
@@ -1248,14 +1258,14 @@ window.YOUJIE_DATA = {
         zh: "适合要求裸露金属原色外观的 3C 铝壳、散热器、压铸结构件钝化处理。",
         en: "Ideal for 3C housings, heat sinks, and structural castings requiring natural aluminum appearance."
       },
-      pairing: { zh: "前置推荐搭配 JG-205 或 JG-206 清洗洁净", en: "Pre-clean with JG-205 or JG-206" },
+      pairing: { zh: "前置推荐搭配 YJ-205 或 YJ-206 清洗洁净", en: "Pre-clean with YJ-205 or YJ-206" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-503.jpg"
     },
     {
       id: "jg-602",
       seq: 32,
-      code: "JG-602",
+      code: "YJ-602",
       name: { zh: "不锈钢钝化剂", en: "Stainless Steel Passivator" },
       series: "protective",
       subSeries: "ss-copper-passivation",
@@ -1275,14 +1285,14 @@ window.YOUJIE_DATA = {
         zh: "广泛用于 200/300/400 系列不锈钢紧固件、厨卫五金、医疗及汽车不锈钢部件。",
         en: "Suitable for 200/300/400 series stainless fasteners, kitchenware, and precision components."
       },
-      pairing: { zh: "钝化前建议用 JG-204 或 JG-865 彻底清除表面油脂", en: "Pre-degrease with JG-204 or JG-865" },
+      pairing: { zh: "钝化前建议用 YJ-204 或 YJ-865 彻底清除表面油脂", en: "Pre-degrease with YJ-204 or YJ-865" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-602.jpg"
     },
     {
       id: "jg-702",
       seq: 33,
-      code: "JG-702",
+      code: "YJ-702",
       name: { zh: "铜钝化剂", en: "Copper Passivator" },
       series: "protective",
       subSeries: "ss-copper-passivation",
@@ -1295,21 +1305,21 @@ window.YOUJIE_DATA = {
         en: "Chemical passivator for brass and copper forming a dense molecular barrier against tarnishing, darkening, and verdigris."
       },
       features: {
-        zh: ["长效锁色防变色，显著延长铜件在湿热仓储及海运条件下的保光期", "膜层超薄均匀，基本不影响铜件导电性与焊接性能", "适配化学抛光（JG-701/701A）后即时封闭保护"],
-        en: ["Long-term tarnish prevention under humid storage and shipping", "Ultra-thin film maintains electrical conductivity and solderability", "Seals freshly polished copper immediately after JG-701/701A"]
+        zh: ["长效锁色防变色，显著延长铜件在湿热仓储及海运条件下的保光期", "膜层超薄均匀，基本不影响铜件导电性与焊接性能", "适配化学抛光（YJ-701/701A）后即时封闭保护"],
+        en: ["Long-term tarnish prevention under humid storage and shipping", "Ultra-thin film maintains electrical conductivity and solderability", "Seals freshly polished copper immediately after YJ-701/701A"]
       },
       processNote: {
         zh: "用于黄铜、紫铜抛光或酸洗洁净后的浸泡钝化封闭处理。",
         en: "Applied by immersion after copper polishing or bright dipping."
       },
-      pairing: { zh: "黄金组合：JG-701/701A 抛光 → JG-702 铜钝化 → JG-303 切水干燥", en: "Recommended line: JG-701/701A → JG-702 → JG-303" },
+      pairing: { zh: "黄金组合：YJ-701/701A 抛光 → YJ-702 铜钝化 → YJ-303 切水干燥", en: "Recommended line: YJ-701/701A → YJ-702 → YJ-303" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-702.jpg"
     },
     {
       id: "jg-703",
       seq: 34,
-      code: "JG-703",
+      code: "YJ-703",
       name: { zh: "铜抗氧剂", en: "Copper Anti-Tarnish Agent" },
       series: "protective",
       subSeries: "ss-copper-passivation",
@@ -1329,14 +1339,14 @@ window.YOUJIE_DATA = {
         zh: "适合电子接插件、散热铜管、五金铜配件成品抗氧化处理。",
         en: "Ideal for electronic terminals, copper heat pipes, and precision copper hardware."
       },
-      pairing: { zh: "可单独抗氧或配合 JG-701 抛光后使用", en: "Use standalone after cleaning or following JG-701 polishing" },
+      pairing: { zh: "可单独抗氧或配合 YJ-701 抛光后使用", en: "Use standalone after cleaning or following YJ-701 polishing" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-703.jpg"
     },
     {
       id: "jg-705-silver",
       seq: 35,
-      code: "JG-705",
+      code: "YJ-705",
       name: { zh: "银保护剂", en: "Silver Protective Agent" },
       series: "protective",
       subSeries: "precious-metal",
@@ -1345,29 +1355,29 @@ window.YOUJIE_DATA = {
       substrates: ["precious"],
       scope: { zh: "金属镀银产品", en: "Silver-Plated Metal Products" },
       multiScenarioNote: {
-        zh: "同型号多场景应用：JG-705 是一款多场景协同配方，既可用于金属镀银产品的抗变色保护，也可作为压铸铝 ADC12 拉白剂使用（见功能性系列第26项）。",
-        en: "Multi-Scenario Formula: JG-705 works both for silver-plated anti-tarnish protection and for ADC12 die-cast aluminum brightening (listed as #26 under Functional Series)."
+        zh: "同型号多场景应用：YJ-705 是一款多场景协同配方，既可用于金属镀银产品的抗变色保护，也可作为压铸铝 ADC12 拉白剂使用（见功能性系列第26项）。",
+        en: "Multi-Scenario Formula: YJ-705 works both for silver-plated anti-tarnish protection and for ADC12 die-cast aluminum brightening (listed as #26 under Functional Series)."
       },
       summary: {
         zh: "专用于金属镀银制品防硫化、防发黄变黑的银保护剂，有效保护银镀层长期光亮及优良导电性。",
         en: "Silver anti-tarnish protective agent guarding silver-plated components against sulfidation, yellowing, and blackening while preserving conductivity."
       },
       features: {
-        zh: ["强效阻隔空气中硫化物侵蚀，显著延长镀银接插件、饰品防变色周期", "膜层致密极薄，不影响镀银件焊接性能与低接触电阻要求", "同款 JG-705 亦可用于压铸铝 ADC12 拉白工艺"],
-        en: ["Blocks atmospheric sulfur to stop yellowing/blackening on silver plating", "Ultra-thin barrier maintains solderability and electrical contact", "Multi-scenario JG-705 formula also serves ADC12 brightening"]
+        zh: ["强效阻隔空气中硫化物侵蚀，显著延长镀银接插件、饰品防变色周期", "膜层致密极薄，不影响镀银件焊接性能与低接触电阻要求", "同款 YJ-705 亦可用于压铸铝 ADC12 拉白工艺"],
+        en: ["Blocks atmospheric sulfur to stop yellowing/blackening on silver plating", "Ultra-thin barrier maintains solderability and electrical contact", "Multi-scenario YJ-705 formula also serves ADC12 brightening"]
       },
       processNote: {
         zh: "用于金属镀银工序完成水洗后的浸泡保护处理，随后切水烘干。",
         en: "Immerse after silver plating and rinsing, followed by dewatering and drying."
       },
-      pairing: { zh: "大批量电镀流水线亦可选用 JG-706 金银电解保护粉，干燥推荐 JG-303", en: "For electrolytic protection lines consider JG-706; dry with JG-303" },
+      pairing: { zh: "大批量电镀流水线亦可选用 YJ-706 金银电解保护粉，干燥推荐 YJ-303", en: "For electrolytic protection lines consider YJ-706; dry with YJ-303" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-705-silver.jpg"
     },
     {
       id: "jg-706",
       seq: 36,
-      code: "JG-706",
+      code: "YJ-706",
       name: { zh: "金银电解保护粉", en: "Gold & Silver Electrolytic Protective Powder" },
       series: "protective",
       subSeries: "precious-metal",
@@ -1387,7 +1397,7 @@ window.YOUJIE_DATA = {
         zh: "溶于纯水后置于电镀线末道电解保护槽，搭配整流器低压通电处理。",
         en: "Dissolve in DI water for final electrolytic protection tank at low voltage."
       },
-      pairing: { zh: "处理后建议搭配纯水洗及 JG-303 切水干燥", en: "Follow with DI water rinse and JG-303 dewatering" },
+      pairing: { zh: "处理后建议搭配纯水洗及 YJ-303 切水干燥", en: "Follow with DI water rinse and YJ-303 dewatering" },
       packaging: { zh: "25kg/袋（防潮复合编织袋，保质期2年）", en: "25 kg Moisture-Proof Bag (2-Year Shelf Life)" },
       image: "assets/images/products/jg-706.jpg"
     },
@@ -1396,7 +1406,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-101",
       seq: 37,
-      code: "JG-101",
+      code: "YJ-101",
       name: { zh: "通用性脱漆剂", en: "General-Purpose Paint Stripper" },
       series: "paint-stripper",
       subSeries: "general-stripper",
@@ -1423,7 +1433,7 @@ window.YOUJIE_DATA = {
     {
       id: "jg-102",
       seq: 38,
-      code: "JG-102",
+      code: "YJ-102",
       name: { zh: "强力脱漆剂", en: "Heavy-Duty Paint Stripper" },
       series: "paint-stripper",
       subSeries: "general-stripper",
@@ -1443,14 +1453,14 @@ window.YOUJIE_DATA = {
         zh: "适合高难度涂层浸泡脱漆，使用过程请注意槽口密封与通风防护。",
         en: "Ideal for tough coating immersion stripping; maintain proper tank cover and ventilation."
       },
-      pairing: { zh: "返工工件脱漆水洗后可直接进入除油或防锈(JG-704)工序", en: "After rinsing, proceed to cleaning or JG-704 rust prevention" },
+      pairing: { zh: "返工工件脱漆水洗后可直接进入除油或防锈(YJ-704)工序", en: "After rinsing, proceed to cleaning or YJ-704 rust prevention" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-102.jpg"
     },
     {
       id: "jg-102a",
       seq: 39,
-      code: "JG-102A",
+      code: "YJ-102A",
       name: { zh: "塑粉脱漆剂", en: "Powder Coating Stripper" },
       series: "paint-stripper",
       subSeries: "special-stripper",
@@ -1470,14 +1480,14 @@ window.YOUJIE_DATA = {
         zh: "适用于喷塑不良品返工清理及喷塑件翻新处理。",
         en: "Recommended for powder-coating rework and surface refurbishment."
       },
-      pairing: { zh: "若清理喷塑/光油线挂具厚重积漆，建议选用 JG-103 挂具脱漆剂", en: "For heavy rack build-up stripping, see JG-103 Rack Stripper" },
+      pairing: { zh: "若清理喷塑/光油线挂具厚重积漆，建议选用 YJ-103 挂具脱漆剂", en: "For heavy rack build-up stripping, see YJ-103 Rack Stripper" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-102a.jpg"
     },
     {
       id: "jg-103",
       seq: 40,
-      code: "JG-103",
+      code: "YJ-103",
       name: { zh: "挂具脱漆剂", en: "Varnish Rack Paint Stripper" },
       series: "paint-stripper",
       subSeries: "special-stripper",
@@ -1497,14 +1507,14 @@ window.YOUJIE_DATA = {
         zh: "专为光油涂装挂具定期浸泡清理设计，清理后高压水枪冲洗即可投入使用。",
         en: "Designed for periodic immersion cleaning of varnish racks followed by high-pressure water rinse."
       },
-      pairing: { zh: "如为电泳涂装挂具清理，推荐选用 JG-105 电泳脱漆剂", en: "For E-coat racks, use JG-105 Electrophoretic Coating Stripper" },
+      pairing: { zh: "如为电泳涂装挂具清理，推荐选用 YJ-105 电泳脱漆剂", en: "For E-coat racks, use YJ-105 Electrophoretic Coating Stripper" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-103.jpg"
     },
     {
       id: "jg-105",
       seq: 41,
-      code: "JG-105",
+      code: "YJ-105",
       name: { zh: "电泳脱漆剂", en: "Electrophoretic Coating Stripper" },
       series: "paint-stripper",
       subSeries: "special-stripper",
@@ -1524,14 +1534,14 @@ window.YOUJIE_DATA = {
         zh: "广泛用于电泳挂具日常除漆维护及电泳不良品整体返工浸泡。",
         en: "Widely used for routine E-coat rack maintenance and E-coat reject rework."
       },
-      pairing: { zh: "若需高温高效处理黑泳厚漆，可配套参考 JG-109A 黑泳高温脱漆剂", en: "For high-temp black E-coat stripping, also see JG-109A" },
+      pairing: { zh: "若需高温高效处理黑泳厚漆，可配套参考 YJ-109A 黑泳高温脱漆剂", en: "For high-temp black E-coat stripping, also see YJ-109A" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-105.jpg"
     },
     {
       id: "jg-107",
       seq: 42,
-      code: "JG-107",
+      code: "YJ-107",
       name: { zh: "碱性脱漆剂", en: "Alkaline Paint Stripper" },
       series: "paint-stripper",
       subSeries: "general-stripper",
@@ -1551,14 +1561,14 @@ window.YOUJIE_DATA = {
         zh: "配合加温槽液浸泡使用可显著加快碱性皂化剥离速度（铝锌轻金属慎用，请先咨询试样）。",
         en: "Heated immersion speeds alkaline stripping (consult us before use on aluminum/zinc)."
       },
-      pairing: { zh: "钢铁件脱漆后可衔接 JG-704 防锈或 JG-600A 皮膜", en: "Follow with JG-704 rust preventive or JG-600A on steel" },
+      pairing: { zh: "钢铁件脱漆后可衔接 YJ-704 防锈或 YJ-600A 皮膜", en: "Follow with YJ-704 rust preventive or YJ-600A on steel" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-107.jpg"
     },
     {
       id: "jg-109",
       seq: 43,
-      code: "JG-109",
+      code: "YJ-109",
       name: { zh: "高温脱漆剂", en: "High-Temperature Paint Stripper" },
       series: "paint-stripper",
       subSeries: "hot-stripper",
@@ -1578,14 +1588,14 @@ window.YOUJIE_DATA = {
         zh: "建议配套温控加热槽运行，脱漆后高压清水冲净。",
         en: "Operate in temperature-controlled heated tanks followed by high-pressure water rinse."
       },
-      pairing: { zh: "黑泳涂层高温脱漆建议优先选择 JG-109A", en: "For black E-coatings, prefer JG-109A" },
+      pairing: { zh: "黑泳涂层高温脱漆建议优先选择 YJ-109A", en: "For black E-coatings, prefer YJ-109A" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-109.jpg"
     },
     {
       id: "jg-109a",
       seq: 44,
-      code: "JG-109A",
+      code: "YJ-109A",
       name: { zh: "黑泳高温脱漆剂", en: "High-Temp Black Electrophoretic Stripper" },
       series: "paint-stripper",
       subSeries: "hot-stripper",
@@ -1598,14 +1608,14 @@ window.YOUJIE_DATA = {
         en: "High-temp deep-penetrating black E-coat stripper operating at 80–95°C to completely dissolve coatings even inside blind holes and seams."
       },
       features: {
-        zh: ["完全溶解·无残渣：精准分解漆层分子链而非成片剥落，避免堵塞滤网", "深层渗透·无死角：轻松清净涡轮叶片、紧固件螺纹及盲孔缝隙黑泳漆", "资源循环利用：工作液稳定耐用，广泛服务汽车制造、精密五金与家电"],
+        zh: ["完全溶解、无残渣：精准分解漆层分子链而非成片剥落，避免堵塞滤网", "深层渗透、无死角：轻松清净涡轮叶片、紧固件螺纹及盲孔缝隙黑泳漆", "资源循环利用：工作液稳定耐用，广泛服务汽车制造、精密五金与家电"],
         en: ["Completely dissolves paint chains without flaky debris clogging filters", "Reaches tight seams, threads, and blind holes thoroughly", "Recyclable working solution for automotive, hardware, and appliance lines"]
       },
       processNote: {
         zh: "推荐工艺：加热至 80–95℃，浸泡 10–30 分钟至漆层完全溶解后高压清水冲洗。",
         en: "Recommended process: Heat to 80–95°C, immerse for 10–30 min until fully dissolved, then high-pressure water rinse."
       },
-      pairing: { zh: "清洗返工后可按需求对接 JG-704 防锈或重涂前处理", en: "Follow with JG-704 rust prevention or pre-coat line" },
+      pairing: { zh: "清洗返工后可按需求对接 YJ-704 防锈或重涂前处理", en: "Follow with YJ-704 rust prevention or pre-coat line" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-109a.jpg"
     },
@@ -1614,61 +1624,61 @@ window.YOUJIE_DATA = {
     {
       id: "jg-600b",
       seq: 45,
-      code: "JG-600B",
+      code: "YJ-600B",
       name: { zh: "促进剂", en: "Phosphating Accelerator" },
       series: "auxiliary",
       subSeries: "aux-care",
       form: "liquid",
       isStar: false,
       substrates: ["steel"],
-      scope: { zh: "搭配 JG-600A 使用（冷轧板，钢铁）", en: "Paired with JG-600A (Cold-Rolled Sheet, Steel)" },
+      scope: { zh: "搭配 YJ-600A 使用（冷轧板，钢铁）", en: "Paired with YJ-600A (Cold-Rolled Sheet, Steel)" },
       summary: {
-        zh: "专门搭配 JG-600A 锌系皮膜剂使用的磷化促进剂，加速成膜反应进程，缩短处理时间并提升皮膜致密度与品质。",
-        en: "Phosphating accelerator formulated to work with JG-600A Zinc Conversion Coating, speeding reaction kinetics and refining film density."
+        zh: "专门搭配 YJ-600A 锌系皮膜剂使用的磷化促进剂，加速成膜反应进程，缩短处理时间并提升皮膜致密度与品质。",
+        en: "Phosphating accelerator formulated to work with YJ-600A Zinc Conversion Coating, speeding reaction kinetics and refining film density."
       },
       features: {
-        zh: ["显著加速锌系皮膜成膜反应速度，缩短流水线处理节拍", "协助消除工件表面钝化死角，形成更致密细腻的磷酸盐膜", "协同维护 JG-600A 槽液酸比与游离酸平衡，稳定良品率"],
-        en: ["Accelerates zinc phosphating kinetics to shorten line cycle time", "Promotes dense, uniform crystal growth across complex shapes", "Helps stabilize JG-600A bath equilibrium"]
+        zh: ["显著加速锌系皮膜成膜反应速度，缩短流水线处理节拍", "协助消除工件表面钝化死角，形成更致密细腻的磷酸盐膜", "协同维护 YJ-600A 槽液酸比与游离酸平衡，稳定良品率"],
+        en: ["Accelerates zinc phosphating kinetics to shorten line cycle time", "Promotes dense, uniform crystal growth across complex shapes", "Helps stabilize YJ-600A bath equilibrium"]
       },
       processNote: {
-        zh: "按工艺检测点滴或定时补加至 JG-600A 锌系皮膜槽中协同使用。",
-        en: "Dose directly into JG-600A working bath per titration/control schedule."
+        zh: "按工艺检测点滴或定时补加至 YJ-600A 锌系皮膜槽中协同使用。",
+        en: "Dose directly into YJ-600A working bath per titration/control schedule."
       },
-      pairing: { zh: "核心配套：JG-600C 表调 + JG-600A 锌系皮膜剂 + JG-600B 促进剂", en: "Core trio: JG-600C + JG-600A + JG-600B" },
+      pairing: { zh: "核心配套：YJ-600C 表调 + YJ-600A 锌系皮膜剂 + YJ-600B 促进剂", en: "Core trio: YJ-600C + YJ-600A + YJ-600B" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-600b.jpg"
     },
     {
       id: "jg-600c",
       seq: 46,
-      code: "JG-600C",
+      code: "YJ-600C",
       name: { zh: "表调", en: "Surface Conditioner" },
       series: "auxiliary",
       subSeries: "aux-care",
       form: "powder",
       isStar: false,
       substrates: ["steel"],
-      scope: { zh: "搭配 JG-600A 使用（冷轧板，钢铁）", en: "Paired with JG-600A (Cold-Rolled Sheet, Steel)" },
+      scope: { zh: "搭配 YJ-600A 使用（冷轧板，钢铁）", en: "Paired with YJ-600A (Cold-Rolled Sheet, Steel)" },
       summary: {
-        zh: "专门搭配 JG-600A 锌系皮膜剂使用的表面调整剂，在皮膜前均匀活化钢铁微观表面，诱导生成细密结晶基底。",
-        en: "Surface conditioner paired with JG-600A to activate steel micro-surfaces before phosphating and nucleate fine, uniform conversion crystals."
+        zh: "专门搭配 YJ-600A 锌系皮膜剂使用的表面调整剂，在皮膜前均匀活化钢铁微观表面，诱导生成细密结晶基底。",
+        en: "Surface conditioner paired with YJ-600A to activate steel micro-surfaces before phosphating and nucleate fine, uniform conversion crystals."
       },
       features: {
-        zh: ["消除钢铁件经酸洗或强碱除油后的表面微观活性差异", "提供高密度晶核吸附位点，使后续 JG-600A 皮膜晶体更细小均匀", "显著减少涂层泛黄、结晶粗大及流挂等涂装外观缺陷"],
-        en: ["Equalizes micro-surface activity after alkaline degreasing or pickling", "Seeds dense nucleation sites for finer, tighter JG-600A crystals", "Prevents coarse crystallization and improves topcoat appearance"]
+        zh: ["消除钢铁件经酸洗或强碱除油后的表面微观活性差异", "提供高密度晶核吸附位点，使后续 YJ-600A 皮膜晶体更细小均匀", "显著减少涂层泛黄、结晶粗大及流挂等涂装外观缺陷"],
+        en: ["Equalizes micro-surface activity after alkaline degreasing or pickling", "Seeds dense nucleation sites for finer, tighter YJ-600A crystals", "Prevents coarse crystallization and improves topcoat appearance"]
       },
       processNote: {
-        zh: "位于除油/酸洗水洗之后、JG-600A 锌系皮膜槽之前单独设槽浸泡或喷淋。",
-        en: "Operated in a dedicated conditioning tank immediately before JG-600A phosphating."
+        zh: "位于除油/酸洗水洗之后、YJ-600A 锌系皮膜槽之前单独设槽浸泡或喷淋。",
+        en: "Operated in a dedicated conditioning tank immediately before YJ-600A phosphating."
       },
-      pairing: { zh: "核心配套：JG-600C 表调 → JG-600A 锌系皮膜剂 (+ JG-600B 促进剂)", en: "Core trio: JG-600C → JG-600A (+ JG-600B)" },
+      pairing: { zh: "核心配套：YJ-600C 表调 → YJ-600A 锌系皮膜剂 (+ YJ-600B 促进剂)", en: "Core trio: YJ-600C → YJ-600A (+ YJ-600B)" },
       packaging: { zh: "2kg/袋（10袋装，20kg/箱，保质期2年）", en: "2 kg Bag (10 bags / 20 kg Carton, 2-Year Shelf Life)" },
       image: "assets/images/products/jg-600c.jpg"
     },
     {
       id: "jg-704",
       seq: 47,
-      code: "JG-704",
+      code: "YJ-704",
       name: { zh: "金属防锈剂", en: "Metal Rust Preventive" },
       series: "auxiliary",
       subSeries: "aux-care",
@@ -1688,7 +1698,7 @@ window.YOUJIE_DATA = {
         zh: "适用于钢铁冲压件、机加工轴齿及除锈水洗后的浸泡、喷涂防锈处理。",
         en: "Apply by immersion or spray on machined, stamped, or freshly derusted steel parts."
       },
-      pairing: { zh: "常配合 JG-209 除锈剂、JG-861 除油粉及机械加工后工序防锈使用", en: "Ideal following JG-209 derusting, JG-861 degreasing, or CNC machining" },
+      pairing: { zh: "常配合 YJ-209 除锈剂、YJ-861 除油粉及机械加工后工序防锈使用", en: "Ideal following YJ-209 derusting, YJ-861 degreasing, or CNC machining" },
       packaging: { zh: "25kg/桶（高密度蓝色工业桶，保质期1年）", en: "25 kg Blue HDPE Drum (1-Year Shelf Life)" },
       image: "assets/images/products/jg-704.jpg"
     }
@@ -1707,11 +1717,11 @@ window.YOUJIE_DATA = {
         en: "An integrated workflow for stamped parts, enclosures, and automotive steel structures—from heavy-oil removal and derusting to fine conversion coating and rust prevention."
       },
       steps: [
-        { step: "01", title: { zh: "高温/强力脱脂", en: "Degreasing" }, codes: ["JG-861", "JG-865", "JG-860"] },
-        { step: "02", title: { zh: "快速除锈（按需）", en: "Derusting" }, codes: ["JG-209"] },
-        { step: "03", title: { zh: "表面调整", en: "Conditioning" }, codes: ["JG-600C"] },
-        { step: "04", title: { zh: "皮膜/磷化", en: "Phosphating" }, codes: ["JG-600A", "JG-600B", "JG-610"] },
-        { step: "05", title: { zh: "防锈/切水", en: "Protection" }, codes: ["JG-704", "JG-303"] }
+        { step: "01", title: { zh: "高温/强力脱脂", en: "Degreasing" }, codes: ["YJ-861", "YJ-865", "YJ-860"] },
+        { step: "02", title: { zh: "快速除锈（按需）", en: "Derusting" }, codes: ["YJ-209"] },
+        { step: "03", title: { zh: "表面调整", en: "Conditioning" }, codes: ["YJ-600C"] },
+        { step: "04", title: { zh: "皮膜/磷化", en: "Phosphating" }, codes: ["YJ-600A", "YJ-600B", "YJ-610"] },
+        { step: "05", title: { zh: "防锈/切水", en: "Protection" }, codes: ["YJ-704", "YJ-303"] }
       ]
     },
     {
@@ -1723,10 +1733,10 @@ window.YOUJIE_DATA = {
         en: "Tailored for new-energy housings, 3C electronics, auto die-castings, and aluminum profiles—eliminating silica smut and forming durable blue or clear passivation."
       },
       steps: [
-        { step: "01", title: { zh: "铝材/三合一清洗", en: "Cleaning" }, codes: ["JG-206", "JG-205", "JG-204A"] },
-        { step: "02", title: { zh: "压铸铝拉白（可选）", en: "Brightening" }, codes: ["JG-705"] },
-        { step: "03", title: { zh: "蓝膜/本色钝化", en: "Passivation" }, codes: ["JG-502", "JG-503", "JG-501"] },
-        { step: "04", title: { zh: "切水防斑", en: "Dewatering" }, codes: ["JG-303"] }
+        { step: "01", title: { zh: "铝材/三合一清洗", en: "Cleaning" }, codes: ["YJ-206", "YJ-205", "YJ-204A"] },
+        { step: "02", title: { zh: "压铸铝拉白（可选）", en: "Brightening" }, codes: ["YJ-705"] },
+        { step: "03", title: { zh: "蓝膜/本色钝化", en: "Passivation" }, codes: ["YJ-502", "YJ-503", "YJ-501"] },
+        { step: "04", title: { zh: "切水防斑", en: "Dewatering" }, codes: ["YJ-303"] }
       ]
     },
     {
@@ -1738,10 +1748,10 @@ window.YOUJIE_DATA = {
         en: "Eliminates zinc-alloy plating blistering while delivering rapid chemical/electrolytic polishing and anti-tarnish protection for copper and stainless steel."
       },
       steps: [
-        { step: "01", title: { zh: "合金除油除蜡", en: "Alloy Prep" }, codes: ["JG-862", "JG-811", "JG-866A"] },
-        { step: "02", title: { zh: "无灰脱膜活化", en: "Desmutting" }, codes: ["JG-301", "JG-302"] },
-        { step: "03", title: { zh: "抛光/研磨增亮", en: "Polishing" }, codes: ["JG-701", "JG-701A", "JG-601", "JG-901"] },
-        { step: "04", title: { zh: "钝化锁色保护", en: "Sealing" }, codes: ["JG-702", "JG-703", "JG-602"] }
+        { step: "01", title: { zh: "合金除油除蜡", en: "Alloy Prep" }, codes: ["YJ-862", "YJ-811", "YJ-866A"] },
+        { step: "02", title: { zh: "无灰脱膜活化", en: "Desmutting" }, codes: ["YJ-301", "YJ-302"] },
+        { step: "03", title: { zh: "抛光/研磨增亮", en: "Polishing" }, codes: ["YJ-701", "YJ-701A", "YJ-601", "YJ-901"] },
+        { step: "04", title: { zh: "钝化锁色保护", en: "Sealing" }, codes: ["YJ-702", "YJ-703", "YJ-602"] }
       ]
     },
     {
@@ -1753,10 +1763,10 @@ window.YOUJIE_DATA = {
         en: "Comprehensive ambient and heated stripping formulas with recyclable bath life to recover reject parts and restore rack conductivity safely."
       },
       steps: [
-        { step: "01", title: { zh: "通用/强力返工", en: "General & Heavy" }, codes: ["JG-101", "JG-102", "JG-107"] },
-        { step: "02", title: { zh: "塑粉/光油挂具", en: "Powder & Varnish" }, codes: ["JG-102A", "JG-103"] },
-        { step: "03", title: { zh: "电泳专脱维护", en: "E-Coat Stripper" }, codes: ["JG-105"] },
-        { step: "04", title: { zh: "高温黑泳深溶", en: "High-Temp" }, codes: ["JG-109", "JG-109A"] }
+        { step: "01", title: { zh: "通用/强力返工", en: "General & Heavy" }, codes: ["YJ-101", "YJ-102", "YJ-107"] },
+        { step: "02", title: { zh: "塑粉/光油挂具", en: "Powder & Varnish" }, codes: ["YJ-102A", "YJ-103"] },
+        { step: "03", title: { zh: "电泳专脱维护", en: "E-Coat Stripper" }, codes: ["YJ-105"] },
+        { step: "04", title: { zh: "高温黑泳深溶", en: "High-Temp" }, codes: ["YJ-109", "YJ-109A"] }
       ]
     }
   ],
@@ -1811,8 +1821,8 @@ window.YOUJIE_DATA = {
    * 核心售后服务保障（随叫随到 · 贴心技术服务）
    */
   afterSales: {
-    eyebrow: "SERVICE-FIRST PROMISE · 随叫随到售后服务",
-    title: { zh: "以服务为核心 · 售后全程随叫随到", en: "Service-First Commitment · Always On Call" },
+    eyebrow: "SERVICE-FIRST PROMISE | 随叫随到售后服务",
+    title: { zh: "以服务为核心，售后全程随叫随到", en: "Service-First Commitment | Always On Call" },
     subtitle: {
       zh: "卖的不只是清洗助剂，更是省心稳定的产线保障——遇到任何工况问题随叫随到、态度真诚热情，陪您一起把良率做稳。",
       en: "More than chemical formulations—we deliver responsive, warm, hands-on after-sales engineering to keep your production line running smoothly."
@@ -1820,7 +1830,7 @@ window.YOUJIE_DATA = {
     pillars: [
       {
         num: "01",
-        title: { zh: "随叫随到 · 极速响应", en: "On-Call Rapid Response" },
+        title: { zh: "随叫随到，极速响应", en: "On-Call Rapid Response" },
         desc: {
           zh: "无论槽液异常、工件挂灰还是换型调试，范先生技术团队随时待命、快速到场或视频指导，不耽误产线交付进度。",
           en: "Whenever bath issues or line transitions arise, Mr. Fan's technical team responds promptly on-site or remotely so your output never stalls."
@@ -1828,7 +1838,7 @@ window.YOUJIE_DATA = {
       },
       {
         num: "02",
-        title: { zh: "真诚服务 · 耐心负责", en: "Warm & Dedicated Attitude" },
+        title: { zh: "真诚服务，耐心负责", en: "Warm & Dedicated Attitude" },
         desc: {
           zh: "坚持「以客为尊、务实守信」，无论大单小单或试样排查都一视同仁，细致解答操作员的每一个细节疑问。",
           en: "Warm, patient, customer-first support for every inquiry and trial—large or small—down to every operator question."
@@ -1865,37 +1875,37 @@ window.YOUJIE_DATA = {
   effectCases: [
     {
       id: "case-fan-frame",
-      code: "JG-206",
+      code: "YJ-206",
       productId: "jg-206",
       image: "assets/images/cases/jg-206-fan-frame.jpg",
-      badge: { zh: "JG-206 三合一清洗剂", en: "JG-206 3-in-1 Cleaner" },
+      badge: { zh: "YJ-206 三合一清洗剂", en: "YJ-206 3-in-1 Cleaner" },
       title: { zh: "压铸铝 ADC12 风机框清洗前后对比", en: "ADC12 Die-Cast Fan Frame Cleaning Comparison" },
       desc: {
-        zh: "实拍对照（左：清洗前表面发灰氧化油污；右：JG-206 三合一处理后通体银白洁净，压铸硅灰彻底清除、表面均匀无发暗）。",
-        en: "Left: Before cleaning (dark silica smut & oil); Right: After JG-206 3-in-1 treatment (uniform clean metallic finish)."
+        zh: "实拍对照（左：清洗前表面发灰氧化油污；右：YJ-206 三合一处理后通体银白洁净，压铸硅灰彻底清除、表面均匀无发暗）。",
+        en: "Left: Before cleaning (dark silica smut & oil); Right: After YJ-206 3-in-1 treatment (uniform clean metallic finish)."
       }
     },
     {
       id: "case-bracket",
-      code: "JG-206",
+      code: "YJ-206",
       productId: "jg-206",
       image: "assets/images/cases/jg-206-bracket.jpg",
-      badge: { zh: "JG-206 三合一清洗剂", en: "JG-206 3-in-1 Cleaner" },
+      badge: { zh: "YJ-206 三合一清洗剂", en: "YJ-206 3-in-1 Cleaner" },
       title: { zh: "压铸铝精密结构支架清洗前后对比", en: "Die-Cast Precision Bracket Cleaning Comparison" },
       desc: {
-        zh: "实拍对照（左：清洗前表面暗沉油渍；右：JG-206 处理后孔位与筋位洁净发亮，直接满足后续钝化及涂装要求）。",
-        en: "Left: Before cleaning (dull oil & dark smut); Right: After JG-206 treatment (clean recesses & uniform brightness)."
+        zh: "实拍对照（左：清洗前表面暗沉油渍；右：YJ-206 处理后孔位与筋位洁净发亮，直接满足后续钝化及涂装要求）。",
+        en: "Left: Before cleaning (dull oil & dark smut); Right: After YJ-206 treatment (clean recesses & uniform brightness)."
       }
     },
     {
       id: "case-adc12-heatsink",
-      code: "JG-206",
+      code: "YJ-206",
       productId: "jg-206",
       image: "assets/images/cases/adc12-heatsink.jpg",
       badge: { zh: "ADC12 压铸铝散热器", en: "ADC12 Heat Sink Treatment" },
       title: { zh: "压铸铝 ADC12 复杂翅片工件表面处理实拍", en: "Complex ADC12 Finned Heat Sink Surface Treatment" },
       desc: {
-        zh: "实拍展示（深槽密集翅片整体处理均一，边角零腐蚀发黑；如您后续提供铜件抛光实拍，可一键补充对应 JG-701A 案例位）。",
+        zh: "实拍展示（深槽密集翅片整体处理均一，边角零腐蚀发黑；如您后续提供铜件抛光实拍，可一键补充对应 YJ-701A 案例位）。",
         en: "Uniform surface treatment across dense deep-finned ADC12 die castings with zero edge corrosion."
       }
     }
@@ -1916,8 +1926,8 @@ window.YOUJIE_DATA = {
         en: "SGS-CSTC Standards Technical Services Co., Ltd., Guangzhou Branch"
       },
       sampleName: {
-        zh: "JG-502 三价铬钝化剂（深绿色液体，主要成分：氯化铬）",
-        en: "JG-502 Trivalent Chromium Passivating Agent (Dark green liquid; Principal component: Chromium chloride)"
+        zh: "YJ-502 三价铬钝化剂（深绿色液体，主要成分：氯化铬）",
+        en: "YJ-502 Trivalent Chromium Passivating Agent (Dark green liquid; Principal component: Chromium chloride)"
       },
       entityNote: {
         zh: "由前身公司「东莞市洁高金属科技有限公司」送检（2026年品牌升级更名为优洁（东莞）新材料技术有限公司）",
@@ -1958,7 +1968,7 @@ window.YOUJIE_DATA = {
       navAbout: "关于优洁",
       navContact: "联系我们",
       allProducts: "全部 47 款产品",
-      searchPlaceholder: "搜索型号或名称（如 JG-861 / 脱漆 / 钝化）",
+      searchPlaceholder: "搜索型号或名称（如 YJ-861 / 脱漆 / 钝化）",
       searchBtn: "搜索",
       hotlineLabel: "业务咨询：",
       langSwitch: "English",
@@ -1973,7 +1983,7 @@ window.YOUJIE_DATA = {
       seriesSectionSub: "覆盖前处理除油、功能精饰、钝化保护、涂装脱漆及皮膜配套全流程",
       substrateQuickTitle: "按适用金属基材快速选型",
       substrateQuickSub: "点击工件材质，直达匹配的专属化学配方型号",
-      metricsTitle: "稳健积淀 · 值得信赖",
+      metricsTitle: "稳健积淀，值得信赖",
       industriesTitle: "服务行业与应用场景",
       industriesSub: "广泛服务华南及全国制造业客户，涵盖五金、压铸、汽配、3C、电镀涂装等多元工业领域",
       viewDetails: "查看详情",
@@ -1982,7 +1992,7 @@ window.YOUJIE_DATA = {
       // Products
       breadcrumbHome: "首页",
       productsPageTitle: "产品中心",
-      productsPageDesc: "六大系列 · 47 款成熟 JG 系列工业表面处理助剂，支持按系列、二级分类与金属基材多维筛选",
+      productsPageDesc: "六大系列共 47 款成熟 YJ 系列工业表面处理助剂，支持按系列、二级分类与金属基材多维筛选",
       filterSeriesLabel: "产品系列",
       filterAllSeries: "全部系列",
       filterSubSeriesLabel: "细分工艺",
@@ -2010,9 +2020,9 @@ window.YOUJIE_DATA = {
       modalPairing: "配套工艺建议",
       modalPackaging: "包装规格",
       modalCertification: "权威检测认证",
-      modalEffectGallery: "产线实拍 · 清洗处理效果对比",
+      modalEffectGallery: "产线实拍清洗效果对比",
       sgsSectionTitle: "SGS 国际权威环保合规检测（中英双语报告）",
-      sgsSectionSub: "严控环保安全品质，代表产品 JG-502 已通过 SGS 欧盟 RoHS 2.0 十项限用物质合规检测",
+      sgsSectionSub: "严控环保安全品质，代表产品 YJ-502 已通过 SGS 欧盟 RoHS 2.0 十项限用物质合规检测",
       sgsSwitchCn: "中文报告摘要",
       sgsSwitchEn: "English Official Report",
       modalCallBtn: "致电范先生咨询技术试样",
@@ -2022,9 +2032,9 @@ window.YOUJIE_DATA = {
       solutionsPageTitle: "行业与工艺解决方案",
       solutionsPageDesc: "针对不同金属材质与涂装前处理痛点，提供可落地的串联工艺配置（点击型号卡片即可查看详细参数）",
       solutionChainHeading: "四大标准表面处理工艺链",
-      effectCasesTitle: "产线实拍 · 清洗处理效果对比",
+      effectCasesTitle: "产线实拍清洗效果对比",
       effectCasesSub: "真实工件处理前后直观对比（如需对您的专属工件免费试样，欢迎寄件或联系范先生现场测试）",
-      afterSalesTitle: "随叫随到 · 贴心售后服务保障",
+      afterSalesTitle: "随叫随到，贴心售后服务保障",
       afterSalesSub: "以服务为核心，客户问题随叫随到、态度真诚热情——让每一槽工作液都在最佳状态稳定运行",
       // About
       aboutPageTitle: "关于优洁新材",
@@ -2066,7 +2076,7 @@ window.YOUJIE_DATA = {
       footerSeriesTitle: "产品中心",
       footerNavTitle: "快速导航",
       footerContactTitle: "联系优洁新材",
-      footerCopyright: "© 优洁（东莞）新材料技术有限公司 版权所有 · 持续稳健运营",
+      footerCopyright: "© 优洁（东莞）新材料技术有限公司 版权所有｜持续稳健运营",
       footerNote: "前身：东莞市洁高金属科技有限公司（始创于2007年）"
     },
     en: {
@@ -2076,7 +2086,7 @@ window.YOUJIE_DATA = {
       navAbout: "About Us",
       navContact: "Contact",
       allProducts: "All 47 Products",
-      searchPlaceholder: "Search model or keyword (e.g. JG-861, stripper, ADC12)",
+      searchPlaceholder: "Search model or keyword (e.g. YJ-861, stripper, ADC12)",
       searchBtn: "Search",
       hotlineLabel: "Hotline: ",
       langSwitch: "简体中文",
@@ -2090,7 +2100,7 @@ window.YOUJIE_DATA = {
       seriesSectionTitle: "Six Core Product Series",
       seriesSectionSub: "Full coverage from pre-treatment degreasing and polishing to passivation, stripping, and auxiliaries",
       substrateQuickTitle: "Quick Selection by Metal Substrate",
-      substrateQuickSub: "Select your workpiece material to jump directly to matched JG-series chemical formulas",
+      substrateQuickSub: "Select your workpiece material to jump directly to matched YJ-series chemical formulas",
       metricsTitle: "Experience You Can Rely On",
       industriesTitle: "Industries & Applications",
       industriesSub: "Serving hardware, die-casting, automotive, 3C electronics, plating, appliances, and precision machining",
@@ -2100,7 +2110,7 @@ window.YOUJIE_DATA = {
       // Products
       breadcrumbHome: "Home",
       productsPageTitle: "Product Center",
-      productsPageDesc: "6 Series · 47 Proven JG-Series Formulations with multi-axis filtering by series, sub-process, and metal substrate",
+      productsPageDesc: "6 Series, 47 Proven YJ-Series Formulations with multi-axis filtering by series, sub-process, and metal substrate",
       filterSeriesLabel: "Product Series",
       filterAllSeries: "All Series",
       filterSubSeriesLabel: "Sub-Process",
@@ -2130,7 +2140,7 @@ window.YOUJIE_DATA = {
       modalCertification: "Lab Certification",
       modalEffectGallery: "Before & After Treatment Photos",
       sgsSectionTitle: "SGS EU RoHS 2.0 Compliance Verification (Bilingual Report)",
-      sgsSectionSub: "Representative formula JG-502 verified compliant with EU RoHS Directive (EU) 2015/863 by SGS Guangzhou",
+      sgsSectionSub: "Representative formula YJ-502 verified compliant with EU RoHS Directive (EU) 2015/863 by SGS Guangzhou",
       sgsSwitchCn: "中文报告摘要",
       sgsSwitchEn: "English Official Report",
       modalCallBtn: "Call Mr. Fan for Technical Samples",

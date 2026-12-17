@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>优洁新材官网 | 手机端真机交互预览</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "YoujieNum";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2");
+      unicode-range: U+0030-0039;
+    }
+    :root {
+      --navy-900: #001d44;
+      --navy-800: #00306e;
+      --teal-500: #00a39b;
+      --slate-600: #475569;
+      --slate-200: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "YoujieNum", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--navy-900);
+      background:
+        radial-gradient(circle at 84% 10%, rgba(125, 211, 252, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 14% 86%, rgba(29, 78, 216, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mono-num {
+      font-family: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 249, 251, 0.92) 100%);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.72);
+      box-shadow:
+        0 10px 28px -18px rgba(5, 6, 8, 0.16),
+        0 4px 12px -8px rgba(29, 78, 216, 0.08),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-brand img {
+      height: 34px;
+      width: auto;
+      border-radius: 0;
+      object-fit: contain;
+      object-position: left center;
+      background: transparent;
+    }
+
+    .topbar-brand-title {
+      padding-left: 14px;
+      border-left: 1px solid rgba(203, 213, 225, 0.85);
+    }
+
+    .topbar-brand strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy-900);
+      white-space: nowrap;
+    }
+
+    .topbar-brand span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--teal-500);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(241, 245, 249, 0.85);
+      border: 1px solid rgba(203, 213, 225, 0.75);
+    }
+
+    .pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--navy-900);
+    }
+
+    .pill-btn.is-active {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1px solid rgba(29, 78, 216, 0.28);
+      box-shadow:
+        0 6px 16px -10px rgba(5, 6, 8, 0.22),
+        0 4px 12px -8px rgba(29, 78, 216, 0.22),
+        inset 0 1px 0 #ffffff;
+    }
+
+    .open-raw-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--navy-800);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .open-raw-btn:hover {
+      background: var(--navy-900);
+    }
+
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 28px 24px 36px;
+      flex-wrap: wrap;
+    }
+
+    /* Realistic Smartphone Frame (with iPhone Duo single & dual-screen support) */
+    .phone-stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 100%;
+    }
+
+    .viewport-readout-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      box-shadow:
+        0 10px 24px -16px rgba(5, 6, 8, 0.22),
+        0 4px 12px -8px rgba(29, 78, 216, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      color: #050608;
+    }
+
+    .viewport-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7dd3fc 0%, #1d4ed8 100%);
+      flex-shrink: 0;
+    }
+
+    .duo-target-toggle {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding-left: 8px;
+      border-left: 1px solid rgba(203, 213, 225, 0.85);
+    }
+
+    .duo-target-toggle.is-visible {
+      display: inline-flex;
+    }
+
+    .duo-pane-btn {
+      border: 0;
+      background: transparent;
+      color: var(--slate-600);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .duo-pane-btn.is-active {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .phone-chassis {
+      position: relative;
+      display: inline-flex;
+      align-items: stretch;
+      padding: 12px;
+      border-radius: 48px;
+      background: linear-gradient(145deg, #1b2230 0%, #050608 55%, #161e2e 100%);
+      box-shadow:
+        0 34px 72px -20px rgba(5, 6, 8, 0.34),
+        0 14px 30px -16px rgba(29, 78, 216, 0.14),
+        0 0 0 1px rgba(255, 255, 255, 0.20) inset,
+        0 0 0 2px #475569;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.3s ease;
+    }
+
+    .phone-chassis.is-duo-folded {
+      border-radius: 36px;
+    }
+
+    .phone-chassis.is-duo-folded .phone-screen {
+      border-radius: 28px;
+    }
+
+    .phone-chassis.is-duo-unfolded {
+      border-radius: 30px;
+      padding: 12px;
+    }
+
+    .phone-chassis.is-duo-unfolded .phone-screen {
+      border-radius: 22px;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), height 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.3s ease;
+    }
+
+    .phone-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 0 0 1px rgba(125, 211, 252, 0.14);
+      z-index: 12;
+    }
+
+    .duo-crease-guide {
+      display: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 18px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 11;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(5, 6, 8, 0.10) 38%,
+        rgba(125, 211, 252, 0.38) 50%,
+        rgba(5, 6, 8, 0.10) 62%,
+        transparent 100%
+      );
+      border-left: 1px dashed rgba(29, 78, 216, 0.32);
+      border-right: 1px dashed rgba(29, 78, 216, 0.32);
+    }
+
+    .phone-chassis.is-duo-unfolded.show-crease .duo-crease-guide {
+      display: block;
+    }
+
+    @media (max-width: 1360px) {
+      .phone-chassis.is-duo-unfolded {
+        transform: scale(0.88);
+        transform-origin: top center;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .phone-chassis.is-duo-unfolded {
+        transform: scale(0.74);
+        transform-origin: top center;
+      }
+    }
+
+    .phone-status-bar {
+      height: 36px;
+      flex-shrink: 0;
+      background: #111827;
+      color: #f8fafc;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 22px;
+      border-radius: 999px;
+      background: #030712;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .phone-iframe {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #f2f7fb;
+    }
+
+    .phone-home-bar {
+      height: 18px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(226, 232, 240, 0.6);
+    }
+
+    .phone-home-bar span {
+      width: 118px;
+      height: 4px;
+      border-radius: 999px;
+      background: #1e293b;
+      opacity: 0.72;
+    }
+
+    .guide-panel {
+      width: 320px;
+      max-width: 100%;
+      padding: 24px 22px;
+      border-radius: 20px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 249, 251, 0.90) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 18px 40px -22px rgba(5, 6, 8, 0.22),
+        0 10px 24px -16px rgba(29, 78, 216, 0.14),
+        inset 0 1px 0 #ffffff;
+    }
+
+    .guide-panel h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .guide-panel p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .guide-list li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(203, 213, 225, 0.65);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .guide-list strong {
+      display: block;
+      color: var(--navy-800);
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 820px) {
+      .guide-panel { width: 100%; }
+      .preview-topbar { padding: 10px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-topbar">
+    <div class="topbar-brand">
+      <a href="index.html" class="topbar-brand-logo" aria-label="优洁（东莞）新材料技术有限公司">
+        <img src="assets/images/logo-mark-transparent.png" alt="优洁新材 Logo" />
+      </a>
+      <div class="topbar-brand-title">
+        <strong>手机端真机交互预览</strong>
+        <span>YOUJIE MOBILE VIEWPORT SIMULATOR</span>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <div class="pill-group" id="deviceSizeGroup" aria-label="手机尺寸切换">
+        <button type="button" class="pill-btn is-active" data-size="390x844" data-mode="single">标准屏 390×844</button>
+        <button type="button" class="pill-btn" data-size="375x667" data-mode="single">紧凑屏 375×667</button>
+        <button type="button" class="pill-btn" data-size="430x932" data-mode="single">大屏 430×932</button>
+        <button type="button" class="pill-btn" data-size="466x678" data-mode="duo-folded">iPhone Duo 外屏 466×678</button>
+        <button type="button" class="pill-btn" data-size="890x626" data-mode="duo-unfolded">iPhone Duo 内屏 890×626</button>
+      </div>
+
+      <div class="pill-group" id="routeJumpGroup" aria-label="快速切换页面">
+        <button type="button" class="pill-btn is-active" data-hash="#home">首页</button>
+        <button type="button" class="pill-btn" data-hash="#products">产品中心</button>
+        <button type="button" class="pill-btn" data-hash="#solutions">行业方案</button>
+        <button type="button" class="pill-btn" data-hash="#about">关于优洁</button>
+        <button type="button" class="pill-btn" data-hash="#contact">联系我们</button>
+      </div>
+
+      <a href="index.html#home" target="_blank" rel="noopener" class="open-raw-btn" id="openRawLink">新标签打开 ↗</a>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="phone-stage-col">
+      <div class="viewport-readout-bar">
+        <span class="viewport-dot" aria-hidden="true"></span>
+        <span class="mono-num" id="viewportBadge">390×844</span>
+        <div class="duo-target-toggle" id="duoTargetToggle">
+          <button type="button" class="duo-pane-btn is-active" id="duoMorphBtn">一键展开</button>
+          <button type="button" class="duo-pane-btn" id="duoCreaseBtn" hidden>折痕参考线</button>
+        </div>
+      </div>
+
+      <div class="phone-chassis" id="phoneChassis">
+        <div class="phone-screen" id="phoneScreen">
+          <div class="phone-status-bar">
+            <span class="mono-num">23:55</span>
+            <div class="dynamic-island" aria-hidden="true"></div>
+            <div class="status-icons mono-num">
+              <span>5G</span>
+              <span>100%</span>
+            </div>
+          </div>
+          <iframe id="mobileFrame" class="phone-iframe" src="index.html#home" title="优洁新材官网手机端预览"></iframe>
+          <div class="duo-crease-guide" aria-hidden="true"></div>
+          <div class="phone-home-bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="guide-panel">
+      <h2>手机端交互测试提示</h2>
+      <p>左侧手机框内是真实可滑动、可点击的官网页面，您可以直接像操作手机一样体验全部功能：</p>
+      <ul class="guide-list">
+        <li>
+          <strong>1. 触控级 WebGL2 玻璃停靠栏与精简抽屉</strong>
+          底部居中只保留 5 个图标入口，触控滑动可联动 WebGL2 光学折射胶囊、精细刻度尺与邻居跟随运动；右上角“☰”可展开浮动玻璃菜单直达全站 6 个核心栏目。
+        </li>
+        <li>
+          <strong>2. 顶部冰蓝左置加长搜索 + 克制微光可点击卡片</strong>
+          顶部浅冰蓝轻玻璃栏左侧直接开放长条型号搜索，支持全站电话一键复制/拨号；仅可点击产品与系列卡片保留轻微细边聚光，阅读区干净无压边。
+        </li>
+        <li>
+          <strong>3. iPhone Duo 真机双态（466×678 外屏 &amp; 890×626 内屏）</strong>
+          按真机 3x 逻辑视口深度适配短宽外屏（466×678）与 10:7 横向展开内屏（890×626），支持同屏“一键展开/折叠”平滑过渡与安全区/折痕参考线校验。
+        </li>
+        <li>
+          <strong>4. 全站 5 大核心页面一键切换</strong>
+          可使用顶部导航标签快速在首页、产品中心、行业方案、关于优洁与联系我们间切换，并在标准手机与 iPhone Duo 双态下实时验证交互表现。
+        </li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const chassisEl = document.getElementById("phoneChassis");
+      const screenEl = document.getElementById("phoneScreen");
+      const frameEl = document.getElementById("mobileFrame");
+      const openRawLink = document.getElementById("openRawLink");
+      const viewportBadge = document.getElementById("viewportBadge");
+      const duoTargetToggle = document.getElementById("duoTargetToggle");
+      const morphBtn = document.getElementById("duoMorphBtn");
+      const creaseBtn = document.getElementById("duoCreaseBtn");
+      const cacheBust = "v=" + Date.now();
+      let activeMode = "single";
+
+      if (frameEl) {
+        frameEl.src = "index.html?" + cacheBust + "#home";
+      }
+      if (openRawLink) {
+        openRawLink.href = "index.html?" + cacheBust + "#home";
+      }
+
+      function applySizeButton(btn) {
+        if (!btn) return;
+        const [w, h] = btn.dataset.size.split("x").map(Number);
+        activeMode = btn.dataset.mode || "single";
+        const isFolded = activeMode === "duo-folded";
+        const isUnfolded = activeMode === "duo-unfolded";
+
+        chassisEl.classList.toggle("is-duo-folded", isFolded);
+        chassisEl.classList.toggle("is-duo-unfolded", isUnfolded);
+        duoTargetToggle.classList.toggle("is-visible", isFolded || isUnfolded);
+
+        screenEl.style.width = w + "px";
+        screenEl.style.height = h + "px";
+
+        if (morphBtn) {
+          morphBtn.textContent = isUnfolded ? "一键折叠" : "一键展开";
+        }
+        if (creaseBtn) {
+          creaseBtn.hidden = !isUnfolded;
+          if (!isUnfolded) {
+            chassisEl.classList.remove("show-crease");
+            creaseBtn.classList.remove("is-active");
+          }
+        }
+
+        if (viewportBadge) {
+          viewportBadge.textContent = isUnfolded
+            ? `${w}×${h} | iPhone Duo 内屏展开 (3x)`
+            : isFolded
+              ? `${w}×${h} | iPhone Duo 外屏 (3x)`
+              : `${w}×${h}`;
+        }
+
+        document.querySelectorAll("[data-size]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      }
+
+      document.querySelectorAll("[data-size]").forEach((btn) => {
+        btn.addEventListener("click", () => applySizeButton(btn));
+      });
+
+      if (morphBtn) {
+        morphBtn.addEventListener("click", () => {
+          const targetMode = activeMode === "duo-unfolded" ? "duo-folded" : "duo-unfolded";
+          const targetBtn = document.querySelector(`[data-mode="${targetMode}"]`);
+          applySizeButton(targetBtn);
+        });
+      }
+
+      if (creaseBtn) {
+        creaseBtn.addEventListener("click", () => {
+          const shown = chassisEl.classList.toggle("show-crease");
+          creaseBtn.classList.toggle("is-active", shown);
+        });
+      }
+
+      document.querySelectorAll("[data-hash]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const h = btn.dataset.hash;
+          const bustedUrl = "index.html?" + cacheBust + h;
+          if (frameEl) {
+            frameEl.src = bustedUrl;
+          }
+          openRawLink.href = bustedUrl;
+          document.querySelectorAll("[data-hash]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

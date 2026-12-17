@@ -23,7 +23,7 @@
   }
 
   function renderPoster() {
-    const starOrder = ["JG-861", "JG-865", "JG-204", "JG-102", "JG-105"];
+    const starOrder = ["YJ-861", "YJ-865", "YJ-204", "YJ-102", "YJ-105"];
     const starList = starOrder
       .map((c) => DATA.products.find((p) => p.code === c))
       .filter(Boolean);
@@ -34,12 +34,12 @@
         note: "重油脱脂 · 磷化皮膜 · 除锈防锈",
         accent: "#24406b",
         items: [
-          { code: "JG-861", tag: "高温除油粉", star: true },
-          { code: "JG-865", tag: "黑碱强力脱脂", star: true },
-          { code: "JG-209", tag: "循环除锈剂" },
-          { code: "JG-600A/B/C", tag: "锌系皮膜组合" },
-          { code: "JG-610", tag: "铁系磷化剂" },
-          { code: "JG-704", tag: "金属防锈剂" }
+          { code: "YJ-861", tag: "高温除油粉", star: true },
+          { code: "YJ-865", tag: "黑碱强力脱脂", star: true },
+          { code: "YJ-209", tag: "循环除锈剂" },
+          { code: "YJ-600A/B/C", tag: "锌系皮膜组合" },
+          { code: "YJ-610", tag: "铁系磷化剂" },
+          { code: "YJ-704", tag: "金属防锈剂" }
         ]
       },
       {
@@ -47,12 +47,12 @@
         note: "去油拉白 · 除硅灰 · 蓝膜本色钝化",
         accent: "#1f6f8b",
         items: [
-          { code: "JG-206", tag: "ADC12三合一清洗" },
-          { code: "JG-205", tag: "纯铝材清洗剂" },
-          { code: "JG-705", tag: "压铸铝拉白剂" },
-          { code: "JG-501", tag: "铝材钝化剂" },
-          { code: "JG-502", tag: "蓝色钝化剂 (SGS)" },
-          { code: "JG-503", tag: "本色钝化剂" }
+          { code: "YJ-206", tag: "ADC12三合一清洗" },
+          { code: "YJ-205", tag: "纯铝材清洗剂" },
+          { code: "YJ-705", tag: "压铸铝拉白剂" },
+          { code: "YJ-501", tag: "铝材钝化剂" },
+          { code: "YJ-502", tag: "蓝色钝化剂 (SGS)" },
+          { code: "YJ-503", tag: "本色钝化剂" }
         ]
       },
       {
@@ -60,11 +60,11 @@
         note: "防腐蚀温和除油 · 除蜡脱膜",
         accent: "#1f7a6e",
         items: [
-          { code: "JG-862", tag: "合金化学除油粉" },
-          { code: "JG-866A", tag: "合金电解除油粉" },
-          { code: "JG-811", tag: "除油除蜡粉" },
-          { code: "JG-301", tag: "合金脱膜剂" },
-          { code: "JG-302", tag: "合金脱膜粉" }
+          { code: "YJ-862", tag: "合金化学除油粉" },
+          { code: "YJ-866A", tag: "合金电解除油粉" },
+          { code: "YJ-811", tag: "除油除蜡粉" },
+          { code: "YJ-301", tag: "合金脱膜剂" },
+          { code: "YJ-302", tag: "合金脱膜粉" }
         ]
       },
       {
@@ -72,11 +72,11 @@
         note: "免酸洗抛光 · 钝化抗变色",
         accent: "#a36a2d",
         items: [
-          { code: "JG-701", tag: "铜抛光剂" },
-          { code: "JG-701A", tag: "铜环保抛光剂" },
-          { code: "JG-702", tag: "铜钝化剂" },
-          { code: "JG-703", tag: "铜抗氧剂" },
-          { code: "JG-863", tag: "强力除油粉" }
+          { code: "YJ-701", tag: "铜抛光剂" },
+          { code: "YJ-701A", tag: "铜环保抛光剂" },
+          { code: "YJ-702", tag: "铜钝化剂" },
+          { code: "YJ-703", tag: "铜抗氧剂" },
+          { code: "YJ-863", tag: "强力除油粉" }
         ]
       },
       {
@@ -84,10 +84,10 @@
         note: "前处理脱脂 · 电解抛光增亮",
         accent: "#3a688a",
         items: [
-          { code: "JG-865", tag: "黑碱除油粉", star: true },
-          { code: "JG-204", tag: "多功能清洗剂", star: true },
-          { code: "JG-601", tag: "不锈钢电解抛光剂" },
-          { code: "JG-602", tag: "不锈钢钝化剂" }
+          { code: "YJ-865", tag: "黑碱除油粉", star: true },
+          { code: "YJ-204", tag: "多功能清洗剂", star: true },
+          { code: "YJ-601", tag: "不锈钢电解抛光剂" },
+          { code: "YJ-602", tag: "不锈钢钝化剂" }
         ]
       },
       {
@@ -95,11 +95,11 @@
         note: "漆膜返工剥离 · 贵金属保护",
         accent: "#9c5678",
         items: [
-          { code: "JG-102", tag: "强力脱漆剂", star: true },
-          { code: "JG-105", tag: "电泳脱漆剂", star: true },
-          { code: "JG-103", tag: "挂具脱漆剂" },
-          { code: "JG-705", tag: "银保护剂" },
-          { code: "JG-706", tag: "金银电解保护粉" }
+          { code: "YJ-102", tag: "强力脱漆剂", star: true },
+          { code: "YJ-105", tag: "电泳脱漆剂", star: true },
+          { code: "YJ-103", tag: "挂具脱漆剂" },
+          { code: "YJ-705", tag: "银保护剂" },
+          { code: "YJ-706", tag: "金银电解保护粉" }
         ]
       }
     ];
@@ -120,7 +120,7 @@
                 <span>${esc(DATA.company.tagline.zh)}</span>
               </div>
             </div>
-            <div class="wp-hero-badge">EST. 2007 · 6大系列 47款 JG 配方</div>
+            <div class="wp-hero-badge">EST. 2007 · 6大系列 47款 YJ 配方</div>
           </div>
           <h1>2026 金属表面处理<br/>全流程选型精华长图</h1>
           <p>专注除油清洗、抛光脱膜、皮膜钝化、涂装脱漆与防锈助剂研发应用。支持来件免费试样，技术问题随叫随到。</p>
@@ -291,7 +291,7 @@
         <div class="wp-sec-head">
           <div>
             <div class="wp-sec-eyebrow">REAL WORKPIECE RESULTS · 05</div>
-            <h2>JG-206 产线清洗前后实拍对比</h2>
+            <h2>YJ-206 产线清洗前后实拍对比</h2>
             <p>一次彻底脱除压铸脱模油污与黑灰硅垢，还原均一银亮金属本色</p>
           </div>
           <div class="wp-sec-num">05</div>

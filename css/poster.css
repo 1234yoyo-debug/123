@@ -34,7 +34,7 @@ body {
 
 img { display: block; max-width: 100%; }
 
-/* Toolbar */
+/* Toolbar (HYCFIND Clean Light Header Bar) */
 .poster-toolbar {
   position: sticky;
   top: 0;
@@ -45,38 +45,44 @@ img { display: block; max-width: 100%; }
   justify-content: space-between;
   gap: 10px;
   padding: 10px 20px;
-  background: rgba(15, 27, 45, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(127, 212, 230, 0.16);
-  color: #f4f8fb;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 4px 18px rgba(0, 29, 68, 0.05);
+  color: #001d44;
 }
 
-.pt-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pt-link { color: #9ee0ee; text-decoration: none; font-size: 13.5px; font-weight: 700; }
-.pt-sep { width: 1px; height: 16px; background: rgba(255, 255, 255, 0.2); }
-.pt-title { font-size: 13.5px; }
+.pt-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pt-brand-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+.pt-logo-img { height: 32px; width: auto; object-fit: contain; object-position: left center; background: transparent; border-radius: 0; }
+.pt-link { color: #00306e; text-decoration: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.pt-sep { width: 1px; height: 16px; background: #cbd5e1; }
+.pt-title { font-size: 13.5px; color: #001d44; }
 
 .pt-btn {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f4f8fb;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #00306e;
   padding: 6px 12px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
   font-family: inherit;
 }
 
 .pt-btn.is-active {
-  background: linear-gradient(135deg, var(--navy-800), var(--teal-500));
-  border-color: rgba(158, 224, 238, 0.55);
+  background: linear-gradient(135deg, #001d44, #00306e);
+  border-color: #00306e;
+  color: #ffffff;
 }
 
 .pt-btn-primary {
-  background: linear-gradient(135deg, var(--teal-600), var(--teal-500));
+  background: #00a39b;
   border-color: transparent;
+  color: #ffffff;
 }
 
 .poster-tip {

@@ -16,11 +16,11 @@
       "P02 · 走进优洁新材与企业实景",
       "P03 · 企业文化 · 历程与目录导航",
       "P04 · 全材质快速选型地图",
-      "P05 · 明星产品 JG-861 高温除油粉",
-      "P06 · 明星产品 JG-865 黑碱除油粉",
-      "P07 · 明星产品 JG-204 多功能清洗剂",
-      "P08 · 明星产品 JG-102 强力脱漆剂",
-      "P09 · 明星产品 JG-105 电泳脱漆剂",
+      "P05 · 明星产品 YJ-861 高温除油粉",
+      "P06 · 明星产品 YJ-865 黑碱除油粉",
+      "P07 · 明星产品 YJ-204 多功能清洗剂",
+      "P08 · 明星产品 YJ-102 强力脱漆剂",
+      "P09 · 明星产品 YJ-105 电泳脱漆剂",
       "P10 · 01 除油粉系列（8款）",
       "P11 · 02 除油剂系列（10款）",
       "P12 · 03 功能性系列（8款）",
@@ -36,11 +36,11 @@
       "P02 · About Youjie & Facilities",
       "P03 · Culture, Heritage & Directory",
       "P04 · Substrate Quick-Selection Map",
-      "P05 · Flagship JG-861 Degreasing Powder",
-      "P06 · Flagship JG-865 Black-Alkali Powder",
-      "P07 · Flagship JG-204 Multi-Cleaner",
-      "P08 · Flagship JG-102 Heavy Paint Stripper",
-      "P09 · Flagship JG-105 E-Coat Stripper",
+      "P05 · Flagship YJ-861 Degreasing Powder",
+      "P06 · Flagship YJ-865 Black-Alkali Powder",
+      "P07 · Flagship YJ-204 Multi-Cleaner",
+      "P08 · Flagship YJ-102 Heavy Paint Stripper",
+      "P09 · Flagship YJ-105 E-Coat Stripper",
       "P10 · 01 Degreasing Powders (8)",
       "P11 · 02 Liquid Degreasers (10)",
       "P12 · 03 Functional Agents (8)",
@@ -98,6 +98,8 @@
     document.getElementById("brochureLangBtn").textContent = zh ? "English" : "中文版";
     document.getElementById("brochureShareCardBtn").textContent = zh ? "🖼 微信画册卡片" : "🖼 Share Card";
     document.getElementById("tbCatalogLink").textContent = zh ? "翻页产品目录" : "Flip Catalog";
+    const tbWx = document.getElementById("tbWechatCatalogLink");
+    if (tbWx) tbWx.textContent = zh ? "公众号3D目录" : "WeChat 3D Catalog";
     document.getElementById("tbEcardLink").textContent = zh ? "手机电子名片" : "E-Card";
     document.getElementById("exportPdfBtn").textContent = zh ? "打印 / 导出 PDF" : "Print / Export PDF";
     document.getElementById("toolbarTip").textContent = zh
@@ -163,14 +165,14 @@
 
         <div>
           <h1 class="cover-h1">${zh ? "2026 金属表面处理<br/>全流程产品电子画册" : "2026 Metal Surface Treatment<br/>Digital Product Brochure"}</h1>
-          <p class="cover-tagline">${esc(t(DATA.company.tagline))} · ${zh ? "6 大系列 47 款成熟 JG 配方，随叫随到试样服务。" : "47 Proven JG Formulas Across 6 Core Series · On-Call Sample Support."}</p>
+          <p class="cover-tagline">${esc(t(DATA.company.tagline))} · ${zh ? "6 大系列 47 款成熟 YJ 配方，随叫随到试样服务。" : "47 Proven YJ Formulas Across 6 Core Series · On-Call Sample Support."}</p>
         </div>
 
         <div class="cover-visual">
           <img src="assets/images/company-warehouse.jpg" alt="${zh ? "优洁新材现货仓储与供应中心" : "Youjie Finished-Goods Storage"}" />
           <div class="cover-visual-cap">
             <span>${zh ? "覆盖除油 · 抛光 · 钝化 · 脱漆全流程化学品" : "Full-Process Chemistry: Degreasing · Polishing · Passivation · Stripping"}</span>
-            <strong>JG-SERIES (47)</strong>
+            <strong>YJ-SERIES (47)</strong>
           </div>
         </div>
 
@@ -263,65 +265,65 @@
       {
         title: { zh: "钢铁 / 冷轧板 / 镀锌件", en: "Steel / Cold-Rolled / Galvanized" },
         items: [
-          { id: "jg-861", label: { zh: "★ JG-861 高温除油粉", en: "★ JG-861 High-Temp Degreasing Powder" }, star: 1 },
-          { id: "jg-865", label: { zh: "★ JG-865 黑碱除油粉", en: "★ JG-865 Black-Alkali Degreasing Powder" }, star: 1 },
-          { id: "jg-860", label: { zh: "JG-860 化学脱脂粉", en: "JG-860 Chemical Degreasing Powder" }, star: 0 },
-          { id: "jg-209", label: { zh: "JG-209 除锈剂", en: "JG-209 Rust Remover" }, star: 0 },
-          { id: "jg-600a", label: { zh: "JG-600A/B/C 锌系皮膜组合", en: "JG-600A/B/C Zinc Phosphating Trio" }, star: 0 },
-          { id: "jg-610", label: { zh: "JG-610 铁系磷化剂", en: "JG-610 Iron Phosphating Agent" }, star: 0 },
-          { id: "jg-704", label: { zh: "JG-704 金属防锈剂", en: "JG-704 Metal Rust Preventive" }, star: 0 }
+          { id: "jg-861", label: { zh: "★ YJ-861 高温除油粉", en: "★ YJ-861 High-Temp Degreasing Powder" }, star: 1 },
+          { id: "jg-865", label: { zh: "★ YJ-865 黑碱除油粉", en: "★ YJ-865 Black-Alkali Degreasing Powder" }, star: 1 },
+          { id: "jg-860", label: { zh: "YJ-860 化学脱脂粉", en: "YJ-860 Chemical Degreasing Powder" }, star: 0 },
+          { id: "jg-209", label: { zh: "YJ-209 除锈剂", en: "YJ-209 Rust Remover" }, star: 0 },
+          { id: "jg-600a", label: { zh: "YJ-600A/B/C 锌系皮膜组合", en: "YJ-600A/B/C Zinc Phosphating Trio" }, star: 0 },
+          { id: "jg-610", label: { zh: "YJ-610 铁系磷化剂", en: "YJ-610 Iron Phosphating Agent" }, star: 0 },
+          { id: "jg-704", label: { zh: "YJ-704 金属防锈剂", en: "YJ-704 Metal Rust Preventive" }, star: 0 }
         ]
       },
       {
         title: { zh: "压铸铝 ADC12 / 纯铝", en: "Die-Cast Aluminum ADC12 / Pure Aluminum" },
         items: [
-          { id: "jg-206", label: { zh: "JG-206 三合一清洗剂", en: "JG-206 3-in-1 Cleaner" }, star: 0 },
-          { id: "jg-205", label: { zh: "JG-205 铝材清洗剂", en: "JG-205 Aluminum Cleaner" }, star: 0 },
-          { id: "jg-705-adc12", label: { zh: "JG-705 压铸铝拉白剂", en: "JG-705 ADC12 Brightener" }, star: 0 },
-          { id: "jg-501", label: { zh: "JG-501 铝材钝化剂", en: "JG-501 Aluminum Passivator" }, star: 0 },
-          { id: "jg-502", label: { zh: "JG-502 蓝色钝化剂 (SGS)", en: "JG-502 Blue Passivator (SGS)" }, star: 0 },
-          { id: "jg-503", label: { zh: "JG-503 本色钝化剂", en: "JG-503 Clear Passivator" }, star: 0 }
+          { id: "jg-206", label: { zh: "YJ-206 三合一清洗剂", en: "YJ-206 3-in-1 Cleaner" }, star: 0 },
+          { id: "jg-205", label: { zh: "YJ-205 铝材清洗剂", en: "YJ-205 Aluminum Cleaner" }, star: 0 },
+          { id: "jg-705-adc12", label: { zh: "YJ-705 压铸铝拉白剂", en: "YJ-705 ADC12 Brightener" }, star: 0 },
+          { id: "jg-501", label: { zh: "YJ-501 铝材钝化剂", en: "YJ-501 Aluminum Passivator" }, star: 0 },
+          { id: "jg-502", label: { zh: "YJ-502 蓝色钝化剂 (SGS)", en: "YJ-502 Blue Passivator (SGS)" }, star: 0 },
+          { id: "jg-503", label: { zh: "YJ-503 本色钝化剂", en: "YJ-503 Clear Passivator" }, star: 0 }
         ]
       },
       {
         title: { zh: "锌合金压铸 / 卫浴五金", en: "Zinc Alloy Die-Casting / Sanitary Hardware" },
         items: [
-          { id: "jg-862", label: { zh: "JG-862 合金化学除油粉", en: "JG-862 Alloy Degreasing Powder" }, star: 0 },
-          { id: "jg-866a", label: { zh: "JG-866A 合金电解除油粉", en: "JG-866A Alloy Electrolytic Powder" }, star: 0 },
-          { id: "jg-811", label: { zh: "JG-811 除油除蜡粉", en: "JG-811 Degreasing & Dewaxing Powder" }, star: 0 },
-          { id: "jg-301", label: { zh: "JG-301 合金脱膜剂", en: "JG-301 Alloy Desmutting Agent" }, star: 0 },
-          { id: "jg-302", label: { zh: "JG-302 合金脱膜粉", en: "JG-302 Alloy Desmutting Powder" }, star: 0 },
-          { id: "jg-102", label: { zh: "★ JG-102 强力脱漆剂", en: "★ JG-102 Heavy-Duty Stripper" }, star: 1 }
+          { id: "jg-862", label: { zh: "YJ-862 合金化学除油粉", en: "YJ-862 Alloy Degreasing Powder" }, star: 0 },
+          { id: "jg-866a", label: { zh: "YJ-866A 合金电解除油粉", en: "YJ-866A Alloy Electrolytic Powder" }, star: 0 },
+          { id: "jg-811", label: { zh: "YJ-811 除油除蜡粉", en: "YJ-811 Degreasing & Dewaxing Powder" }, star: 0 },
+          { id: "jg-301", label: { zh: "YJ-301 合金脱膜剂", en: "YJ-301 Alloy Desmutting Agent" }, star: 0 },
+          { id: "jg-302", label: { zh: "YJ-302 合金脱膜粉", en: "YJ-302 Alloy Desmutting Powder" }, star: 0 },
+          { id: "jg-102", label: { zh: "★ YJ-102 强力脱漆剂", en: "★ YJ-102 Heavy-Duty Stripper" }, star: 1 }
         ]
       },
       {
         title: { zh: "黄铜 / 紫铜 / 端子", en: "Brass / Red Copper / Terminals" },
         items: [
-          { id: "jg-701", label: { zh: "JG-701 铜抛光剂", en: "JG-701 Copper Polishing Agent" }, star: 0 },
-          { id: "jg-701a", label: { zh: "JG-701A 铜环保抛光剂", en: "JG-701A Eco Copper Polisher" }, star: 0 },
-          { id: "jg-702", label: { zh: "JG-702 铜钝化剂", en: "JG-702 Copper Passivating Agent" }, star: 0 },
-          { id: "jg-703", label: { zh: "JG-703 铜抗氧剂", en: "JG-703 Copper Anti-Tarnish Agent" }, star: 0 },
-          { id: "jg-863", label: { zh: "JG-863 强力除油粉", en: "JG-863 Heavy-Duty Degreasing Powder" }, star: 0 }
+          { id: "jg-701", label: { zh: "YJ-701 铜抛光剂", en: "YJ-701 Copper Polishing Agent" }, star: 0 },
+          { id: "jg-701a", label: { zh: "YJ-701A 铜环保抛光剂", en: "YJ-701A Eco Copper Polisher" }, star: 0 },
+          { id: "jg-702", label: { zh: "YJ-702 铜钝化剂", en: "YJ-702 Copper Passivating Agent" }, star: 0 },
+          { id: "jg-703", label: { zh: "YJ-703 铜抗氧剂", en: "YJ-703 Copper Anti-Tarnish Agent" }, star: 0 },
+          { id: "jg-863", label: { zh: "YJ-863 强力除油粉", en: "YJ-863 Heavy-Duty Degreasing Powder" }, star: 0 }
         ]
       },
       {
         title: { zh: "不锈钢精密构件", en: "Precision Stainless Steel Parts" },
         items: [
-          { id: "jg-865", label: { zh: "★ JG-865 黑碱除油粉", en: "★ JG-865 Black-Alkali Powder" }, star: 1 },
-          { id: "jg-204", label: { zh: "★ JG-204 多功能清洗剂", en: "★ JG-204 Multi-Function Cleaner" }, star: 1 },
-          { id: "jg-601", label: { zh: "JG-601 不锈钢电解抛光剂", en: "JG-601 Stainless Electropolish" }, star: 0 },
-          { id: "jg-602", label: { zh: "JG-602 不锈钢钝化剂", en: "JG-602 Stainless Passivator" }, star: 0 },
-          { id: "jg-303", label: { zh: "JG-303 金属切水剂", en: "JG-303 Metal Dewatering Agent" }, star: 0 }
+          { id: "jg-865", label: { zh: "★ YJ-865 黑碱除油粉", en: "★ YJ-865 Black-Alkali Powder" }, star: 1 },
+          { id: "jg-204", label: { zh: "★ YJ-204 多功能清洗剂", en: "★ YJ-204 Multi-Function Cleaner" }, star: 1 },
+          { id: "jg-601", label: { zh: "YJ-601 不锈钢电解抛光剂", en: "YJ-601 Stainless Electropolish" }, star: 0 },
+          { id: "jg-602", label: { zh: "YJ-602 不锈钢钝化剂", en: "YJ-602 Stainless Passivator" }, star: 0 },
+          { id: "jg-303", label: { zh: "YJ-303 金属切水剂", en: "YJ-303 Metal Dewatering Agent" }, star: 0 }
         ]
       },
       {
         title: { zh: "涂装/电泳挂具 & 镀金银", en: "Varnish/E-Coat Racks & Gold/Silver Plating" },
         items: [
-          { id: "jg-105", label: { zh: "★ JG-105 电泳脱漆剂", en: "★ JG-105 E-Coat Paint Stripper" }, star: 1 },
-          { id: "jg-103", label: { zh: "JG-103 挂具脱漆剂", en: "JG-103 Rack Paint Stripper" }, star: 0 },
-          { id: "jg-109a", label: { zh: "JG-109A 黑泳高温脱漆剂", en: "JG-109A Black E-Coat Stripper" }, star: 0 },
-          { id: "jg-705-silver", label: { zh: "JG-705 银保护剂", en: "JG-705 Silver Anti-Tarnish Agent" }, star: 0 },
-          { id: "jg-706", label: { zh: "JG-706 金银电解保护粉", en: "JG-706 Gold/Silver Electrolytic Powder" }, star: 0 }
+          { id: "jg-105", label: { zh: "★ YJ-105 电泳脱漆剂", en: "★ YJ-105 E-Coat Paint Stripper" }, star: 1 },
+          { id: "jg-103", label: { zh: "YJ-103 挂具脱漆剂", en: "YJ-103 Rack Paint Stripper" }, star: 0 },
+          { id: "jg-109a", label: { zh: "YJ-109A 黑泳高温脱漆剂", en: "YJ-109A Black E-Coat Stripper" }, star: 0 },
+          { id: "jg-705-silver", label: { zh: "YJ-705 银保护剂", en: "YJ-705 Silver Anti-Tarnish Agent" }, star: 0 },
+          { id: "jg-706", label: { zh: "YJ-706 金银电解保护粉", en: "YJ-706 Gold/Silver Electrolytic Powder" }, star: 0 }
         ]
       }
     ];
@@ -457,7 +459,7 @@
         "SERIES 06 · AUXILIARIES",
         zh ? "P15 · 助剂与工艺" : "P15 · AUXILIARIES",
         zh ? "06 辅助性产品（3款）与四大工艺链" : "06 Auxiliary Products (3) & Process Workflows",
-        zh ? "配套 JG-600A 皮膜剂及金属全流程工艺协同方案" : "Paired with JG-600A conversion coating and full-line treatment chains"
+        zh ? "配套 YJ-600A 皮膜剂及金属全流程工艺协同方案" : "Paired with YJ-600A conversion coating and full-line treatment chains"
       )}
       <div class="prod-stack-group">
         <div class="prod-grid-cards">
@@ -531,7 +533,7 @@
       ${buildChapterHead(
         "REAL RESULTS & SERVICE",
         zh ? "P17 · 实拍与服务" : "P17 · CASES & SERVICE",
-        zh ? "JG-206 产线清洗实拍 & 随叫随到售后" : "Real Line Results & On-Call Technical Service",
+        zh ? "YJ-206 产线清洗实拍 & 随叫随到售后" : "Real Line Results & On-Call Technical Service",
         zh ? "三组典型压铸铝实拍对照 · 遇到问题随叫随到、全程协助打通工艺" : "Three real production-line case studies & dedicated after-sales engineering"
       )}
       <div class="case-pair-list">
@@ -653,30 +655,30 @@
       buildP02(),
       buildP03CultureToc(),
       buildP04Matrix(),
-      buildFlagshipPage(5, "JG-861", { zh: "五金制造、汽车钢铁结构件、紧固件、冷轧板喷涂/电镀前处理", en: "Hardware manufacturing, auto steel parts, fasteners & plating prep" }),
-      buildFlagshipPage(6, "JG-865", { zh: "重油污五金件、机械加工轴齿、铜配件及不锈钢电镀前处理", en: "Heavy-oil hardware, machined shafts, copper & stainless steel plating prep" }),
-      buildFlagshipPage(7, "JG-204", { zh: "精密五金、轴承齿轮、钢铁/铜/不锈钢多材质通用清洗工序", en: "Precision hardware, bearings/gears & multi-metal degreasing" }),
-      buildFlagshipPage(8, "JG-102", { zh: "五金烤漆、环氧漆、聚氨酯及多层复合涂层不良品返工脱漆", en: "Baking varnish, epoxy, polyurethane & multi-layer coating stripping" }),
-      buildFlagshipPage(9, "JG-105", { zh: "电泳涂装流水线挂具定期清理、电泳不良品整体剥离返工", en: "E-coat line rack stripping & reject part coating recovery" }),
+      buildFlagshipPage(5, "YJ-861", { zh: "五金制造、汽车钢铁结构件、紧固件、冷轧板喷涂/电镀前处理", en: "Hardware manufacturing, auto steel parts, fasteners & plating prep" }),
+      buildFlagshipPage(6, "YJ-865", { zh: "重油污五金件、机械加工轴齿、铜配件及不锈钢电镀前处理", en: "Heavy-oil hardware, machined shafts, copper & stainless steel plating prep" }),
+      buildFlagshipPage(7, "YJ-204", { zh: "精密五金、轴承齿轮、钢铁/铜/不锈钢多材质通用清洗工序", en: "Precision hardware, bearings/gears & multi-metal degreasing" }),
+      buildFlagshipPage(8, "YJ-102", { zh: "五金烤漆、环氧漆、聚氨酯及多层复合涂层不良品返工脱漆", en: "Baking varnish, epoxy, polyurethane & multi-layer coating stripping" }),
+      buildFlagshipPage(9, "YJ-105", { zh: "电泳涂装流水线挂具定期清理、电泳不良品整体剥离返工", en: "E-coat line rack stripping & reject part coating recovery" }),
       buildSeriesPage(10, "degreasing-powder", {
-        zh: "<strong>选型提示：</strong>除油粉系列均为高水溶性配方；重油污钢铁首选 <strong>JG-861 / JG-865</strong>，锌合金电镀建议搭配 <strong>JG-862 + JG-866A + JG-301</strong>。",
-        en: "<strong>Selection Tip:</strong> All powders offer rapid water solubility. Choose <strong>JG-861 / JG-865</strong> for heavy steel soils; pair <strong>JG-862 + JG-866A + JG-301</strong> for zinc-alloy plating."
+        zh: "<strong>选型提示：</strong>除油粉系列均为高水溶性配方；重油污钢铁首选 <strong>YJ-861 / YJ-865</strong>，锌合金电镀建议搭配 <strong>YJ-862 + YJ-866A + YJ-301</strong>。",
+        en: "<strong>Selection Tip:</strong> All powders offer rapid water solubility. Choose <strong>YJ-861 / YJ-865</strong> for heavy steel soils; pair <strong>YJ-862 + YJ-866A + YJ-301</strong> for zinc-alloy plating."
       }),
       buildSeriesPage(11, "degreasing-liquid", {
-        zh: "<strong>选型提示：</strong>纯铝及3C铝壳推荐使用 <strong>JG-205</strong>；压铸铝 ADC12 推荐使用三合一清洗剂 <strong>JG-206</strong>；钢铁除锈推荐 <strong>JG-209</strong>。",
-        en: "<strong>Selection Tip:</strong> Choose <strong>JG-205</strong> for pure aluminum, <strong>JG-206</strong> for ADC12 die-casting 3-in-1 cleaning, and <strong>JG-209</strong> for steel derusting."
+        zh: "<strong>选型提示：</strong>纯铝及3C铝壳推荐使用 <strong>YJ-205</strong>；压铸铝 ADC12 推荐使用三合一清洗剂 <strong>YJ-206</strong>；钢铁除锈推荐 <strong>YJ-209</strong>。",
+        en: "<strong>Selection Tip:</strong> Choose <strong>YJ-205</strong> for pure aluminum, <strong>YJ-206</strong> for ADC12 die-casting 3-in-1 cleaning, and <strong>YJ-209</strong> for steel derusting."
       }),
       buildSeriesPage(12, "functional", {
-        zh: "<strong>协同说明：</strong><strong>JG-705</strong> 同时满足「压铸铝 ADC12 拉白」与「镀银防变色保护」，一剂多用精简产线备料。",
-        en: "<strong>Multi-Scenario Note:</strong> <strong>JG-705</strong> covers both ADC12 die-cast brightening and silver-plating anti-tarnish protection."
+        zh: "<strong>协同说明：</strong><strong>YJ-705</strong> 同时满足「压铸铝 ADC12 拉白」与「镀银防变色保护」，一剂多用精简产线备料。",
+        en: "<strong>Multi-Scenario Note:</strong> <strong>YJ-705</strong> covers both ADC12 die-cast brightening and silver-plating anti-tarnish protection."
       }),
       buildSeriesPage(13, "protective", {
-        zh: "<strong>协同说明：</strong>钢铁皮膜剂 <strong>JG-600A</strong> 建议配合 <strong>JG-600C 表调</strong> 与 <strong>JG-600B 促进剂</strong>，附着力与防锈表现最佳。",
-        en: "<strong>Synergy Note:</strong> Pair <strong>JG-600A</strong> phosphating agent with <strong>JG-600C conditioner</strong> and <strong>JG-600B accelerator</strong> for fine uniform conversion films."
+        zh: "<strong>协同说明：</strong>钢铁皮膜剂 <strong>YJ-600A</strong> 建议配合 <strong>YJ-600C 表调</strong> 与 <strong>YJ-600B 促进剂</strong>，附着力与防锈表现最佳。",
+        en: "<strong>Synergy Note:</strong> Pair <strong>YJ-600A</strong> phosphating agent with <strong>YJ-600C conditioner</strong> and <strong>YJ-600B accelerator</strong> for fine uniform conversion films."
       }),
       buildSeriesPage(14, "paint-stripper", {
-        zh: "<strong>挂具专项：</strong>光油挂具专脱选 <strong>JG-103</strong>；电泳挂具选明星款 <strong>JG-105</strong>；厚层黑泳选高温款 <strong>JG-109A</strong>。",
-        en: "<strong>Rack Specialists:</strong> Use <strong>JG-103</strong> for varnish racks, flagship <strong>JG-105</strong> for E-coat racks, and <strong>JG-109A</strong> for heavy black E-coat."
+        zh: "<strong>挂具专项：</strong>光油挂具专脱选 <strong>YJ-103</strong>；电泳挂具选明星款 <strong>YJ-105</strong>；厚层黑泳选高温款 <strong>YJ-109A</strong>。",
+        en: "<strong>Rack Specialists:</strong> Use <strong>YJ-103</strong> for varnish racks, flagship <strong>YJ-105</strong> for E-coat racks, and <strong>YJ-109A</strong> for heavy black E-coat."
       }),
       buildP15Aux(),
       buildP16Sgs(),
@@ -758,7 +760,7 @@
 
       const chapters = [
         "P01–04  企业档案 · 文化理念 · 全金属基材快查矩阵",
-        "P05–09  五大明星主打：JG-861 / 865 / 204 / 102 / 105",
+        "P05–09  五大明星主打：YJ-861 / 865 / 204 / 102 / 105",
         "P10–15  6 大系列 47 款产品明细 & 四大工业工艺链",
         "P16     SGS EU RoHS 2.0 检测报告 (十项全部符合欧标)",
         "P17–18  产线清洗前后实拍对比 & 随叫随到售后服务"

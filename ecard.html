@@ -35,8 +35,17 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-bottom: 14px;
     }
+    .ecard-top-left {
+      display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .ecard-brand-logo {
+      display: inline-flex; align-items: center; flex-shrink: 0;
+    }
+    .ecard-brand-logo img {
+      height: 28px; width: auto; object-fit: contain; object-position: left center;
+    }
     .ecard-back-btn {
-      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      text-decoration: none; font-size: 12.5px; font-weight: 700; white-space: nowrap;
       color: var(--primary); background: rgba(255,255,255,0.88);
       border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px;
     }
@@ -45,7 +54,7 @@
       border: 1px solid var(--line); border-radius: 999px; padding: 3px;
     }
     .person-btn {
-      border: 0; background: transparent; padding: 6px 14px; border-radius: 999px;
+      border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; white-space: nowrap;
       font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit;
     }
     .person-btn.is-active {
@@ -160,7 +169,12 @@
 <body>
   <main class="ecard-shell">
     <div class="ecard-topbar">
-      <a href="business-cards.html" class="ecard-back-btn">← 印刷工坊</a>
+      <div class="ecard-top-left">
+        <a href="index.html" class="ecard-brand-logo" aria-label="优洁新材">
+          <img src="assets/images/logo-mark-transparent.png" alt="优洁新材 Logo" />
+        </a>
+        <a href="business-cards.html" class="ecard-back-btn">← 印刷工坊</a>
+      </div>
       <div class="person-switch">
         <button type="button" class="person-btn is-active" data-person="fan">范先生 · 技术</button>
         <button type="button" class="person-btn" data-person="liu">刘小姐 · 商务</button>
@@ -308,7 +322,7 @@
           </div>
           <div class="spec-row">
             <span class="spec-tag">BIZ</span>
-            <span class="spec-val" style="color:var(--accent);">除油粉/除油剂 · 抛光钝化 · 脱漆剂 · 47款 JG 工业新材</span>
+            <span class="spec-val" style="color:var(--accent);">除油粉/除油剂 · 抛光钝化 · 脱漆剂 · 47款 YJ 工业新材</span>
           </div>
         </div>
       `;
@@ -401,7 +415,7 @@
       ctx.font = "25px Microsoft YaHei, PingFang SC, sans-serif";
       ctx.fillText(p.alt, 120, 474);
       ctx.fillText("地址：广东省东莞市常平镇司马环保工业路5号厂房10栋403", 120, 526);
-      ctx.fillText("主营：金属除油 · 抛光钝化 · 环保脱漆 · 47款JG系列助剂", 120, 578);
+      ctx.fillText("主营：金属除油 · 抛光钝化 · 环保脱漆 · 47款YJ系列助剂", 120, 578);
 
       const finishSave = () => {
         ctx.fillStyle = "#162642";

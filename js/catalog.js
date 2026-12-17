@@ -220,7 +220,7 @@
     }
 
     if (p.type === "cover") {
-      const stars = ["JG-861", "JG-865", "JG-204", "JG-102", "JG-105"];
+      const stars = ["YJ-861", "YJ-865", "YJ-204", "YJ-102", "YJ-105"];
       return `
         <div class="leaf-cover">
           <div>
@@ -230,8 +230,8 @@
             </div>
             <h1>${zh ? "优洁新材<br/>2026 全系列产品技术目录" : "Youjie New Materials<br/>2026 Technical Product Catalog"}</h1>
             <p>${zh
-              ? "全面收录 6 大系列共 47 款成熟 JG 工业表面处理配方——涵盖除油粉、液体除油剂、抛光脱膜剂、钝化保护剂、涂装脱漆剂与皮膜助剂，逐款提供工艺参数、适用基材与配套建议。"
-              : "Complete technical reference for 47 proven JG surface treatment formulations across 6 series—including process notes, substrate scope, pairings, and packaging specs."}</p>
+              ? "全面收录 6 大系列共 47 款成熟 YJ 工业表面处理配方——涵盖除油粉、液体除油剂、抛光脱膜剂、钝化保护剂、涂装脱漆剂与皮膜助剂，逐款提供工艺参数、适用基材与配套建议。"
+              : "Complete technical reference for 47 proven YJ surface treatment formulations across 6 series—including process notes, substrate scope, pairings, and packaging specs."}</p>
             <div class="cover-kpi-row">
               <div class="cover-kpi"><strong>2007</strong><span>${zh ? "年始创积淀" : "Founded"}</span></div>
               <div class="cover-kpi"><strong>6</strong><span>${zh ? "大产品系列" : "Core Series"}</span></div>
@@ -244,7 +244,7 @@
             <img src="assets/images/company-warehouse.jpg" alt="${zh ? "仓储中心" : "Finished Goods Storage"}" />
             <div class="cover-photo-cap">
               <span>${zh ? "标准化现货仓储 · 东莞常平司马环保工业路5号10栋403" : "Changping Standardized Storage · Ready Dispatch"}</span>
-              <strong>JG-SERIES (47)</strong>
+              <strong>YJ-SERIES (47)</strong>
             </div>
           </div>
 
@@ -517,14 +517,14 @@
     const zh = lang === "zh";
     document.documentElement.lang = zh ? "zh-CN" : "en";
     document.title = zh
-      ? "优洁新材 · 网页同款可翻页产品目录（6大系列 · 47款 JG 配方）"
-      : "Youjie New Materials · Interactive Flipbook Catalog (47 JG Formulas)";
+      ? "优洁新材 · 网页同款可翻页产品目录（6大系列 · 47款 YJ 配方）"
+      : "Youjie New Materials · Interactive Flipbook Catalog (47 YJ Formulas)";
     document.getElementById("catNavToggleBtn").textContent = zh ? "📑 精准目录" : "📑 Directory";
     document.getElementById("catNavHeadTitle").textContent = zh ? "精准目录导航" : "Exact Directory";
     document.getElementById("catNavHeadSub").textContent = zh ? "点击页码或型号直达所在页" : "Jump to exact page or model";
     document.getElementById("catBackLink").textContent = zh ? "← 官网首页" : "← Website";
     document.getElementById("catBrandTitle").textContent = zh ? "2026 可翻页产品目录（47款全系列）" : "2026 Flipbook Catalog (47 Models)";
-    document.getElementById("catSearchInput").placeholder = zh ? "搜型号/基材/工艺直达 (如 JG-206 / 钝化)" : "Search model, substrate or process...";
+    document.getElementById("catSearchInput").placeholder = zh ? "搜型号/基材/工艺直达 (如 YJ-206 / 钝化)" : "Search model, substrate or process...";
     document.getElementById("catSearchBtn").textContent = zh ? "直达" : "Go";
     const vmBtn = document.getElementById("catViewModeBtn");
     if (vmBtn) {
@@ -536,6 +536,8 @@
     document.getElementById("shareWechatCardBtn").textContent = zh ? "🖼 微信分享卡片图" : "🖼 Share Card";
     document.getElementById("catEcardLink").textContent = zh ? "📱 电子名片" : "📱 E-Card";
     document.getElementById("catBrochureLink").textContent = zh ? "18P 画册" : "18P Brochure";
+    const wxLink = document.getElementById("catWechatLink");
+    if (wxLink) wxLink.textContent = zh ? "📱 公众号3D版" : "📱 WeChat 3D";
     document.getElementById("catPrintBtn").textContent = zh ? "打印 / 导出 PDF" : "Print / PDF";
     document.getElementById("btnPrev").textContent = zh ? "‹ 上一页" : "‹ Prev";
     document.getElementById("btnNext").textContent = zh ? "下一页 ›" : "Next ›";
@@ -946,11 +948,11 @@
           ctx.fillText("优洁（东莞）新材料技术有限公司 · EST. 2007", 84, 198);
 
           const tags = [
-            "01 除油粉系列（8款）· JG-861/865 强力脱脂",
-            "02 除油剂系列（10款）· JG-206 ADC12三合一",
+            "01 除油粉系列（8款）· YJ-861/865 强力脱脂",
+            "02 除油剂系列（10款）· YJ-206 ADC12三合一",
             "03 功能性系列（8款）· 抛光 / 脱膜 / 拉白",
             "04 保护剂系列（10款）· 皮膜 / 蓝本钝化防锈",
-            "05 脱漆剂系列（8款）· JG-102/105 电泳专脱",
+            "05 脱漆剂系列（8款）· YJ-102/105 电泳专脱",
             "06 辅助性系列（3款）· 表调 / 促进 / 防锈"
           ];
           tags.forEach((lbl, i) => {

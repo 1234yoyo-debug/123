@@ -2,63 +2,72 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>优洁（东莞）新材料技术有限公司 | 金属表面处理与环保工业清洗方案</title>
   <meta name="description" content="优洁（东莞）新材料技术有限公司（前身东莞市洁高金属科技有限公司，始创于2007年）专注金属表面前处理、除油粉、除油剂、功能性抛光脱膜、钝化保护剂、脱漆剂及皮膜配套助剂，服务五金卫浴、汽车配件、3C电子、压铸新能源与电镀涂装行业。" />
-  <meta property="og:title" content="优洁新材 · 金属表面处理与环保工业清洗方案（6大系列47款）" />
-  <meta property="og:description" content="始创于2007 · JG系列除油/抛光/钝化/脱漆助剂全系列在线选型 · 免费试样 · 技术15899949515 / 业务13929218579" />
+  <meta property="og:title" content="优洁新材 | 金属表面处理与环保工业清洗方案（6大系列47款）" />
+  <meta property="og:description" content="始创于2007｜YJ系列除油/抛光/钝化/脱漆助剂全系列在线选型，免费试样，技术15899949515 / 业务13929218579" />
   <meta property="og:image" content="https://1234yoyo-debug.github.io/123/assets/images/share-cover-300.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261217a" />
 </head>
 <body>
+  <!-- Inline SVG Gooey Filter for Liquid Glass Active Capsule -->
+  <svg class="liquid-svg-defs" aria-hidden="true" width="0" height="0" style="position:fixed;width:0;height:0;pointer-events:none;">
+    <defs>
+      <filter id="liquidGoo" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
   <img src="assets/images/share-cover-300.jpg" alt="优洁新材官网" style="position:fixed;left:-9999px;top:0;width:300px;height:300px;opacity:0.01;pointer-events:none;z-index:-1;" />
   <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
-  <!-- Top Dark Utility Bar (Inspired by hycfind.com) -->
-  <div class="utility-bar">
+  <!-- Pale Ice-Blue Light Glass Utility Bar -->
+  <div class="utility-bar" id="utilityBar">
     <div class="container utility-inner">
-      <div class="utility-left">
-        <span class="utility-dot"></span>
-        <span id="utilityTagline">科技洁净 · 高效净化 · 绿色发展</span>
-      </div>
-      <div class="utility-right">
-        <div class="utility-search-wrap" id="utilitySearchWrap">
-          <button type="button" class="utility-btn" id="searchToggleBtn" aria-label="Search">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <span id="utilitySearchLabel">搜索</span>
-          </button>
-          <form class="utility-search-form" id="utilitySearchForm">
-            <input type="text" id="utilitySearchInput" placeholder="搜索型号或名称（如 JG-861 / 脱漆）" autocomplete="off" />
-            <button type="submit" id="utilitySearchSubmit">搜索</button>
-          </form>
-        </div>
+      <form class="utility-search-bar" id="utilitySearchForm" role="search">
+        <svg class="icon-svg utility-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="utilitySearchInput" placeholder="搜索型号或名称（如 YJ-861 / 脱漆）" autocomplete="off" />
+        <button type="submit" class="utility-search-submit" id="utilitySearchSubmit">搜索</button>
+        <div class="search-history-popover" id="utilitySearchHistory" hidden></div>
+      </form>
 
-        <a href="tel:15899949515" class="utility-link utility-phone" id="utilityTechPhone">
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          <span id="utilityHotlineLabel">技术/售后：</span>
-          <strong>15899949515</strong>
-        </a>
-        <a href="tel:13929218579" class="utility-link utility-phone utility-phone-biz" id="utilityBizPhone">
-          <span id="utilityBizLabel">业务：</span>
-          <strong>13929218579</strong>
-        </a>
+      <div class="utility-right">
+        <span class="utility-phone-group">
+          <a href="tel:15899949515" class="utility-link utility-phone" id="utilityTechPhone" title="点击复制范先生手机号码">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span id="utilityHotlineLabel">技术售后(范先生)：</span>
+            <strong>15899949515</strong>
+          </a>
+          <button type="button" class="utility-copy-btn" data-copy-text="15899949515" aria-label="复制 15899949515" title="复制 15899949515">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </span>
+        <span class="utility-phone-group utility-phone-biz">
+          <a href="tel:13929218579" class="utility-link utility-phone" id="utilityBizPhone" title="点击复制刘小姐手机号码">
+            <span id="utilityBizLabel">业务(刘小姐)：</span>
+            <strong>13929218579</strong>
+          </a>
+          <button type="button" class="utility-copy-btn" data-copy-text="13929218579" aria-label="复制 13929218579" title="复制 13929218579">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </span>
 
         <a href="mailto:" class="utility-link utility-email is-hidden" id="utilityEmailLink"></a>
-
-        <div class="utility-theme-switcher" id="themeSwitcher" title="切换 Scrolltide Shader 配色主题">
-          <button type="button" class="theme-dot is-active" data-set-theme="halftone-cyan" style="background:linear-gradient(135deg,#0B3D91 0%,#00A3D9 62%,#FF5CAE 100%)" aria-label="Halftone Cyan 配色" title="Halftone Cyan（蓝青粉半调光影）"></button>
-          <button type="button" class="theme-dot" data-set-theme="default" style="background:linear-gradient(135deg,#00306e,#00a39b)" aria-label="优洁经典配色" title="优洁经典（深蓝青绿）"></button>
-          <button type="button" class="theme-dot" data-set-theme="cobalt-flow" style="background:linear-gradient(135deg,#040d21,#2563eb)" aria-label="Cobalt Flow 配色" title="Cobalt Flow（钴蓝版画流体）"></button>
-          <button type="button" class="theme-dot" data-set-theme="lagoon-mesh" style="background:linear-gradient(135deg,#005963,#5eead4)" aria-label="Lagoon Mesh 配色" title="Lagoon Mesh（泻湖海玻璃）"></button>
-          <button type="button" class="theme-dot" data-set-theme="cobalt-chrome" style="background:linear-gradient(135deg,#0b46b5,#38bdf8)" aria-label="Cobalt Chrome 配色" title="Cobalt Chrome（钴蓝阳极金属）"></button>
-          <button type="button" class="theme-dot" data-set-theme="brushed-steel" style="background:linear-gradient(135deg,#1e293b,#94a3b8)" aria-label="Brushed Steel 配色" title="Brushed Steel（极简拉丝银灰）"></button>
-        </div>
 
         <button type="button" class="lang-switch-btn" id="langSwitchBtn" aria-label="Switch Language">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -75,15 +84,18 @@
   <!-- Sticky Main Navigation Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#home" class="brand-logo" data-route="home">
-        <img src="assets/images/logo.jpg" alt="优洁新材 Logo" class="brand-logo-img" />
-        <div class="brand-logo-text">
-          <span class="brand-title" id="headerBrandTitle">优洁（东莞）新材料技术有限公司</span>
-          <span class="brand-sub" id="headerBrandSub">YOUJIE NEW MATERIALS · EST. 2007</span>
-        </div>
+      <a href="#home" class="brand-logo" data-route="home" aria-label="优洁（东莞）新材料技术有限公司">
+        <img src="assets/images/logo-mark-transparent.png" alt="优洁（东莞）新材料技术有限公司 Logo" class="brand-logo-img" />
+        <span class="sr-only" id="headerBrandTitle">优洁（东莞）新材料技术有限公司</span>
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <div class="liquid-goo-layer" aria-hidden="true">
+          <span class="liquid-blob liquid-blob-head" id="mainNavLiquidHead"></span>
+          <span class="liquid-blob liquid-blob-tail" id="mainNavLiquidTail"></span>
+        </div>
+        <div class="liquid-glass-shell" id="mainNavLiquidShell" aria-hidden="true"></div>
+
         <a href="#home" class="nav-item" data-nav="home" id="navHome">首页</a>
         <div class="nav-dropdown">
           <a href="#products" class="nav-item" data-nav="products" id="navProducts">
@@ -100,6 +112,7 @@
       </nav>
 
       <div class="header-actions">
+        <a href="catalog-brochure.html" class="header-brochure-link" id="headerBrochureBtn">电子宣传画册</a>
         <a href="#contact" class="header-cta" id="headerCtaBtn">申请试样 / 咨询</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -119,6 +132,33 @@
   <!-- Dark Multi-Column Footer -->
   <footer class="site-footer" id="siteFooter"></footer>
 
+  <!-- Bottom-Centered WebGL2 + Canvas 2D Liquid Glass Floating Dock -->
+  <nav class="glass-dock" id="glassDock" aria-label="Primary Floating Navigation">
+    <canvas class="dock-webgl-canvas" id="dockWebGLCanvas" aria-hidden="true"></canvas>
+    <canvas class="dock-overlay-canvas" id="dockOverlayCanvas" aria-hidden="true"></canvas>
+    <div class="glass-dock-track" id="glassDockTrack">
+      <a href="#home" class="dock-item" data-nav="home" id="dockHome" aria-label="首页">
+        <span class="dock-tooltip" data-dock-label="navHome">首页</span>
+      </a>
+
+      <a href="#products" class="dock-item" data-nav="products" id="dockProducts" aria-label="产品中心">
+        <span class="dock-tooltip" data-dock-label="navProducts">产品中心</span>
+      </a>
+
+      <a href="#solutions" class="dock-item" data-nav="solutions" id="dockSolutions" aria-label="行业方案">
+        <span class="dock-tooltip" data-dock-label="navSolutions">行业方案</span>
+      </a>
+
+      <a href="#about" class="dock-item" data-nav="about" id="dockAbout" aria-label="关于优洁">
+        <span class="dock-tooltip" data-dock-label="navAbout">关于优洁</span>
+      </a>
+
+      <a href="#contact" class="dock-item" data-nav="contact" id="dockContact" aria-label="联系我们">
+        <span class="dock-tooltip" data-dock-label="navContact">联系我们</span>
+      </a>
+    </div>
+  </nav>
+
   <!-- Product Detail Modal -->
   <div class="modal-backdrop" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" hidden>
     <div class="modal-dialog">
@@ -135,7 +175,7 @@
   <!-- Toast Notification -->
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=20261209a"></script>
+  <script src="js/app.js?v=20261217a"></script>
 </body>
 </html>

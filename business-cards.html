@@ -35,16 +35,18 @@
       max-width: 1260px; margin: 0 auto;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 40px; height: 24px; object-fit: contain; }
-    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; color: #162642; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark-link { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .brand img { height: 34px; width: auto; object-fit: contain; object-position: left center; }
+    .brand-meta { padding-left: 14px; border-left: 1px solid var(--line); }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; color: #162642; }
     .brand p { margin: 1px 0 0; font-size: 12px; color: #526a82; }
     .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       border: 1px solid var(--line); background: #fff; color: #162642;
       padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 700;
-      cursor: pointer; text-decoration: none; font-family: inherit;
+      white-space: nowrap; cursor: pointer; text-decoration: none; font-family: inherit;
     }
     .btn.is-primary { background: var(--p-primary); border-color: var(--p-primary); color: #fff; }
 
@@ -188,10 +190,12 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" />
-        <div>
-          <h1>优洁新材 · 54×90mm 竖版高定名片工坊</h1>
-          <p>竖构图高定留白 · 100% 原色品牌 Logo · 居中微信二维码专区 · 300 DPI 印刷直出</p>
+        <a href="index.html" class="brand-mark-link" aria-label="优洁（东莞）新材料技术有限公司">
+          <img src="assets/images/logo-mark-transparent.png" alt="优洁新材 Logo" />
+        </a>
+        <div class="brand-meta">
+          <h1>54×90mm 竖版高定名片工坊</h1>
+          <p>竖构图高定留白 · 原色品牌标 · 居中微信二维码专区 · 300 DPI 印刷直出</p>
         </div>
       </div>
       <div class="top-actions">

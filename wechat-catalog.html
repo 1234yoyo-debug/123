@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>优洁新材 · 2026全系列产品电子目录（6大系列 · 47款）</title>
+  <meta name="description" content="优洁（东莞）新材料技术有限公司 2026 全系列 3D 翻页电子产品目录 · 6 大系列 47 款 YJ 工业清洗与表面处理药剂 · SGS EU RoHS 2.0 合规 · 技术范先生 15899949515 / 业务刘小姐 13929218579" />
+  <meta property="og:title" content="优洁新材 · 2026全系列产品电子目录（6大系列 · 47款）" />
+  <meta property="og:description" content="始创于2007 · 除油粉/除油剂/抛光/钝化/脱漆全系列参数速查 · 免费试样 · 技术15899949515 / 业务13929218579" />
+  <meta property="og:image" content="https://1234yoyo-debug.github.io/123/assets/images/share-cover-300.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="stylesheet" href="css/wechat-catalog.css" />
+</head>
+<body>
+  <!-- Hidden 300x300 cover fallback for WeChat crawler -->
+  <img src="assets/images/share-cover-300.jpg" alt="优洁新材 2026 产品电子目录" style="position:fixed;left:-9999px;top:0;width:300px;height:300px;opacity:0.01;pointer-events:none;z-index:-1;" />
+
+  <!-- Brief Skippable Book Loader -->
+  <div class="wx-loader" id="wxLoader" aria-hidden="true">
+    <div class="wx-loader-card">
+      <div class="wx-book-spinner"><span></span><span></span><span></span></div>
+      <div class="wx-loader-brand">
+        <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" />
+      </div>
+      <p id="wxLoaderText">正在打开《优洁新材 · 2026 产品电子目录》…</p>
+    </div>
+  </div>
+
+  <!-- Dark Sleek Top Bar (Desktop 46px / Compact Mobile) -->
+  <header class="wx-topbar" id="wxTopbar">
+    <div class="wx-top-left">
+      <a href="index.html" class="wx-logo-badge" aria-label="优洁（东莞）新材料技术有限公司官网">
+        <img src="assets/images/logo-mark-transparent.png" alt="优洁新材" />
+      </a>
+      <span class="wx-top-title" id="wxTopTitle">2026 产品电子目录</span>
+      <button type="button" class="wx-top-pill" id="wxGoTocBtn">📑 目录</button>
+      <button type="button" class="wx-top-pill" id="wxLangBtn">EN</button>
+      <a href="index.html" class="wx-top-pill is-site" id="wxHomeLink">优洁官网 ↗</a>
+    </div>
+
+    <form class="wx-top-search" id="wxTopSearchForm" role="search">
+      <input type="text" id="wxTopSearchInput" placeholder="搜索型号/基材/工艺（如 YJ-206 / 钝化）" autocomplete="off" />
+      <button type="submit" id="wxTopSearchSubmit" aria-label="搜索">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </form>
+  </header>
+
+  <!-- Floating Dark Full-Text Search Drawer (Yunzhan365 Style) -->
+  <aside class="wx-search-drawer" id="wxSearchDrawer" hidden aria-label="全文搜索抽屉">
+    <div class="wx-sd-head" id="wxSearchDragHandle">
+      <strong id="wxSdTitle">搜索</strong>
+      <div class="wx-sd-actions">
+        <button type="button" class="wx-sd-icon-btn" id="wxSdPinBtn" title="固定面板" aria-pressed="false">📌</button>
+        <button type="button" class="wx-sd-icon-btn" id="wxSdCloseBtn" aria-label="关闭搜索">✕</button>
+      </div>
+    </div>
+    <div class="wx-sd-body">
+      <form class="wx-sd-input-row" id="wxDrawerSearchForm">
+        <input type="text" id="wxDrawerSearchInput" placeholder="输入型号、油污或金属基材…" autocomplete="off" />
+        <button type="submit" id="wxDrawerSearchBtn">搜索</button>
+      </form>
+      <label class="wx-sd-thumb-opt">
+        <input type="checkbox" id="wxSdShowThumbs" checked />
+        <span id="wxSdShowThumbsLbl">显示型号配图提示</span>
+      </label>
+      <div class="wx-sd-status" id="wxSdStatus"></div>
+      <div class="wx-sd-results" id="wxSdResults"></div>
+    </div>
+  </aside>
+
+  <!-- Floating Top-Center Zoom Pill -->
+  <div class="wx-zoom-pill" id="wxZoomPill" hidden>
+    <button type="button" id="wxZoomOutBtn" aria-label="缩小">－</button>
+    <input type="range" id="wxZoomSlider" min="100" max="200" step="10" value="100" aria-label="缩放比例" />
+    <span id="wxZoomBadge">1.0x</span>
+    <button type="button" id="wxZoomInBtn" aria-label="放大">＋</button>
+    <button type="button" id="wxZoomResetBtn" class="is-text">重置</button>
+    <button type="button" id="wxZoomCloseBtn" aria-label="关闭放大条">✕</button>
+  </div>
+
+  <!-- Main Ambient Dark 3D Book Stage -->
+  <main class="wx-stage" id="wxStage">
+    <div class="wx-ambient-glow-left" aria-hidden="true"></div>
+    <div class="wx-ambient-glow-right" aria-hidden="true"></div>
+
+    <!-- Edge Chevrons & Corner Quick First/Last -->
+    <button type="button" class="wx-side-chevron is-prev" id="wxSidePrev" aria-label="上一页">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button type="button" class="wx-side-chevron is-next" id="wxSideNext" aria-label="下一页">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+    <button type="button" class="wx-corner-btn is-first" id="wxCornerFirst" title="第一页">|<</button>
+    <button type="button" class="wx-corner-btn is-last" id="wxCornerLast" title="最后一页">>|</button>
+
+    <div class="wx-zoom-canvas" id="wxZoomCanvas">
+      <div class="wx-book-viewport" id="wxBookViewport">
+        <div class="wx-book-spread" id="wxBookSpread">
+          <div class="wx-stack-edge is-left" aria-hidden="true"></div>
+          <article class="wx-leaf is-left" id="wxLeafLeft"></article>
+          <div class="wx-spine" id="wxSpine" aria-hidden="true"></div>
+          <article class="wx-leaf is-right" id="wxLeafRight"></article>
+          <div class="wx-stack-edge is-right" aria-hidden="true"></div>
+        </div>
+        <div class="wx-flip-overlay" id="wxFlipOverlay" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Bottom Floating Bar (Shown <= 960px) -->
+    <div class="wx-mobile-dock" id="wxMobileDock">
+      <button type="button" class="wx-md-btn" id="wxMobPrev">‹ 上页</button>
+      <select id="wxMobPageSelect" class="wx-md-select" aria-label="选择页码"></select>
+      <button type="button" class="wx-md-btn" id="wxMobNext">下页 ›</button>
+      <button type="button" class="wx-md-btn is-accent" id="wxMobShareBtn">分享</button>
+    </div>
+
+    <!-- Horizontal Thumbnail Filmstrip Overlay -->
+    <section class="wx-thumb-bar" id="wxThumbBar" hidden aria-label="全册缩略图导航">
+      <div class="wx-tb-head">
+        <span id="wxTbHeadLabel">全册页面缩略导航（点击直达）</span>
+        <button type="button" id="wxTbCloseBtn" aria-label="关闭缩略图">✕</button>
+      </div>
+      <div class="wx-tb-strip" id="wxThumbStrip"></div>
+    </section>
+  </main>
+
+  <!-- Dark Sleek Bottom Control Bar (Desktop 46px) -->
+  <footer class="wx-bottombar" id="wxBottombar">
+    <div class="wx-bot-group">
+      <button type="button" class="wx-bar-btn" id="wxBotZoomBtn" title="放大 / 缩小">🔍 <span id="wxLblZoom">放大</span></button>
+      <button type="button" class="wx-bar-btn" id="wxBotThumbBtn" title="缩略图">▦ <span id="wxLblThumb">缩略图</span></button>
+      <button type="button" class="wx-bar-btn" id="wxBotAutoBtn" title="自动翻页">▶ <span id="wxLblAuto">自动翻页</span></button>
+      <button type="button" class="wx-bar-btn" id="wxBotModeBtn" title="切换单页或双页">📄 <span id="wxLblMode">单页阅读</span></button>
+    </div>
+
+    <div class="wx-bot-group is-pager">
+      <button type="button" class="wx-bar-btn" id="wxBotFirstBtn" title="第一页">|‹</button>
+      <button type="button" class="wx-bar-btn" id="wxBotPrevBtn" title="上一页">‹</button>
+      <form class="wx-page-jump-form" id="wxPageJumpForm">
+        <input type="text" id="wxPageInput" value="1" aria-label="输入页码" />
+        <span id="wxPageTotalSpan">/ 18</span>
+      </form>
+      <button type="button" class="wx-bar-btn" id="wxBotNextBtn" title="下一页">›</button>
+      <button type="button" class="wx-bar-btn" id="wxBotLastBtn" title="最后一页">›|</button>
+    </div>
+
+    <div class="wx-bot-group">
+      <button type="button" class="wx-bar-btn" id="wxBotSoundBtn" title="翻页音效开关">🔇 <span id="wxLblSound">打开声音</span></button>
+      <button type="button" class="wx-bar-btn is-highlight" id="wxBotShareBtn" title="公众号嵌入与微信分享">📤 <span id="wxLblShare">公众号分享</span></button>
+      <button type="button" class="wx-bar-btn" id="wxBotPrintBtn" title="打印或导出PDF">🖨 PDF</button>
+      <button type="button" class="wx-bar-btn" id="wxBotFullBtn" title="全屏浏览">⛶ <span id="wxLblFull">全屏</span></button>
+    </div>
+  </footer>
+
+  <!-- Full Printable 18-Page A4 Sheets (Hidden on Screen) -->
+  <section class="wx-print-all" id="wxPrintAll" aria-hidden="true"></section>
+
+  <!-- Product Detail Modal -->
+  <div class="wx-modal-backdrop" id="wxProdModalBackdrop" hidden>
+    <div class="wx-modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="wx-modal-close" id="wxProdModalClose" aria-label="关闭">✕</button>
+      <div id="wxProdModalBody"></div>
+    </div>
+  </div>
+
+  <!-- WeChat Official Account Share & Embed Modal -->
+  <div class="wx-modal-backdrop" id="wxShareModalBackdrop" hidden>
+    <div class="wx-modal-dialog is-share" role="dialog" aria-modal="true">
+      <button type="button" class="wx-modal-close" id="wxShareModalClose" aria-label="关闭">✕</button>
+      <div id="wxShareModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/wechat-catalog.js"></script>
+</body>
+</html>
